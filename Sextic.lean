@@ -3,14 +3,33 @@ module
 public import Sextic.Result
 public import Sextic.Exact
 public import Sextic.Shared
+public import Sextic.Whole
 
 @[expose] public section
 
-/-! Public entry point. See also 'Sextic.sextic' and 'Sextic.field_even'
-in Sextic.Result for the limit inferior and the sharper degree sequence. -/
+/-! The full statement of Theorem 1.1 and its earlier projections. -/
 noncomputable section
-open Hilbert16
+open Hilbert16 Filter
+open scoped ENNReal
 namespace Sextic
+
+/-- A single field has the counted nested hyperbolic cycles, each meeting
+one open ray once. The same first-return function is defined and smooth
+throughout the closed segment spanned by the intersections. -/
+theorem exact_nested {n : ℕ} (hn : 58 ≤ n) :
+    ∃ V : Field, DegreeLE V n ∧ (V 1).totalDegree = n ∧ NestedCycles V (countAt n) :=
+  exact_nested_of_whole (@whole_approximation) hn
+
+/-- Theorem 1.1. The error estimate concerns the guaranteed count.
+The limit inferior is taken in the extended nonnegative reals. -/
+theorem theorem_1_1 :
+    (∀ n : ℕ, 58 ≤ n → ∃ V : Field, DegreeLE V n ∧ (V 1).totalDegree = n ∧
+      NestedCycles V (countAt n)) ∧
+    Asymptotics.IsBigO atTop (fun n : ℕ => (countAt n : ℝ) - (n : ℝ)^6 / 29^6)
+      (fun n : ℕ => (n : ℝ)^5) ∧
+    ENNReal.ofReal (1/(29:ℝ)^6) ≤ liminf
+      (fun n : ℕ => (hilbertNumber n : ℝ≥0∞) / (n : ℝ≥0∞)^6) atTop :=
+  ⟨fun _ hn => exact_nested hn, countAt_bigO, sextic⟩
 
 /-- All the counted cycles belong to the same field of exact degree n.
 Their unique intersections with the common section have hyperbolic returns. -/

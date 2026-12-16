@@ -3,7 +3,9 @@
   "solution_module": "Solution",
   "theorem_names": [
     "Sextic.Palomar.sextic",
-    "Sextic.Palomar.isolated_trajectories"
+    "Sextic.Palomar.isolated_trajectories",
+    "Sextic.Palomar.nested_trajectories",
+    "Sextic.Palomar.count_error"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],

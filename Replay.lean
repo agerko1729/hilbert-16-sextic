@@ -23,7 +23,8 @@ Adapted from A. Gerko, hilbert-16-uniform, Replay.lean.
 open Lean
 
 private def isProject (moduleName : Name) : Bool :=
-  (`Sextic).isPrefixOf moduleName || moduleName == `Statement || moduleName == `Solution
+  (`Sextic).isPrefixOf moduleName || moduleName == `Statement ||
+    moduleName == `FullStatement || moduleName == `Solution
 
 private def checkClosure (imports : Array Import) : IO Unit := do
   let source ← importModules imports {} (trustLevel := 0)

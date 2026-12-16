@@ -29,12 +29,12 @@ def digest(f):
     return sha256((here/f).read_bytes()).hexdigest()
 
 inputs = sorted(path.relative_to(here).as_posix() for path in (here/"Sextic").rglob("*.lean"))
-inputs += ["Sextic.lean", "Statement.lean", "Solution.lean"]
+inputs += ["Sextic.lean", "Statement.lean", "FullStatement.lean", "Solution.lean"]
 other = ["Challenge.lean", "Compare.lean", "comparator.json", "Replay.lean", "Audit.lean",
          "lake-manifest.json", "lean-toolchain", "lakefile.toml", "recheck.py"]
 snapshot = {f:digest(f) for f in inputs + other}
 mod = {path[:-5].replace("/","."):path for path in inputs}
-graph = {name:re.findall(r"^(?:public )?import (?:all )?(Sextic(?:\.\w+)*|Statement)\s*$",
+graph = {name:re.findall(r"^(?:public )?import (?:all )?(Sextic(?:\.\w+)*|(?:Full)?Statement)\s*$",
                          (here/path).read_text("utf-8"),re.M)
          for name,path in mod.items()}
 missing = set(mod)-{"Solution"}-set(dep for ds in graph.values() for dep in ds)

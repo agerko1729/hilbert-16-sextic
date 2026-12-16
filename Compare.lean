@@ -13,7 +13,8 @@ open Lean
 
 def main : IO Unit := do
   initSearchPath (← findSysroot)
-  let targets := [`Sextic.Palomar.sextic, `Sextic.Palomar.isolated_trajectories]
+  let targets := [`Sextic.Palomar.sextic, `Sextic.Palomar.isolated_trajectories,
+    `Sextic.Palomar.nested_trajectories, `Sextic.Palomar.count_error]
   let defs := [`Hilbert16.Plane, `Hilbert16.Field, `Hilbert16.velocity, `Hilbert16.DegreeLE,
     `Hilbert16.Solves, `Hilbert16.PeriodicOrbit, `Hilbert16.LimitCycle, `Hilbert16.limitCycles,
     `Hilbert16.hilbertNumber]
@@ -22,7 +23,8 @@ def main : IO Unit := do
   if sol.header.moduleNames.contains `Challenge then
     throw <| IO.userError "Solution imports Challenge."
   for name in chal.header.moduleNames do
-    if (`Sextic).isPrefixOf name || name == `Solution || name == `Statement then
+    if (`Sextic).isPrefixOf name || name == `Solution || name == `Statement ||
+        name == `FullStatement then
       throw <| IO.userError s!"Challenge imports the proof module {name}."
   for n in targets ++ defs do
     let some c := chal.find? n | throw <| IO.userError s!"Missing {n} in Challenge."

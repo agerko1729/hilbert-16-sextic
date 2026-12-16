@@ -153,6 +153,34 @@ private theorem width_ready (hy : ∀ θ ∈ window K, ContinuousAt y θ)
 
 /-- Choose a single perturbation, then a single width. Both choices work
 on the entire compact interval for every member of the finite family. -/
+theorem finite_jet_approx_with {ι : Type*} [Finite ι] {y B : ι → ℝ → ℝ} {c : ι → ℝ}
+    (hK : 3 ≤ K) (hc : ∀ i, c i ≠ 0)
+    (hy : ∀ i θ, θ ∈ window K → ContDiffAt ℝ ⊤ (y i) θ)
+    (hB : ∀ i θ, θ ∈ window K → ContDiffAt ℝ ⊤ (B i) θ)
+    (hr : ∀ i θ, θ ∈ window K → LocalReturn A ret (y i θ) ((c i)⁻¹ * B i θ))
+    (hδ : 0 < δ) {Q : ℝ × ℝ → Prop} (hq : ∀ᶠ p in 𝓝 (0,0), Q p) :
+    ∃ ε > 0, ∃ w > 0, Q (w,ε) ∧ ∀ i,
+      (∀ θ ∈ window K, 0 < deriv (sliceRet (fill ret) w ε) (y i θ) ∧
+        ∀ᶠ r in 𝓝 (y i θ), ∃ T z, Degree.RationalHit (Passage.perturbed A w ε)
+          (-2 * A.R) r (sliceRet (fill ret) w ε r) T z) ∧
+      C1CloseOn (window K) (B i) (scaledJump (fill ret) (y i) (c i) w ε) δ := by
+  have hy' (i : ι) (θ : ℝ) (ht : θ ∈ window K) := (hy i θ ht).continuousAt
+  have h₁ := eventually_all.mpr fun i => perturbation_close hK (hc i) (hy i) (hB i)
+    (fun θ ht => (hr i θ ht).fill.1) (half_pos hδ)
+  have h₂ := eventually_all.mpr fun i => ready_near (hy' i) (hr i)
+  have hεq : ∀ᶠ ε in 𝓝[>] (0:ℝ), ∀ᶠ p in 𝓝 ((0:ℝ),ε), Q p :=
+    ((continuousAt_const.prodMk continuousAt_id).eventually hq.eventually_nhds).filter_mono
+      nhdsWithin_le_nhds
+  obtain ⟨ε, hε₁, hε₂, heq, hε⟩ := (h₁.and (h₂.and (hεq.and self_mem_nhdsWithin))).exists
+  have h₃ := eventually_all.mpr fun i => width_close (c := c i) (hy i)
+    (fun θ ht => (hε₂ i θ ht).mono (fun _ h => h.1)) (half_pos hδ)
+  have h₄ := eventually_all.mpr fun i => width_ready (hy' i) (hε₂ i)
+  have hwq : ∀ᶠ w in 𝓝[>] (0:ℝ), Q (w,ε) :=
+    ((continuousAt_id.prodMk continuousAt_const).eventually heq).filter_mono nhdsWithin_le_nhds
+  obtain ⟨w, hw₁, hw₂, hQ, hw⟩ := (h₃.and (h₄.and (hwq.and self_mem_nhdsWithin))).exists
+  refine ⟨ε, hε, w, hw, hQ, fun i => ⟨hw₂ i, ?_⟩⟩
+  exact ((hε₁ i).add_errors (hw₁ i)).mono Subset.rfl (by linarith)
+
 theorem finite_jet_approx {ι : Type*} [Finite ι] {y B : ι → ℝ → ℝ} {c : ι → ℝ}
     (hK : 3 ≤ K) (hc : ∀ i, c i ≠ 0)
     (hy : ∀ i θ, θ ∈ window K → ContDiffAt ℝ ⊤ (y i) θ)
@@ -164,16 +192,8 @@ theorem finite_jet_approx {ι : Type*} [Finite ι] {y B : ι → ℝ → ℝ} {c
         ∀ᶠ r in 𝓝 (y i θ), ∃ T z, Degree.RationalHit (Passage.perturbed A w ε)
           (-2 * A.R) r (sliceRet (fill ret) w ε r) T z) ∧
       C1CloseOn (window K) (B i) (scaledJump (fill ret) (y i) (c i) w ε) δ := by
-  have hy' (i : ι) (θ : ℝ) (ht : θ ∈ window K) := (hy i θ ht).continuousAt
-  have h₁ := eventually_all.mpr fun i => perturbation_close hK (hc i) (hy i) (hB i)
-    (fun θ ht => (hr i θ ht).fill.1) (half_pos hδ)
-  have h₂ := eventually_all.mpr fun i => ready_near (hy' i) (hr i)
-  obtain ⟨ε, hε₁, hε₂, hε⟩ := (h₁.and (h₂.and self_mem_nhdsWithin)).exists
-  have h₃ := eventually_all.mpr fun i => width_close (c := c i) (hy i)
-    (fun θ ht => (hε₂ i θ ht).mono (fun _ h => h.1)) (half_pos hδ)
-  have h₄ := eventually_all.mpr fun i => width_ready (hy' i) (hε₂ i)
-  obtain ⟨w, hw₁, hw₂, hw⟩ := (h₃.and (h₄.and self_mem_nhdsWithin)).exists
-  refine ⟨ε, hε, w, hw, fun i => ⟨hw₂ i, ?_⟩⟩
-  exact ((hε₁ i).add_errors (hw₁ i)).mono Subset.rfl (by linarith)
+  obtain ⟨ε, he, w, hw, _, h⟩ :=
+    finite_jet_approx_with hK hc hy hB hr hδ (Q:=fun _ => True) (.of_forall fun _ => trivial)
+  exact ⟨ε, he, w, hw, h⟩
 
 end Sextic

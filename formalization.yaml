@@ -1,12 +1,15 @@
 version: "v0.4"
 project:
-  name: "A sextic lower bound for the number of limit cycles"
+  name: "A sextic lower bound for the Hilbert number via nested limit cycles"
   description: >-
     For every integer n ≥ 58, set b = 2 floor(n/58). One planar real
-    polynomial vector field of exact degree n has at least (b² − 1)b⁴
-    distinct limit cycles. The limit inferior of H(n)/n⁶ is at least
-    1/29⁶, where H(n) is the extended supremum over fields of degree
-    at most n.
+    polynomial vector field of exact degree n has at least N(n) = (b² − 1)b⁴
+    nested hyperbolic limit cycles enclosing a common point. Each meets
+    one common open vertical ray transversely and exactly once. A single
+    smooth first-return map works on the entire closed segment between
+    the extreme intersections. The guaranteed count N(n) equals n⁶/29⁶
+    up to O(n⁵). The limit inferior of H(n)/n⁶ is at least 1/29⁶, where
+    H(n) is the supremum of the cycle count over fields of degree at most n.
   authors: ["Alex Gerko"]
   responsible_maintainers: ["Alex Gerko"]
   license: "0BSD"
@@ -14,15 +17,25 @@ classification:
   arxiv: ["math.DS"]
   msc2020: ["34C07", "34C08", "37C27"]
 sources:
+  - title: "A sextic lower bound for the Hilbert number via nested limit cycles"
+    type: paper
+    id: "https://github.com/agerko1729/hilbert-16-sextic/blob/main/paper/hilbert-sextic.pdf"
+    location: "15-page manuscript, Theorem 1.1 on page 1 and §6.2"
+    relationship: formalizes
+    note: >-
+      The unbylined manuscript is included at paper/hilbert-sextic.pdf.
+      Its SHA-256 is a5b9f4b8660138423ff4053820f785665e49b2a6bc5fac4df7fc172cd87c13b0.
+      The supplementary material section describes the Lean 4.19.0
+      version of the expanded proof. This repository ports it to 4.35.0.
   - title: "A sextic lower bound for the number of limit cycles"
     type: paper
     id: "https://github.com/agerko1729/hilbert-16-sextic/blob/32bc37a5002a0ccaef1b930fad5b1f53a6c3b6df/paper/sextic.pdf"
     location: "16 December 2026, paper/sextic.pdf, theorem and consequence on page 1"
-    relationship: formalizes
+    relationship: background
     note: >-
       The proof note has no byline. Section 12 describes the relation
       between the mathematical argument and the original Lean 4.19.0
-      development. The present snapshot ports it to Lean 4.35.0.
+      development, before the geometry of the nest was formalized.
   - title: "A power lower bound for the Hilbert numbers of planar polynomial vector fields"
     authors: ["Jihao Liu", "Chaoyang Qin", "Xiaoming Sun"]
     type: paper
@@ -38,46 +51,51 @@ sources:
 related_formalizations:
   - id: "https://github.com/agerko1729/hilbert-16-sextic/tree/32bc37a5002a0ccaef1b930fad5b1f53a6c3b6df"
     relationship: adapts
-    note: "The same statements and construction in Lean 4.19.0."
+    note: "The original count and asymptotic lower bound in Lean 4.19.0."
+  - id: "https://github.com/agerko1729/hilbert-16-sextic/tree/663be9f876d6e684e1c317843eb77a2a990c2d90"
+    relationship: builds-on
+    note: "The first port to Lean 4.35.0. This version retains both earlier targets."
   - id: "https://github.com/agerko1729/hilbert-16-uniform"
     relationship: adapts
     note: >-
       The definitions of periodic orbits, limit cycles and the Hilbert
       number and parts of the proofs about flows and continuation are
       adapted from earlier Hilbert 16 work. No uniform upper bound is
-      assumed.
+      assumed. The crossing and nesting proofs also credit Gerko's
+      earlier TwoNests development.
 status:
   scope: >-
     Cycles are distinct images of global nonconstant periodic solutions.
     Each admits an open neighbourhood containing no other whole periodic
-    image. The library also proves that the counted cycles meet one
-    common open vertical ray transversely, once each, with hyperbolic
-    first returns. The result is a lower bound. It gives no numerical
-    choices of the final coefficients.
+    image. Each counted cycle has a unique bounded complementary
+    component containing the common point. In order of increasing
+    ordinate, a cycle and its inside lie in the inside of each
+    preceding cycle. The multiplier at every counted fixed point is
+    positive and different from one. The result gives no numerical
+    coefficients or upper bound on the total number of cycles.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
 fidelity:
   divergences: >-
-    The two compared statements cover the asymptotic lower bound,
-    exact degree and the explicit count of distinct isolated images.
-    The common section, hyperbolicity and the O(n⁵) error estimate
-    are additional library results in Sextic.exact_shared and
-    Sextic.countAt_bigO. The proof note alone gives the annulus
-    argument and discusses the return map across the gaps.
+    The four targets cover the conclusions of Theorem 1.1. For §6.2
+    the Lean proof establishes separation by connecting points off
+    a periodic image to short normal offsets and distinguishing the
+    two sides by the transverse intersection. It proves finite
+    crossing times by a monotone function in each trapezoid.
 automation:
   methods:
     - method: agent
       framework: "OpenAI Codex"
       tool_setup: >-
-        AI agents assisted with the mathematical construction, the proof
-        note and the Lean development. Agents ported the proof to the
+        AI agents assisted with the mathematical construction, the
+        manuscripts and the Lean development. Agents ported the proof to the
         new module system and checked it against the original statements.
 review:
   status: "agent-reviewed"
   reviewers: ["OpenAI Codex"]
   notes: >-
-    The verification report records the local comparison of the two
+    The verification report records the local comparison of the four
     statement types, the axiom audit and the Lean kernel replay.
     The external libraries are trusted. There has been no independent
     human mathematical peer review. The local report does not record
@@ -85,16 +103,29 @@ review:
 alignment:
   namespace: "Sextic.Palomar"
   statements:
-    - source: "Limit inferior on page 1 of the proof note"
+    - source: "Theorem 1.1, limit inferior"
       lean: "Sextic.Palomar.sextic"
       module: "Solution"
       status: "proved"
       note: "The unconditional asymptotic statement follows from Sextic.sextic."
-    - source: "Exact degree and cycle count in the theorem on page 1"
+    - source: "Theorem 1.1, exact degree and cycle count"
       lean: "Sextic.Palomar.isolated_trajectories"
       module: "Solution"
       status: "proved"
       note: >-
-        The trajectory statement follows from Sextic.exact_shared.
-        The two placeholders in Challenge.lean are excluded from
-        the proof and the sorry count.
+        This simpler trajectory statement follows from Sextic.exact_shared.
+    - source: "Theorem 1.1, full finite-degree assertion including the geometry of §6.2"
+      lean: "Sextic.Palomar.nested_trajectories"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The trajectory statement follows from Sextic.exact_nested.
+        It includes nesting, hyperbolicity and smooth first returns
+        throughout the segment for the same field, cycles and section.
+    - source: "Theorem 1.1, asymptotic estimate of the guaranteed count"
+      lean: "Sextic.Palomar.count_error"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Follows from Sextic.countAt_bigO. The four placeholders in
+        Challenge.lean are excluded from the proof and the sorry count.

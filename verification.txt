@@ -4,8 +4,8 @@ All proof modules compiled from source with --trust=0, -DautoImplicit=false,
 and -DwarningAsError=true. The external dependencies are trusted.
 
 Replay
-Rechecked 2356 declarations, including 1698 theorems, in 96 project modules.
-Trusted 5232 external modules at trust level zero.
+Rechecked 2613 declarations, including 1891 theorems, in 120 project modules.
+Trusted 5268 external modules at trust level zero.
 Skipped 0 unsafe or partial entries. Found 11 repeated identical theorems.
 
 Statement and axiom audit
@@ -46,6 +46,22 @@ fun V N =>
               Hilbert16.velocity V (Sextic.point (r i)) 0 ≠ 0 ∧
                 (∃ T z, Sextic.Hit V cut (r i) (r i) T z ∧ z '' Set.Icc 0 T = C i) ∧
                   Sextic.HyperbolicAt V cut P (r i) ∧ 0 < deriv P (r i) ∧ deriv P (r i) ≠ 1
+def Sextic.interiorOf : Set Hilbert16.Plane → Set Hilbert16.Plane :=
+fun C => {x | x ∉ C ∧ Bornology.IsBounded (connectedComponentIn Cᶜ x)}
+def Sextic.NestedCycles : Hilbert16.Field → ℕ → Prop :=
+fun V N =>
+  ∃ cut P C r,
+    Function.Injective C ∧
+      Function.Injective r ∧
+        (∀ (i : Fin N),
+            Hilbert16.LimitCycle V (C i) ∧
+              C i ∩ Sextic.point '' Set.Iio cut = {Sextic.point (r i)} ∧
+                Hilbert16.velocity V (Sextic.point (r i)) 0 ≠ 0 ∧
+                  (∃ T z, Sextic.Hit V cut (r i) (r i) T z ∧ z '' Set.Icc 0 T = C i) ∧
+                    Sextic.HyperbolicAt V cut P (r i) ∧ 0 < deriv P (r i) ∧ deriv P (r i) ≠ 1) ∧
+          (∃ x, ∀ (i : Fin N), x ∈ Sextic.interiorOf (C i) ∧ connectedComponentIn (C i)ᶜ x = Sextic.interiorOf (C i)) ∧
+            (∀ (i j : Fin N), r i < r j → C j ∪ Sextic.interiorOf (C j) ⊆ Sextic.interiorOf (C i)) ∧
+              ∀ (i j : Fin N) (x : ℝ), r i ≤ x → x ≤ r j → ContDiffAt ℝ ⊤ P x ∧ ∃ T z, Sextic.Hit V cut x (P x) T z
 def Sextic.HyperbolicAt : Hilbert16.Field → ℝ → (ℝ → ℝ) → ℝ → Prop :=
 fun V cut P r => P r = r ∧ ∃ v, HasDerivAt P v r ∧ |v| ≠ 1 ∧ ∀ᶠ (u : ℝ) in nhds r, ∃ T z, Sextic.Hit V cut u (P u) T z
 structure Sextic.Hit (V : Hilbert16.Field) (cut r s T : ℝ) (z : ℝ → Hilbert16.Plane) : Prop
@@ -65,6 +81,12 @@ constructor:
     (start : z 0 = Sextic.point r) (finish : z T = Sextic.point s)
     (ode : ∀ t ∈ Set.Icc 0 T, HasDerivAt z (Hilbert16.velocity V (z t)) t)
     (first : ∀ t ∈ Set.Ioo 0 T, ∀ u < cut, z t ≠ Sextic.point u) : Sextic.Hit V cut r s T z
+Sextic.theorem_1_1 :
+  (∀ (n : ℕ), 58 ≤ n → ∃ V, Hilbert16.DegreeLE V n ∧ (V 1).totalDegree = n ∧ Sextic.NestedCycles V (Sextic.countAt n)) ∧
+    ((fun n => ↑(Sextic.countAt n) - ↑n ^ 6 / 29 ^ 6) =O[Filter.atTop] fun n => ↑n ^ 5) ∧
+      ENNReal.ofReal (1 / 29 ^ 6) ≤ Filter.liminf (fun n => ↑(Hilbert16.hilbertNumber n) / ↑n ^ 6) Filter.atTop
+Sextic.exact_nested {n : ℕ} (hn : 58 ≤ n) :
+  ∃ V, Hilbert16.DegreeLE V n ∧ (V 1).totalDegree = n ∧ Sextic.NestedCycles V (Sextic.countAt n)
 Sextic.exact_shared {n : ℕ} (hn : 58 ≤ n) :
   ∃ V, Hilbert16.DegreeLE V n ∧ (V 1).totalDegree = n ∧ Sextic.SharedCycles V (Sextic.countAt n)
 Sextic.exact_field {n : ℕ} (hn : 58 ≤ n) :
@@ -82,6 +104,13 @@ Sextic.countAt_error {n : ℕ} (hn : 58 ≤ n) :
 Sextic.countAt_not_littleO : ¬(fun n => ↑(Sextic.countAt n) - ↑n ^ 6 / 29 ^ 6) =o[Filter.atTop] fun n => ↑n ^ 5
 Sextic.count_ratio : Filter.Tendsto (fun n => ↑(Sextic.countAt n) / ↑n ^ 6) Filter.atTop (nhds (1 / 29 ^ 6))
 'Sextic.circuit_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.nesting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.horizontal_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.trap_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Gap.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.whole_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.exact_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sextic.exact_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sextic.exact_field' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sextic.hilbert_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -98,11 +127,16 @@ Sextic.count_ratio : Filter.Tendsto (fun n => ↑(Sextic.countAt n) / ↑n ^ 6) 
 'beats_half_fourth_power' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sextic.Palomar.sextic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sextic.Palomar.isolated_trajectories' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nested_trajectories' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Palomar.nested_trajectories' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Palomar.count_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 Local comparison of Challenge and Solution
-Checked 2 theorem types and 9 definitions.
+Checked 4 theorem types and 9 definitions.
 'Sextic.Palomar.sextic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sextic.Palomar.isolated_trajectories' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Palomar.nested_trajectories' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Palomar.count_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 SHA-256 source digests
 57fa0153f5335f5a3f7990ebefccb7cc70a8bea96db2f24b36736dc5220d3246  Sextic/Assembly.lean
@@ -113,6 +147,9 @@ c4e079c67cc135c334c262d66a2afaa07e696d6b38561d73edc8309eedf09b83  Sextic/Bands.l
 cad904f83c3bc9dd1f7138fc45e5b1868e3000f5b156244fffbc693acd107547  Sextic/Circuit.lean
 5b51b69bd693d5ca39f7b14f53907889124286ac8ac5587e01de615088a9f24d  Sextic/CircuitCalculation.lean
 63997681f216c6fafa006df42ddb23ebdb0fbd9be62567aa46a33fb5104b3139  Sextic/CircuitSpec.lean
+a53024f540d82c7bb18ce6271a80cf228dda1f926e675f2d44a399ec870497bd  Sextic/Clock.lean
+b1780839643c3cbadddd27b65963577e9bb5d56ebc478945b53f52c12382254d  Sextic/ClockBounds.lean
+aa00dee9f921f465a2c997e5d649cd7910b62c47d1099a818ac495890ece0711  Sextic/ClockTrap.lean
 cbaf840ef780b76df3634062a5bb2caa76c96814b3600d6fd46a3add78b0394c  Sextic/Conclusion.lean
 81d56b15fdcb49e6e7afc2358d590f0417381421933e5833c700bb54cb872d5f  Sextic/Corrected.lean
 4687c909ed39712a38f51ee19e8cf377dd171f624f78ceabebc2378291e7e239  Sextic/Crossing.lean
@@ -137,16 +174,34 @@ acacf4f4e1a9bbeb3c94bc4229520b886224768e48272f57fad104765dc5d7d9  Sextic/DegreeS
 780d0d87b2a41ee834186b6699a976daf6eadff9859d2fed5baf77be289fb444  Sextic/DegreeSpectrum.lean
 a6dc38cd368d9369582d6901823d070e68081dfdf9d251b8e4d5aee1dde866a0  Sextic/DegreeTime.lean
 285b946945179b19b1f9a32703d6b2d8eb7829943a95d1f628278876f2228421  Sextic/DegreeTrace.lean
-d8fc4f1e1771328d8546e204814317c2159f7f0250534e8b3cef87cbd542afd0  Sextic/DegreeTransfer.lean
+1e6a843fb5673f6432d9c04090c1659e4a257705b121ded21cb3a7292ab2c213  Sextic/DegreeTransfer.lean
 e680a10b17121870330ad6de3ad142cceacce39bd8318a6e476c053f642f0278  Sextic/Exact.lean
 ee4e4f8a42510dfc0e49b824ed3cf10a95203f5801292d4a5671ff1ae67e211a  Sextic/FarCorrection.lean
 0e2540b4f4da43aec8eec8737c9b94f106fd3b04b49ab67c02b3e15ce5491572  Sextic/FarGeometry.lean
 f8ed60e69e6b27c316d48a7bdc81e922710a8403d45a7b0c14fcb2d369a476c7  Sextic/FirstVariation.lean
+57fd7036a7ba03ea1fa9b01303f1ad5041f677ec3be7936cfc71b2bf50a451d3  Sextic/Full.lean
+a42d8755a19a1d055283b83be7c63b9210b92ba029bba83542123c1ec33a6edd  Sextic/GapArc.lean
+0bbce5afe013b44bf030ed0cab0d3c651d5ab843cbea56e09ea92eef3b8f1b37  Sextic/GapBetween.lean
+54f98d413e5891922be4695c0a1ac56ea46fee140125dd1d4649fe9c271c5c1d  Sextic/GapExtend.lean
+db8079676603e4b1d76c148cbbcdd0ede0088ac5d772eb71f50018da5cce2875  Sextic/GapHalves.lean
+9790f2ed44782bf9396c5a0042b354dddb68ea90f006bbef54462f3759a0c687  Sextic/GapHull.lean
+df58e6794afea66c165f87cbb81627e095389f8c0acb821a5809a3f9acd5ff57  Sextic/GapInterval.lean
+7860e4d95dd6352ee97955a260aa4e5cf832f8b38da19b91268161c9e5efe8ba  Sextic/GapSides.lean
 78c409b2e5feb1ac7b88a37bdf57857ac10e751949a17a4dd5afaebddf8f222a  Sextic/Isolation.lean
-033f4d333f6e69e1bf11f7785f93036c778a44370e5228084921c0ee717bd0c7  Sextic/JetApprox.lean
+95064c607e4387cb36ed537020a19fdf02fdde266118df8a33c891157da99614  Sextic/JetApprox.lean
 17cecab654eb1ca1aee478effa6f9604f543fa5072e30e8267ac07a9fa1c7c41  Sextic/Journey.lean
 c3778c99f0bb83f36604237bf34bf5e1412d4f1a9caa19d77471e045259e1f83  Sextic/LocalBranch.lean
 78439906d8300492c9877f5e156f2b94d899af3cb1246e484afe2dcaf7339a28  Sextic/NearSection.lean
+bd2885ddf6ffadfb4f344cbd17dfd7e30f5bd780a388a418bc0631bbbd2c522f  Sextic/Nested.lean
+20e0fc36d7f04659d8b726da33c5474792d38ce6818125f6ac2f7f38adcd35eb  Sextic/Nesting/Components.lean
+7e0c46f52c7e9a07d4b10f38dad058ace9578eebfc7da75a28c1804c640a427c  Sextic/Nesting/Cover.lean
+7b0dcc08e213974f52895463075bcd0d145d867677ce94e668bff45a18327483  Sextic/Nesting/Global.lean
+7ee97b6cba5703fd7215bbc0fb77a2a8cf9907de32ec6dacfae8735d6a14d462  Sextic/Nesting/Implicit.lean
+711f1815d40f574f7c38cf6c4fddcd7b74aa28659f6f6e4592f29b127e5df013  Sextic/Nesting/Level.lean
+e5ba243aa1b14b14013e042ab3c9c2b5426b15068bba5aeae507af642a3216d3  Sextic/Nesting/Nearest.lean
+74836f19b1446b01bd4d0d9e60aec7054af0c07362a2a4d71b966f5d7de34bf1  Sextic/Nesting/Normal.lean
+0c0e563778de0235121585db1942806d24302210b8352a342feb911c8f52c809  Sextic/Nesting/Ray.lean
+b3c802301b18b65f690e634e51f37b0b3ebd1785a5d0a445a0422f8a25981e8d  Sextic/Nesting/Side.lean
 408b62f9d9f24de5b90b6eb3a161dcbcce0bf62ca8165d5105230f29ca04ee86  Sextic/Orbit/Arc.lean
 e0aecf93a4a8aacba5d3c8a07776c9122accdde7a87305e661ac8bed1ce03644  Sextic/Orbit/Basic.lean
 2d5d9c5903b1149cd82916d713406ce1b21bb1f5c656ee4bec7c8c8b75ee44d2  Sextic/Orbit/Disjoint.lean
@@ -197,16 +252,19 @@ a506d6d1f26d9d8dee2623419949d5cf770c5e7a07fe5207f7de69036145d049  Sextic/TailBox
 7feac36582c7894eb326ae6c0eb8dc2e9897603418386b199dfabd94cb6e4eb0  Sextic/TailFlow.lean
 50674c1958f1eddcf78b396cdcc82ca126e295615958fd673b2e6fbefd417670  Sextic/TailLeg.lean
 e56ac4fa42ec5954790c8f853ed789ed9fa36836851764eeabca43d087d73425  Sextic/Transition.lean
+3d988c9f5f16748396d424f0d4eeec9f8a8307a8c5046cba778c1fca009d544d  Sextic/Trap.lean
 4b3fade3b1796e61d20acf6c5fef7267117764239fafdf64e9bd2d6831a00916  Sextic/Turning.lean
-7f4362825861803be2159a5b4adc5a4e6ec73a2996b72a7d3ce027f26c8d1125  Sextic.lean
+b7765a0333195a2c33887e3f9cc844f3c0bb6c8dbd46d5a88b94104dd1b6d675  Sextic/Whole.lean
+7636f297d815944d09f354132914a4296a2b678c921bc1e34d5104e3d95c1e67  Sextic.lean
 88af8c324ed3e6adae61fb11d075af82c71f2705c0f6c3424f3b53d0b47d9790  Statement.lean
-3eac8f5bf30280428e63d43b7a2fd7e678e9db746f5fab8fd78a233ef76ef51b  Solution.lean
-e89553b94521c263ef84eedc24ca26f787ec9ecf6457259ecdbb48c5eeed7a6b  Challenge.lean
-1a99d46f2ab5b98e9d3f3377a7e26f051545e37041f6929bfd206a04c7e26387  Compare.lean
-1c61f74b7a9bccd5097925a8802633248759d3955d92021647dad944da58e2ab  comparator.json
-aacebc2702900110602c1b0d7a1743d9a8f2048474f224d93d6417aa7481b02d  Replay.lean
-7bc833b5fb503fc50044235a14b7c0bc535f83bca6bac7d79c396ff7de5d8491  Audit.lean
+c5f5214ccaa2f2f89404df9e1ca21a3d43db7d85af7bace2ae90521727d5d02d  FullStatement.lean
+5d250ed7e9a7a00f7f6d68414a7901c102d033b0d09f9ab42b68422c5908c7d8  Solution.lean
+d298fac81dc39105cce719f12b7de93e20fae3df433e661976cad9cfcb8acb1a  Challenge.lean
+e8bc6362a5b3a98d925c674214d432fa9989787e1609a843d6a3ea78f37a5ae9  Compare.lean
+0d731a0e40340202ceef33375bb8cfcc496282568fa945ac1d1f915acd6a9f72  comparator.json
+9efda04330ba2ed93df35ede935086adb502463c412cca115a27f415641f2fce  Replay.lean
+29c3d25a1f98cb36e3fa7b5727382aaf51edf28bf8ca3d4f1f944337b9966515  Audit.lean
 c29601259f1cd8be9613dd12cb507038a5015a2f1d51d47a8019f3709d21a935  lake-manifest.json
 ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c  lean-toolchain
-ad4de800599e10f526cef3f00027b27d1b4c678f2722dd3d3bd3edc8cf46dcba  lakefile.toml
-489c62f1227fba39cd3092989c289e6c5b3d8626d1eb27cd5356130a371a2d48  recheck.py
+5ee6f0f6b9f6a1e16a7afbbf18c88367909be7cf96e94db7b7b2c7e726309779  lakefile.toml
+3e9b4ca9001127657445c1d797a316f594db22100f2193357e7fd16625d70347  recheck.py

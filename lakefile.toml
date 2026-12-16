@@ -1,5 +1,5 @@
 name = "sextic"
-version = "0.2.0"
+version = "0.3.0"
 defaultTargets = ["Sextic", "Solution"]
 
 [leanOptions]
@@ -16,6 +16,9 @@ name = "Sextic"
 
 [[lean_lib]]
 name = "Statement"
+
+[[lean_lib]]
+name = "FullStatement"
 
 [[lean_lib]]
 name = "Solution"

@@ -15,8 +15,12 @@ import Solution
 #print Sextic.countAt
 #print Sextic.count
 #print Sextic.SharedCycles
+#print Sextic.interiorOf
+#print Sextic.NestedCycles
 #print Sextic.HyperbolicAt
 #print Sextic.Hit
+#check Sextic.theorem_1_1
+#check Sextic.exact_nested
 #check Sextic.exact_shared
 #check Sextic.exact_field
 #check Sextic.hilbert_lower
@@ -29,6 +33,13 @@ import Solution
 #check Sextic.count_ratio
 
 #print axioms Sextic.circuit_return
+#print axioms Sextic.nesting
+#print axioms Sextic.horizontal_clock
+#print axioms Sextic.trap_cross
+#print axioms Sextic.Gap.between
+#print axioms Sextic.whole_approximation
+#print axioms Sextic.exact_nested
+#print axioms Sextic.theorem_1_1
 #print axioms Sextic.exact_shared
 #print axioms Sextic.exact_field
 #print axioms Sextic.hilbert_lower
@@ -45,3 +56,6 @@ import Solution
 #print axioms beats_half_fourth_power
 #print axioms Sextic.Palomar.sextic
 #print axioms Sextic.Palomar.isolated_trajectories
+#print axioms nested_trajectories
+#print axioms Sextic.Palomar.nested_trajectories
+#print axioms Sextic.Palomar.count_error

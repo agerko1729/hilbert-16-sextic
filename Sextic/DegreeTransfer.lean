@@ -20,7 +20,7 @@ variable {b : ℕ} {η : ℝ} (H : RationalApproximation b η)
 def mapAt (κ : ℝ) : ℝ → ℝ :=
   Degree.returnMap (Degree.approxField H.data b κ) (-2*H.data.R)
 
-private def Works (V : ℝ → Field) (i : Fin (b^2-1)) (κ θ : ℝ) : Prop :=
+def Works (V : ℝ → Field) (i : Fin (b^2-1)) (κ θ : ℝ) : Prop :=
   let y := phaseOrdinate H.data.R H.e i
   let P := Degree.returnMap (V κ) (-2*H.data.R)
   let f := displacement P y (H.factor i)
@@ -88,7 +88,7 @@ private theorem works_near {V : ℝ → Field} (hV : V 0 = Degree.approxField H.
   obtain ⟨t,z,hz⟩ := hr
   exact ⟨t,z,hz.toHit⟩
 
-private theorem works_all {V : ℝ → Field} (hV : V 0 = Degree.approxField H.data b 0)
+theorem works_all {V : ℝ → Field} (hV : V 0 = Degree.approxField H.data b 0)
     (hflow : ∀ q, ∃ F, Continuation.Runs V F q 0) :
     ∀ᶠ κ in 𝓝[>] (0 : ℝ), ∀ i θ, θ ∈ window (orderAt b) → H.Works V i κ θ := by
   apply Filter.Eventually.filter_mono nhdsWithin_le_nhds
