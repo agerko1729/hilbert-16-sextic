@@ -6,7 +6,7 @@ project:
     polynomial vector field of exact degree n has at least N(n) = (b² − 1)b⁴
     nested hyperbolic limit cycles enclosing a common point. Each meets
     one common open vertical ray transversely and exactly once. A single
-    smooth first-return map works on the entire closed segment between
+    real analytic first-return map is defined on the closed segment between
     the extreme intersections. The guaranteed count N(n) equals n⁶/29⁶
     up to O(n⁵). The limit inferior of H(n)/n⁶ is at least 1/29⁶, where
     H(n) is the supremum of the cycle count over fields of degree at most n.
@@ -19,14 +19,26 @@ classification:
 sources:
   - title: "A sextic lower bound for the Hilbert number via nested limit cycles"
     type: paper
-    id: "https://github.com/agerko1729/hilbert-16-sextic/blob/main/paper/hilbert-sextic.pdf"
-    location: "15-page manuscript, Theorem 1.1 on page 1 and §6.2"
+    id: "https://github.com/agerko1729/hilbert-16-sextic/blob/d4d5d1307ef08329ffd84a7f21dc1b198c119443/paper/v2/hilbert-sextic.pdf"
+    location: "25-page revision, Theorem 1.1 on page 1 and §6.2 on pages 15–17"
     relationship: formalizes
     note: >-
-      The unbylined manuscript is included at paper/hilbert-sextic.pdf.
-      Its SHA-256 is a5b9f4b8660138423ff4053820f785665e49b2a6bc5fac4df7fc172cd87c13b0.
-      The supplementary material section describes the Lean 4.19.0
-      version of the expanded proof. This repository ports it to 4.35.0.
+      The SHA-256 of paper/v2/hilbert-sextic.pdf is
+      28c6b63bc1c7fef6c14ae0e8d11a713a277f99e2290ec921c8cd9f787c373c3f.
+      The four Lean 4.35.0 targets cover Theorem 1.1.
+      Appendix A describes the separate Lean 4.19.0 project under
+      paper/v2/SexticProof. Its additional results, including Lemma 2.2
+      and Section 8, are outside this Comparator configuration.
+  - title: "A sextic lower bound for the Hilbert number via nested limit cycles"
+    type: paper
+    id: "https://github.com/agerko1729/hilbert-16-sextic/blob/7f2d426f0f47f1c041b66e2c82e322130ea2b876/paper/hilbert-sextic.pdf"
+    location: "Earlier 15-page manuscript, Theorem 1.1 on page 1 and §6.2"
+    relationship: formalizes
+    note: >-
+      This version remains at paper/hilbert-sextic.pdf. Its SHA-256 is
+      a5b9f4b8660138423ff4053820f785665e49b2a6bc5fac4df7fc172cd87c13b0.
+      It describes the return map as smooth. The nested trajectory
+      statement already uses the analytic order.
   - title: "A sextic lower bound for the number of limit cycles"
     type: paper
     id: "https://github.com/agerko1729/hilbert-16-sextic/blob/32bc37a5002a0ccaef1b930fad5b1f53a6c3b6df/paper/sextic.pdf"
@@ -120,8 +132,10 @@ alignment:
       status: "proved"
       note: >-
         The trajectory statement follows from Sextic.exact_nested.
-        It includes nesting, hyperbolicity and smooth first returns
+        It includes nesting, hyperbolicity and real analytic first returns
         throughout the segment for the same field, cycles and section.
+        In the pinned Mathlib, ContDiffAt at order ⊤ implies AnalyticAt
+        by ContDiffAt.analyticAt.
     - source: "Theorem 1.1, asymptotic estimate of the guaranteed count"
       lean: "Sextic.Palomar.count_error"
       module: "Solution"
