@@ -1,0 +1,79 @@
+version: "v0.4"
+project:
+  name: "A sextic lower bound for the number of limit cycles"
+  description: >-
+    For every integer n ≥ 58, set b = 2 floor(n/58). One planar real
+    polynomial vector field of exact degree n has at least (b² − 1)b⁴
+    distinct limit cycles. The limit inferior of H(n)/n⁶ is at least
+    1/29⁶, where H(n) is the extended supremum over fields of degree
+    at most n.
+  authors: ["Alex Gerko"]
+  responsible_maintainers: ["Alex Gerko"]
+  license: "0BSD"
+classification:
+  arxiv: ["math.DS"]
+  msc2020: ["34C07", "34C08", "37C27"]
+sources:
+  - title: "A sextic lower bound for the number of limit cycles"
+    authors: ["Anonymous"]
+    type: paper
+    location: "16 December 2026, paper/sextic.pdf, theorem and consequence on page 1"
+    relationship: formalizes
+    note: >-
+      The proof note has no byline. Section 12 describes the relation
+      between the mathematical argument and the Lean development.
+related_formalizations:
+  - id: "https://github.com/agerko1729/hilbert-16-uniform"
+    relationship: adapts
+    note: >-
+      The definitions of periodic orbits, limit cycles and the Hilbert
+      number and parts of the proofs about flows and continuation are
+      adapted from earlier Hilbert 16 work. No uniform upper bound is
+      assumed.
+status:
+  scope: >-
+    Cycles are distinct images of global nonconstant periodic solutions.
+    Each admits an open neighbourhood containing no other whole periodic
+    image. The library also proves that the counted cycles meet one
+    common open vertical ray transversely, once each, with hyperbolic
+    first returns. The result is a lower bound. It gives no numerical
+    choices of the final coefficients.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+fidelity:
+  divergences: >-
+    The common section and the local first returns are proved in
+    Sextic.exact_shared. The proof note alone gives the annulus
+    argument and discusses the return map across the gaps.
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        AI agents assisted with the mathematical construction, the proof
+        note, the Lean development and the checks for publication.
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex"]
+  notes: >-
+    The verification report records the local comparison of the two
+    statement types, the axiom audit and the Lean kernel replay.
+    The external libraries are trusted. There has been no independent
+    mathematical peer review or Palomar verification of this release.
+alignment:
+  namespace: "Sextic.Palomar"
+  statements:
+    - source: "Limit inferior on page 1 of the proof note"
+      lean: "Sextic.Palomar.sextic"
+      module: "Solution"
+      status: "proved"
+      note: "The unconditional asymptotic statement follows from Sextic.sextic."
+    - source: "Exact degree and cycle count in the theorem on page 1"
+      lean: "Sextic.Palomar.isolated_trajectories"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The trajectory statement follows from Sextic.exact_shared.
+        The two placeholders in Challenge.lean are excluded from
+        the proof and the sorry count.
