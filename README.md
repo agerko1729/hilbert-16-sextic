@@ -8,7 +8,7 @@ $$
 \liminf_{n\to\infty}\frac{H(n)}{n^6}\ge\frac{1}{29^6}.
 $$
 
-For each integer $n\ge 58$, put $b=2\lfloor n/58\rfloor$. [`Sextic.exact_nested`](Sextic.lean) gives **one field of exact degree $n$** with at least $N(n)=(b^2-1)b^4$ **nested hyperbolic limit cycles**. They enclose a common point. Each crosses the same open vertical ray exactly once, transversely. One real analytic first-return map is defined throughout the closed segment between the extreme intersections. Its derivative is positive and differs from one at each counted fixed point.
+For each integer $n\ge 58$, put $b=2\lfloor n/58\rfloor$. [`Sextic.exact_nested`](Sextic.lean) gives **one field of exact degree $n$** with at least $N(n)=(b^2-1)b^4$ **nested hyperbolic limit cycles**. They enclose a common point. Each crosses the same open vertical ray exactly once, transversely. One first-return map is real analytic at every point of the closed segment between the extreme intersections, including both endpoints. Its derivative is positive and differs from one at each counted fixed point.
 
 The guaranteed count satisfies $N(n)=n^6/29^6+O(n^5)$. The theorem gives no upper bound on $H(n)$ or on the total number of cycles of the constructed field. The final coefficients are chosen by existence arguments.
 
@@ -17,7 +17,7 @@ The guaranteed count satisfies $N(n)=n^6/29^6+O(n^5)$. The theorem gives no uppe
 | Project | Results | Verification record |
 |---|---|---|
 | [Lean 4.19.0 supplement](paper/v2/SexticProof/README.md) | Theorem 1.1, Remark 1.2, Table 1, Lemma 2.2 and the results of Section 8 | [Kernel replay, including the library dependencies](paper/v2/SexticProof/extended-check.txt) |
-| [Lean 4.35.0 project at the repository root](Sextic.lean) | Theorem 1.1, with four statements prepared for Palomar | [Local build, replay and comparison](verification.txt) |
+| [Lean 4.35.0 project at the repository root](Sextic.lean) | Theorem 1.1, with four statements checked by Palomar | [Local build, replay and comparison](verification.txt) |
 
 Appendix A of the paper describes the first project. It proves the
 exact trace degree, both bounds on the prescribed count, the estimate
@@ -86,7 +86,9 @@ lake env leanchecker --from-export .lake/build/targets.ndjson
 
 Lean 4.35.0 accepted the export from the Windows build. It was 413,461,207 bytes with SHA-256 `cd5eefedbf8285c20972bbf0d6f9d50171a9fe720e873fbcc15cb522ea9b323c`. The export is generated locally and is outside version control.
 
-The [mechanical preflight at `7f2d426`](https://github.com/agerko1729/hilbert-16-sextic/actions/runs/49798356915) passed for the four root theorems. Their proof and build inputs are unchanged here. To repeat the checks, run the [manual preflight](.github/workflows/palomar-preflight.yml) on the public commit and inspect its report. The [Comparator configuration](comparator.json) names the four theorems above and requests a check by the independent Nanoda kernel. The [metadata](formalization.yaml) records their correspondence with Theorem 1.1. The preflight does not register the result.
+The [GitHub preflight](https://github.com/agerko1729/hilbert-16-sextic/actions/runs/49839942476) and [Palomar’s mechanical verification](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49842360494) passed on the [standalone Lean 4.35.0 project at `c50789e`](https://github.com/agerko1729/hilbert-16-sextic/tree/c50789e3d6953b91a1cdb10a19ba9900d0f7bf4a). Con Ron and Nanoda accepted all four targets. The root project here has the same Lean sources, [Comparator configuration](comparator.json), [metadata](formalization.yaml) and [local verification report](verification.txt).
+
+To repeat the full check, select `codex/palomar-sextic` in the [manual preflight](https://github.com/agerko1729/hilbert-16-sextic/actions/workflows/palomar-preflight.yml) and inspect `mechanical-report.json`. Palomar checks every Lean source in the commit. The standalone branch contains the 4.35.0 project and cites the manuscripts by commit. The `main` branch also contains the manuscripts, figures and the separate 4.19.0 project.
 
 The [verification report](verification.txt) includes the check results and SHA-256 digests. To regenerate it offline with Python 3.10+ and a **new** output directory, use
 

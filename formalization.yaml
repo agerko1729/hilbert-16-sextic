@@ -5,9 +5,10 @@ project:
     For every integer n ≥ 58, set b = 2 floor(n/58). One planar real
     polynomial vector field of exact degree n has at least N(n) = (b² − 1)b⁴
     nested hyperbolic limit cycles enclosing a common point. Each meets
-    one common open vertical ray transversely and exactly once. A single
-    real analytic first-return map is defined on the closed segment between
-    the extreme intersections. The guaranteed count N(n) equals n⁶/29⁶
+    one common open vertical ray transversely and exactly once. One
+    first-return map is real analytic at every point of the closed segment
+    between the extreme intersections, including both endpoints.
+    The guaranteed count N(n) equals n⁶/29⁶
     up to O(n⁵). The limit inferior of H(n)/n⁶ is at least 1/29⁶, where
     H(n) is the supremum of the cycle count over fields of degree at most n.
   authors: ["Alex Gerko"]
@@ -23,11 +24,11 @@ sources:
     location: "25-page revision, Theorem 1.1 on page 1 and §6.2 on pages 15–17"
     relationship: formalizes
     note: >-
-      The SHA-256 of paper/v2/hilbert-sextic.pdf is
+      The SHA-256 of the cited PDF is
       28c6b63bc1c7fef6c14ae0e8d11a713a277f99e2290ec921c8cd9f787c373c3f.
       The four Lean 4.35.0 targets cover Theorem 1.1.
-      Appendix A describes the separate Lean 4.19.0 project under
-      paper/v2/SexticProof. Its additional results, including Lemma 2.2
+      Appendix A describes the separate Lean 4.19.0 project at
+      paper/v2/SexticProof in the cited commit. Its additional results, including Lemma 2.2
       and Section 8, are outside this Comparator configuration.
   - title: "A sextic lower bound for the Hilbert number via nested limit cycles"
     type: paper
@@ -35,29 +36,31 @@ sources:
     location: "Earlier 15-page manuscript, Theorem 1.1 on page 1 and §6.2"
     relationship: formalizes
     note: >-
-      This version remains at paper/hilbert-sextic.pdf. Its SHA-256 is
+      The SHA-256 of this earlier PDF is
       a5b9f4b8660138423ff4053820f785665e49b2a6bc5fac4df7fc172cd87c13b0.
       It describes the return map as smooth. The nested trajectory
-      statement already uses the analytic order.
+      statement at the cited commit already uses the analytic order.
   - title: "A sextic lower bound for the number of limit cycles"
     type: paper
     id: "https://github.com/agerko1729/hilbert-16-sextic/blob/32bc37a5002a0ccaef1b930fad5b1f53a6c3b6df/paper/sextic.pdf"
     location: "16 December 2026, paper/sextic.pdf, theorem and consequence on page 1"
     relationship: background
     note: >-
-      The proof note has no byline. Section 12 describes the relation
+      The SHA-256 of the proof note is
+      4f9722c67f476f5e3feca197967ca11a0a3f69dd168b5e84cb1873a8afae1570.
+      Section 12 describes the relation
       between the mathematical argument and the original Lean 4.19.0
       development, before the geometry of the nest was formalized.
   - title: "A power lower bound for the Hilbert numbers of planar polynomial vector fields"
     authors: ["Jihao Liu", "Chaoyang Qin", "Xiaoming Sun"]
     type: paper
-    id: "https://arxiv.org/abs/2611.37789"
+    id: "https://arxiv.org/abs/2611.37789v1"
     relationship: background
     note: "An earlier lower bound with exponent 2.221004."
   - title: "A quartic lower bound for the Hilbert number"
     authors: ["Erik Lundberg"]
     type: paper
-    id: "https://arxiv.org/abs/2612.01169"
+    id: "https://arxiv.org/abs/2612.01169v1"
     relationship: background
     note: "An earlier construction with at least m⁴ cycles in degree at most 12m."
 related_formalizations:
@@ -67,14 +70,21 @@ related_formalizations:
   - id: "https://github.com/agerko1729/hilbert-16-sextic/tree/663be9f876d6e684e1c317843eb77a2a990c2d90"
     relationship: builds-on
     note: "The first port to Lean 4.35.0. This version retains both earlier targets."
-  - id: "https://github.com/agerko1729/hilbert-16-uniform"
+  - id: "https://github.com/agerko1729/hilbert-16-sextic/tree/7f2d426f0f47f1c041b66e2c82e322130ea2b876"
+    relationship: builds-on
+    note: >-
+      The four theorem types and their proofs are unchanged from this
+      Lean 4.35.0 project. The present snapshot describes the analytic
+      order explicitly and cites each manuscript by an immutable commit.
+  - id: "https://github.com/agerko1729/hilbert-16-uniform/tree/af7ca30d0696420ea7149856c6a52b07fa7e66d5"
     relationship: adapts
     note: >-
       The definitions of periodic orbits, limit cycles and the Hilbert
       number and parts of the proofs about flows and continuation are
-      adapted from earlier Hilbert 16 work. No uniform upper bound is
-      assumed. The crossing and nesting proofs also credit Gerko's
-      earlier TwoNests development.
+      adapted from Gerko's earlier Lean 4.19.0 Hilbert16 development.
+      The link identifies its separate public Lean 4.35.0 release.
+      No uniform upper bound is assumed. The crossing and nesting proofs
+      also credit Gerko's earlier TwoNests development.
 status:
   scope: >-
     Cycles are distinct images of global nonconstant periodic solutions.
@@ -132,9 +142,11 @@ alignment:
       status: "proved"
       note: >-
         The trajectory statement follows from Sextic.exact_nested.
-        It includes nesting, hyperbolicity and real analytic first returns
-        throughout the segment for the same field, cycles and section.
-        In the pinned Mathlib, ContDiffAt at order ⊤ implies AnalyticAt
+        The same field, cycles and ray witness nesting and hyperbolicity.
+        One map gives positive-time first returns throughout the segment
+        and near each counted intersection. It is real analytic at every
+        point of the closed segment, including both endpoints. In the
+        pinned Mathlib, ContDiffAt ℝ ⊤ P y implies AnalyticAt ℝ P y
         by ContDiffAt.analyticAt.
     - source: "Theorem 1.1, asymptotic estimate of the guaranteed count"
       lean: "Sextic.Palomar.count_error"

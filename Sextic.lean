@@ -14,8 +14,8 @@ open scoped ENNReal
 namespace Sextic
 
 /-- A single field has the counted nested hyperbolic cycles, each meeting
-one open ray once. The same first-return function is defined and smooth
-throughout the closed segment spanned by the intersections. -/
+one open ray once. One first-return map is real analytic at every point
+of the closed segment spanned by the intersections, including both endpoints. -/
 theorem exact_nested {n : ℕ} (hn : 58 ≤ n) :
     ∃ V : Field, DegreeLE V n ∧ (V 1).totalDegree = n ∧ NestedCycles V (countAt n) :=
   exact_nested_of_whole (@whole_approximation) hn

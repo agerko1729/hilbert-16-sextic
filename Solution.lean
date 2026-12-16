@@ -36,8 +36,9 @@ open Set Topology
 /-- The cycles of one field are nested around a common point. Each intersects
 the same open vertical ray once. The single function P gives positive-time
 first returns on the entire closed segment of intersections, and near each
-counted intersection. It is smooth on the segment. Each counted fixed point
-has a positive multiplier different from one.
+counted intersection. It is real analytic at every point of the segment,
+including both endpoints. Each counted fixed point has a positive multiplier
+different from one.
 
 Here inside C collects the bounded components of the complement of C.
 The equality at the common point makes this a single bounded component. -/
