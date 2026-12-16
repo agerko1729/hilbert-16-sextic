@@ -1,5 +1,9 @@
-import Sextic.PassageFlow
-import Mathlib.Topology.Algebra.Polynomial
+module
+
+public import Sextic.PassageFlow
+public import Mathlib.Topology.Algebra.Polynomial
+
+@[expose] public section
 
 /-! Pointwise rational operations on bounded continuous trajectories. -/
 

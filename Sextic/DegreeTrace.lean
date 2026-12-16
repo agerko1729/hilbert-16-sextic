@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.RingTheory.Coprime.Lemmas
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.RingTheory.Coprime.Lemmas
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-!
 # Newton sums on a rational fibre, counting multiplicity
@@ -191,9 +195,8 @@ theorem pencil_moment {N E : Polynomial ℝ} {m : ℕ} (hm : 0 < m)
   have hcoeff := (Rep.const m (N.natDegree-j) (N.coeff j)).sub he
   apply (Rep.smul N.leadingCoeff⁻¹ hcoeff).congr
   intro s
-  have hf := eq_prod_roots_of_splits_id (IsAlgClosed.splits (pencil N E s))
+  have hf := (IsAlgClosed.splits (pencil N E s)).eq_prod_roots
   have hfc := congrArg (fun p : Polynomial ℂ => p.coeff j) hf
-  dsimp only [] at hfc
   rw [coeff_C_mul, pencil_lead hlt, pencil_coeff] at hfc
   simp only [Complex.ofReal_inv, hfc, ← mul_assoc, inv_mul_cancel₀ hl, one_mul, factors]
 

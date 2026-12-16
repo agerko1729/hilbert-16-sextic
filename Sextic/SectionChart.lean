@@ -1,5 +1,9 @@
-import Sextic.LocalBranch
-import Sextic.NearSection
+module
+
+public import Sextic.LocalBranch
+public import Sextic.NearSection
+
+@[expose] public section
 
 /-! Energy and height are local coordinates at transverse strip crossings. -/
 

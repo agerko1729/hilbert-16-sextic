@@ -1,8 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Integrals
-import Mathlib.MeasureTheory.Integral.IntegralEqImproper
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # The mass of an oriented impulse
@@ -79,7 +83,6 @@ theorem integral_impulse {w : ℝ} (hw : w ≠ 0) :
   · rename_i h
     rw [abs_of_nonpos (not_lt.mp h)]
     field_simp
-    ring
 
 theorem oriented_integral_impulse {w : ℝ} (hw : w ≠ 0) :
     direction w * (∫ v, impulse w v) = Real.pi := by

@@ -1,4 +1,8 @@
-import Sextic.Crossing
+module
+
+public import Sextic.Crossing
+
+@[expose] public section
 
 /-! Isolation for arbitrary polynomial vector fields on the plane. -/
 open Set Filter Topology Hilbert16

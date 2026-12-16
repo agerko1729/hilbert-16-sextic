@@ -1,6 +1,10 @@
-import Sextic.PowerScales
-import Sextic.PairBranch
-import Sextic.PhaseEnergy
+module
+
+public import Sextic.PowerScales
+public import Sextic.PairBranch
+public import Sextic.PhaseEnergy
+
+@[expose] public section
 
 /-! Specialize the complex branch to the concrete family of power scales. -/
 

@@ -1,5 +1,9 @@
-import Sextic.PassageAction
-import Mathlib.Topology.Algebra.Polynomial
+module
+
+public import Sextic.PassageAction
+public import Mathlib.Topology.Algebra.Polynomial
+
+@[expose] public section
 
 /-!
 # The two limiting passage maps
@@ -114,7 +118,7 @@ theorem central_variation {K : ℕ} {W : Polynomial ℝ} {a : ℝ} (hw : W.eval 
   refine ⟨hb.2.1, hb.2.2, ?_⟩
   intro g d hg
   have hh := hg.comp_of_eq 0 hb.2.2 hb.2.1.symm
-  convert hh using 1
+  convert! hh using 1
   ring
 
 /-- Equation (10) in increasing time. Here `q` is the energy derivative `g'`. -/
@@ -138,7 +142,7 @@ theorem outer_variation {K : ℕ} {S : Polynomial ℝ} {q : ℝ → ℝ} {a : �
   refine ⟨hb.2.1, ?_⟩
   intro g hg
   have hh := hg.comp_of_eq 0 hb.2.2 hb.2.1.symm
-  convert hh using 1
+  convert! hh using 1
   unfold outerField
   rw [integral_const_mul, integral_weight, ← hd.2]
   calc

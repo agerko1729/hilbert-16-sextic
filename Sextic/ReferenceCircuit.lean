@@ -1,6 +1,10 @@
-import Sextic.ChartOrder
-import Sextic.FarGeometry
-import Sextic.DegreeBottom
+module
+
+public import Sextic.ChartOrder
+public import Sextic.FarGeometry
+public import Sextic.DegreeBottom
+
+@[expose] public section
 
 /-!
 # Traversal of the reference oval
@@ -38,12 +42,12 @@ theorem upper_journey (hg : ContDiff ℝ ⊤ g) (hd : ∀ t, deriv g t = Degree.
     rw [← hd]
     exact (hg.differentiable (by simp) t).hasDerivAt
   induction B using Finset.induction_on_min with
-  | h0 =>
+  | empty =>
     intro X Y hX hY hx hy hxy hlow _ hall
     rw [Finset.sum_empty]
     exact hord hX hY (Degree.upper_leg hR hder hxy hX.label.self_of_nhds hx
-      hY.label.self_of_nhds hy hlow (fun t ht he => Finset.not_mem_empty t (hall t ht he)))
-  | step a B hmin ih =>
+      hY.label.self_of_nhds hy hlow (fun t ht he => Finset.notMem_empty t (hall t ht he)))
+  | insert a B hmin ih =>
     intro X Y hX hY hx hy hxy hlow hB hall
     obtain ⟨hpos, he⟩ := hB a (Finset.mem_insert_self _ _)
     obtain ⟨hne, hdn, hr⟩ := hcross a he

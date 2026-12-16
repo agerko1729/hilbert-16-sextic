@@ -1,5 +1,9 @@
-import Sextic.FarCorrection
-import Sextic.Spectrum
+module
+
+public import Sextic.FarCorrection
+public import Sextic.Spectrum
+
+@[expose] public section
 
 /-! The corrected trace, converted to the ordinate on the lower section.
 Its C¹ limit is taken after all the spectral scales have been fixed. -/
@@ -34,7 +38,7 @@ lemma minus_ordinate {m : ℕ} {R s : ℝ} (hR : (m:ℝ) < R) (hs : 0 < s) :
   rw [(ordinate_hasStrictDerivAt hR hs).hasDerivAt.deriv,hh,Real.sqrt_mul (sq_nonneg _),
     Real.sqrt_sq hr.le]
   generalize Real.sqrt (1+(s-m)/R) = w at hn ⊢
-  field_simp; ring
+  field_simp
 
 namespace Spectrum
 variable {m K : ℕ} (a : Spectrum m K) (v : Far a.u) (P : Polynomial ℝ) (i : Fin (m-1))

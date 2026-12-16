@@ -1,5 +1,9 @@
-import Sextic.ProductScales
-import Sextic.SignScales
+module
+
+public import Sextic.ProductScales
+public import Sextic.SignScales
+
+@[expose] public section
 
 /-!
 # The real branches taken simultaneously

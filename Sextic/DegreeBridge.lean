@@ -1,4 +1,8 @@
-import Sextic.Conclusion
+module
+
+public import Sextic.Conclusion
+
+@[expose] public section
 
 /-! Finite-time assumptions before clearing denominators and shearing. -/
 

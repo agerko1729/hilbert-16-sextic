@@ -1,5 +1,9 @@
-import Sextic.PassageInnerFinite
-import Sextic.PassageLeg
+module
+
+public import Sextic.PassageInnerFinite
+public import Sextic.PassageLeg
+
+@[expose] public section
 
 /-!
 # Rational central crossing as a transition jet

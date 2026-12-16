@@ -1,6 +1,10 @@
-import Sextic.Journey
-import Sextic.ReferenceGraph
-import Sextic.PassageImpulse
+module
+
+public import Sextic.Journey
+public import Sextic.ReferenceGraph
+public import Sextic.PassageImpulse
+
+@[expose] public section
 
 /-! Direction and order of the two section gates at a strip crossing. -/
 
@@ -83,7 +87,7 @@ private theorem central_order (c : SectionChart g A.R t 0 s)
   let X := fun y => (c.atZ y s) 0
   have hmon : ∀ᶠ y in 𝓝 (0 : ℝ), (v (X y) < v t → X y < t) ∧
       (v t < v (X y) → t < X y) :=
-    c.atZ_near.eventually (near_increasing (hv.continuous_deriv le_top) hv.continuous hdv)
+    c.atZ_near.eventually (near_increasing (hv.continuous_deriv (by simp)) hv.continuous hdv)
   have hen : ∀ᶠ y in 𝓝 (0 : ℝ), g (X y) + y + y ^ 2 / (4 * A.R) = s :=
     ((continuous_id.prodMk continuous_const).tendsto (0 : ℝ)).eventually c.energy
   have hdir : d = 1 ∨ d = -1 := by unfold d crossDir Passage.direction; split_ifs <;> simp
@@ -116,7 +120,7 @@ private theorem SectionChart.gate_sections (c : SectionChart g A.R t z s)
       (c.atZ (z - d * H) s) 0 ∈ B ∧ (c.atZ (z + d * H) s) 0 ∈ B := by
   have hc : Continuous (Degree.gPrime A) := by
     rw [← funext hd]
-    exact hg.continuous_deriv le_top
+    exact hg.continuous_deriv (by simp)
   have hsec := c.sections ht hc ((hd t).symm.trans_ne hn)
   have hnear := c.atZ_near.eventually hB
   have h₁ : Tendsto (fun H : ℝ => z - d * H) (𝓝[>] 0) (𝓝 z) := by
@@ -154,7 +158,7 @@ theorem CrossReady.central {B : Set ℝ} (hr : CrossReady g A s t 0 f)
 /-- The two turning gates lie on opposite graphs. The horizontal
 coordinates of both remain close to the turning point. -/
 theorem CrossReady.turn {B : Set ℝ} (hr : CrossReady g A s t (-2 * A.R) f)
-    (ht : t ≠ 0) (hg : ContDiff ℝ ⊤ g) (hR : 0 < A.R)
+    (ht : t ≠ 0) (hg : ContDiff ℝ ⊤ g) (_hR : 0 < A.R)
     (hd : ∀ x, deriv g x = Degree.gPrime A x)
     (hn : deriv g t ≠ 0) (hs : g t = A.R + s) (hB : B ∈ 𝓝 t) :
     ∃ X Y : ℝ → Plane, Degree.Section g A s 1 X ∧ Degree.Section g A s 1 Y ∧

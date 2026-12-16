@@ -1,5 +1,9 @@
-import Sextic.PowerScales
-import Sextic.Orientation
+module
+
+public import Sextic.PowerScales
+public import Sextic.Orientation
+
+@[expose] public section
 
 /-! Scale separation survives the large power K. -/
 noncomputable section

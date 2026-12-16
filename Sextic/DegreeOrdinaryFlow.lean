@@ -1,4 +1,8 @@
-import Sextic.DegreeBottom
+module
+
+public import Sextic.DegreeBottom
+
+@[expose] public section
 
 /-!
 # The cleared field as an analytic two-parameter family
@@ -34,15 +38,15 @@ theorem analytic_onCurve (P : MvPolynomial (Fin 2) ℝ) (q : Curve) :
   | mul_X P i hP =>
       let L : Plane →L[ℝ] ℝ := ContinuousLinearMap.proj i
       have h : onCurve (P * MvPolynomial.X i) =
-          fun r => onCurve P r * (L.compLeftContinuousCompact I) r := by
+          fun r => onCurve P r * (L.compLeftContinuous ℝ I) r := by
         ext r t
         change MvPolynomial.eval (r t) _ = MvPolynomial.eval (r t) P * r t i
         rw [map_mul, MvPolynomial.eval_X]
       rw [h]
-      exact hP.fun_mul ((L.compLeftContinuousCompact I).analyticAt q)
+      exact hP.fun_mul ((L.compLeftContinuous ℝ I).analyticAt q)
 
 def insertCoord (i : Fin 2) : ScalarCurve →L[ℝ] Curve :=
-  ((ContinuousLinearMap.id ℝ ℝ).smulRight (Pi.single i 1 : Plane)).compLeftContinuousCompact I
+  ((ContinuousLinearMap.id ℝ ℝ).smulRight (Pi.single i 1 : Plane)).compLeftContinuous ℝ I
 
 abbrev Inputs := Source (ℝ × ℝ) × Curve
 
@@ -151,8 +155,8 @@ private def ordinaryFamily (A : Data) : Family (State (ℝ × ℝ)) where
   speed_apply w q t := by
     funext i
     fin_cases i <;> simp [insertCoord, velocity, onCurve]
-  analytic_speed z :=
-    (((insertCoord 0).analyticAt _).comp (good_field A 0 z)).fun_add
+  analytic_speed z := by
+    exact (((insertCoord 0).analyticAt _).comp (good_field A 0 z)).fun_add
       (((insertCoord 1).analyticAt _).comp (good_field A 1 z))
 
 theorem ordinary_local (A : Data) (q : State (ℝ × ℝ)) :
@@ -193,7 +197,7 @@ theorem zeroVelocity {A : Data} (ha : A.regular) (ε : ℝ) (x : Plane) :
   fin_cases i <;> simp [ordinaryField, clearedField, cleared, velocity,
     denominator, zDen, zNum, lDen, lNum, jDen, jNum, bDen, bNum, D,
     Passage.perturbed, Passage.atWidth, Data.ρ, Data.μ, Data.c,
-    zeroSpeed, reference, gPrime] <;> field_simp <;> ring
+    zeroSpeed, reference, gPrime] <;> field_simp
 
 theorem ReferenceLeg.runs {A : Data} (ha : A.regular) {cut : ℝ} {x y : Plane}
     (h : ReferenceLeg A cut x y) :

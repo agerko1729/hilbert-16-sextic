@@ -1,7 +1,11 @@
-import Sextic.Passage
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+
+public import Sextic.Passage
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+
+@[expose] public section
 
 /-!
 # Regularity of the inverse chart, up to the two edges
@@ -24,8 +28,8 @@ private def tri (A B : ℝ) (hA : A ≠ 0) : (ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ)
   LinearEquiv.toContinuousLinearEquiv
     { toFun := fun p => (A * p.1 + B * p.2, p.2)
       invFun := fun q => ((q.1 - B * q.2) / A, q.2)
-      left_inv := by intro p; ext <;> dsimp; field_simp
-      right_inv := by intro q; ext <;> dsimp; field_simp
+      left_inv := by intro p; ext <;> dsimp; field_simp; ring
+      right_inv := by intro q; ext <;> dsimp; field_simp; ring
       map_add' := by intro p q; ext <;> dsimp; ring
       map_smul' := by intro r p; ext <;> dsimp; ring }
 
@@ -72,10 +76,10 @@ theorem path_extension {K : ℕ} (hK : 1 < K) (ho : Odd K) {a u : ℝ}
     simp [chart, t, xi_path hK ho a hu]
   have hs : ContDiffAt ℝ ⊤ (chart (coeff K)) (t,u) := (xi_smooth hb.ne').prodMk contDiffAt_snd
   have hf := chart_derivative (by linarith : coeff K ≠ 0) hb hT
-  let g := hs.localInverse hf le_top
-  have hg : ContDiffAt ℝ ⊤ g (a,u) := he ▸ hs.to_localInverse hf le_top
+  let g := hs.localInverse hf (by simp)
+  have hg : ContDiffAt ℝ ⊤ g (a,u) := he ▸ hs.to_localInverse hf (by simp)
   have hinv : ∀ᶠ p in 𝓝 (a,u), chart (coeff K) (g p) = p :=
-    he ▸ (hs.hasStrictFDerivAt' hf le_top).eventually_right_inverse
+    he ▸ (hs.hasStrictFDerivAt' hf (by simp)).eventually_right_inverse
   refine ⟨fun p => (g p).1, hg.fst, hinv.mono ?_⟩
   intro p hp
   have h₁ : xi (coeff K) (g p).1 (g p).2 = p.1 := congrArg Prod.fst hp

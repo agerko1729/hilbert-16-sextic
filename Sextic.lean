@@ -1,6 +1,10 @@
-import Sextic.Result
-import Sextic.Exact
-import Sextic.Shared
+module
+
+public import Sextic.Result
+public import Sextic.Exact
+public import Sextic.Shared
+
+@[expose] public section
 
 /-! Public entry point. See also 'Sextic.sextic' and 'Sextic.field_even'
 in Sextic.Result for the limit inferior and the sharper degree sequence. -/

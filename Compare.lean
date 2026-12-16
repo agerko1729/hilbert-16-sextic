@@ -1,4 +1,8 @@
-import Lean
+module
+
+public import Lean
+
+public section
 
 /-! Run after building Challenge and Solution. Compare the theorem types
 and the local definitions they use in two separate environments. Lean's
@@ -33,8 +37,9 @@ def main : IO Unit := do
   IO.println s!"Checked {targets.length} theorem types and {defs.length} definitions."
   let allowed := [`propext, `Classical.choice, `Quot.sound]
   for name in targets do
-    let (_, state) := ((CollectAxioms.collect name).run sol).run {}
-    for ax in state.axioms do
+    let (axioms, _) ← (collectAxioms name : CoreM _).toIO
+      { fileName := "Compare.lean", fileMap := FileMap.ofString "" } { env := sol }
+    for ax in axioms do
       unless allowed.contains ax do
         throw <| IO.userError s!"Unexpected axiom {ax} in {name}."
-    IO.println s!"'{name}' depends on axioms: {state.axioms.toList}"
+    IO.println s!"'{name}' depends on axioms: {axioms.toList}"

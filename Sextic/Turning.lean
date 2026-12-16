@@ -1,7 +1,11 @@
-import Sextic.Secant
-import Sextic.Scales
-import Sextic.PairBranch
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
+module
+
+public import Sextic.Secant
+public import Sextic.Scales
+public import Sextic.PairBranch
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+
+@[expose] public section
 
 /-! Equation (5). Parameterize the distant crossings by the inverse scale h. -/
 noncomputable section
@@ -53,15 +57,17 @@ lemma rescale {h : ℝ} (hh : h ≠ 0) (hl : ∀ i, u.L i ≠ 0)
       = (u.p2 i*h^2 + u.A i*h*a)/(a^2+u.p2 i*h^2) := by
     have hi := hp i
     have hj : 0 < a^2 + u.p2 i*h^2 := by positivity
-    field_simp; ring
+    field_simp
   have hf (i : Fin m) : 1 - a/h/u.L i = (-(u.L i)⁻¹/h) * (a-h*u.L i) := by
-    field_simp [hl i]; ring_nf; simp
+    field_simp [hl i]; ring
   have hpr : (∏ i, (1 - a/h/u.L i)) = radius u h * (∏ i, (a-h*u.L i)) := by
     simp_rw [hf]
     rw [Finset.prod_mul_distrib, Finset.prod_div_distrib]
     simp [radius, leading]
   simp only [Scales.gReal, hs, hpr, V, radius]
-  field_simp; ring
+  have hfactor : leading u / h^m * (h^m / leading u) = 1 := by field_simp
+  rw [mul_add, ← mul_assoc, hfactor, one_mul]
+  abel
 
 /-- A root of the equation at infinity and a regularized divided difference.
 u(h,s) - u(h,0) = s * h^m / leading * d(h,s). -/
@@ -113,7 +119,6 @@ theorem end_branch (hm : 0 < m) (hc : leading u ≠ 0) {a : ℝ}
     exact (ht.eventually heB).mono fun p hp => hp.1
   refine ⟨⟨r, fun p => (H (φ p))⁻¹, sr, fun s => (sg s).inv (hgn s), hr,?_,?_⟩⟩
   · intro s
-    change (H (φ (0,s)))⁻¹ = a/m
     rw [hg]
     field_simp; nlinarith
   intro s

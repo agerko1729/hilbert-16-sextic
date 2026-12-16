@@ -12,6 +12,12 @@ The guaranteed count satisfies $N(n)=n^6/29^6+O(n^5)$. The theorem gives no uppe
 
 **Proof note** · [Read the PDF](paper/sextic.pdf) · [Download](paper/sextic.pdf?raw=true) · [LaTeX source](paper/sextic.tex)
 
+The theorem and its asymptotic consequence appear on page 1. Section 12 describes the [original Lean 4.19.0 project](https://github.com/agerko1729/hilbert-16-sextic/tree/32bc37a5002a0ccaef1b930fad5b1f53a6c3b6df). The instructions below apply to the Lean 4.35.0 port.
+
+## Relation to earlier lower bounds
+
+[Liu, Qin and Sun](https://arxiv.org/abs/2611.37789) give a lower bound of order $n^{2.221004}$. For each integer $m \ge 2$, [Lundberg](https://arxiv.org/abs/2612.01169) constructs a field of degree at most $12m$ with at least $m^4$ nested hyperbolic limit cycles. The present construction gives a sixth power of the degree by summing over real inverse branches in the return map of a single field. Neither earlier bound is a premise of the proof.
+
 ## Read the statements
 
 A [limit cycle](Sextic/Orbit/Basic.lean) is the image of a global nonconstant solution with a positive period. Some open neighbourhood of the image contains no other whole nonconstant periodic orbit. Each distinct image counts once. The proof is independent of uniform finiteness and of bounds in lower degrees.
@@ -27,7 +33,7 @@ A [limit cycle](Sextic/Orbit/Basic.lean) is the image of a global nonconstant so
 
 ## Build and verify
 
-With Git and [elan](https://github.com/leanprover/elan) installed, run these commands from the project root. The [toolchain](lean-toolchain) pins Lean 4.19.0 and the [manifest](lake-manifest.json) pins Mathlib and its dependencies.
+With Git and [elan](https://github.com/leanprover/elan) installed, run these commands from the project root. The [toolchain](lean-toolchain) pins Lean 4.35.0 and the [manifest](lake-manifest.json) pins [Mathlib](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679) and its dependencies.
 
 ```sh
 lake exe cache get
@@ -42,7 +48,16 @@ The [audit](Audit.lean) prints the definitions, theorem types and transitive axi
 
 The two `sorry` warnings when building `Challenge` are expected. They mark the statements to be checked. The proof does not import `Challenge`. [Compare.lean](Compare.lean) checks that the two theorem types and the nine definitions they use agree in the two environments. It also checks the proofs’ transitive axioms.
 
-The [Comparator configuration](comparator.json) and [formalization metadata](formalization.yaml) follow the other Hilbert 16 projects. The [Palomar workflow used there](https://github.com/PalomarRegistry/PalomarSubmission/blob/e54accd4d2753bddebc7a485cad6f6ca73ec6df5/toolchains.json) requires at least Lean 4.35.0-rc2. This release uses the local Lean checks above. It has no Palomar registration or independent kernel verification.
+To replay both theorems **including their dependencies** in an empty Lean kernel environment, export them together and run the standalone checker.
+
+```sh
+lake env leanexport Solution -- Sextic.Palomar.sextic Sextic.Palomar.isolated_trajectories > .lake/build/targets.ndjson
+lake env leanchecker --from-export .lake/build/targets.ndjson
+```
+
+Lean 4.35.0 accepted the export from the Windows build. It was 391,158,234 bytes with SHA-256 `d73a93cb9261ece4f5b3add667ed6e9571ad9c51d02bddfed7a9d9f7962c69c7`. The export is generated locally and is outside version control.
+
+For the full Palomar mechanical check, run the [manual preflight](.github/workflows/palomar-preflight.yml) on the public commit and inspect its report. The [Comparator configuration](comparator.json) names the two theorems above and requests a check by the independent Nanoda kernel. The [metadata](formalization.yaml) records their correspondence with the proof note. The preflight does not register the result.
 
 The [verification report](verification.txt) includes the check results and SHA-256 digests. To regenerate it offline with Python 3.10+ and a **new** output directory, use
 
@@ -69,6 +84,6 @@ Some intermediate statements take `CircuitReturn` or `ReturnApproximation` as a 
 
 ## Sources and licence
 
-Alex Gerko maintains this project. The Lean development and the proof note were prepared with AI assistance. The orbit definitions and parts of the flow, continuation and isolation proofs adapt his earlier [Hilbert 16 work](https://github.com/agerko1729/hilbert-16-uniform). The relevant files retain their credits. The note gives related mathematical references and has not undergone independent mathematical peer review.
+Alex Gerko maintains this project. OpenAI Codex assisted with the mathematical construction, the proof note, the Lean development and the port. The orbit definitions and parts of the flow and continuation proofs adapt Gerko’s earlier [Hilbert 16 work](https://github.com/agerko1729/hilbert-16-uniform). [Crossing.lean](Sextic/Crossing.lean) also credits his `TwoNests.Geometry.Isolation` development. Some credits refer to paths in earlier versions of these projects. The proof note has no byline and has not undergone independent mathematical peer review.
 
 The [0BSD licence](LICENSE) covers the software. The proof note and its figure are outside the scope of that licence.

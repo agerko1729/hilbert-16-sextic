@@ -1,8 +1,14 @@
+module
+
+public import Mathlib.Analysis.Analytic.Constructions
+public import Mathlib.Analysis.Calculus.FDeriv.Analytic
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
+
 /- Adapted from A. Gerko, hilbert-16-uniform, Hilbert16/LocalFlow/Implicit.lean. -/
-import Mathlib.Analysis.Calculus.FDeriv.Analytic
-import Mathlib.Analysis.Calculus.FDeriv.Mul
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
-import Mathlib.Tactic.Abel
 
 /-! # Analytic solution of a Banach-space equation at a vanishing parameter -/
 
@@ -53,10 +59,10 @@ theorem analytic_fixed_point {a : A} {t : A → ℝ} {u : A → Y} {H : A × Y �
     exact h
   let inv := hD.localInverse G e z₀
   have hInv : AnalyticAt ℝ inv (G z₀) :=
-    (hD.toPartialHomeomorph G).analyticAt_symm' hD.mem_toPartialHomeomorph_source hG
+    (hD.toOpenPartialHomeomorph G).analyticAt_symm' hD.mem_toOpenPartialHomeomorph_source hG
       hD.hasFDerivAt.fderiv
   let Q := fun b => (inv (B b)).2
-  refine ⟨Q, analyticAt_snd.comp (hInv.comp_of_eq' hB hcenter), ?_, ?_, ?_⟩
+  refine ⟨Q, analyticAt_snd.comp (hInv.fun_comp_of_eq hB hcenter), ?_, ?_, ?_⟩
   · simp only [Q, hcenter, inv, hD.localInverse_apply_image, z₀]
   · have hnear : Tendsto B (𝓝 a) (𝓝 (G z₀)) := hcenter ▸ hB.continuousAt
     filter_upwards [hnear.eventually hD.eventually_right_inverse] with b hb

@@ -1,5 +1,9 @@
-import Sextic.PassageOuter
-import Sextic.PassageLift
+module
+
+public import Sextic.PassageOuter
+public import Sextic.PassageLift
+
+@[expose] public section
 
 /-!
 # Compact parameters for the central strip
@@ -32,11 +36,12 @@ theorem mix_mem (q : ℝ) : mix q ∈ Icc 0 1 := by
 theorem mix_sub (q : ℝ) : 1 - mix q = weight q := by
   unfold mix weight
   field_simp
+  ring
 
 theorem mix_derivative (q : ℝ) : HasDerivAt mix (rate q) q := by
   have h := (hasDerivAt_id' q).pow 2
-  convert h.div (h.const_add 1) (by positivity) using 1
-  unfold rate
+  convert! h.div (h.const_add 1) (by change 1 + q ^ 2 ≠ 0; positivity) using 1
+  simp only [Pi.pow_apply, rate]
   ring
 
 theorem rate_mem (q : ℝ) : rate q ∈ Icc (-1) 1 := by

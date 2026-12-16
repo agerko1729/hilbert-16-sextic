@@ -1,8 +1,13 @@
-/- Adapted from A. Gerko, hilbert-16-uniform, Hilbert16/Continuation.lean and Hilbert16/Period/Reach.lean. -/
-import Sextic.Orbit.Disjoint
+module
 
-import Mathlib.Analysis.Analytic.Constructions
-import Mathlib.Tactic.Linarith
+public import Sextic.Orbit.Disjoint
+public import Mathlib.Analysis.Analytic.Constructions
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
+
+/- Adapted from A. Gerko, hilbert-16-uniform, Hilbert16/Continuation.lean and Hilbert16/Period/Reach.lean. -/
+
 
 /-!
 # Continuing the local analytic flow along one traversal, §3.3, p. 33
@@ -197,7 +202,7 @@ theorem Runs.follow (h : Runs V F b T) (k : Runs V G (next F T b) H)
     simp [L, hz]
   · apply (hR t ⟨hgt.le, ht.2⟩).congr
     filter_upwards [continuousAt_snd.eventually (lt_mem_nhds hgt)] with z hz
-    simp [L, hz.not_le]
+    simp [L, not_le_of_gt (show T < z.2 from hz)]
 
 theorem Runs.longer (h : Runs V F b 0) : ∃ t > 0, Runs V F b t := by
   have hp : ∀ᶠ s in 𝓝 (0 : ℝ), Regular V F (b,s) :=

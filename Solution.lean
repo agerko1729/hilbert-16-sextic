@@ -1,4 +1,8 @@
-import Statement
+module
+
+public import Statement
+
+@[expose] public section
 
 /-! The proofs have the names and types specified in Challenge.lean. -/
 

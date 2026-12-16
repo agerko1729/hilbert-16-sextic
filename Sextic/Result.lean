@@ -1,6 +1,10 @@
-import Sextic.Assembly
-import Sextic.Circuit
-import Sextic.AsymptoticError
+module
+
+public import Sextic.Assembly
+public import Sextic.Circuit
+public import Sextic.AsymptoticError
+
+@[expose] public section
 
 /-! Unconditional lower bounds for real polynomial fields in the plane. -/
 noncomputable section

@@ -1,4 +1,8 @@
-import Sextic.DegreeSections
+module
+
+public import Sextic.DegreeSections
+
+@[expose] public section
 
 /-!
 # Ordinary transitions between strip boxes
@@ -25,7 +29,7 @@ private theorem section_time {g : ℝ → ℝ} {A : Data} (ha : A.regular)
       (∀ᶠ z in 𝓝 (q,t), Away (-2*A.R) (F z) ∨ z.2 = H z.1) := by
   let f := fun z : Source Pair => F z i
   have hd : ContDiffAt ℝ ⊤ f (q,t) :=
-    (contDiff_apply ℝ ℝ i).contDiffAt.comp _ hf.1.contDiffAt
+    (contDiff_apply ℝ (fun _ : Fin 2 => ℝ) i).contDiffAt.comp _ hf.1.contDiffAt
   have hv : Sextic.vertical f (q,t) ≠ 0 := by
     have heq : Sextic.vertical f (q,t) = velocity (ordinaryField A q.2) (F (q,t)) i :=
       (hasDerivAt_pi.mp hf.2.self_of_nhds i).deriv

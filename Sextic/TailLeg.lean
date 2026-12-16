@@ -1,5 +1,9 @@
-import Sextic.TailFlow
-import Sextic.SectionChart
+module
+
+public import Sextic.TailFlow
+public import Sextic.SectionChart
+
+@[expose] public section
 
 /-! Actual arcs outside the strips and exact conservation of energy at zero width. -/
 noncomputable section
@@ -59,7 +63,7 @@ theorem Curve.preserve (c : Curve A b p e) {g : ℝ → ℝ} (hR : A.R ≠ 0)
     have ht := c.ode v hv
     rw [hr,(zero A _ _).2.1,(zero A _ _).2.2,mul_zero,add_zero] at ht
     have hdz : HasDerivAt (height y) (step y) v := by
-      simpa only [mul_one] using ((hasDerivAt_id' v).const_mul (step y)).const_add (mid y)
+      simpa only [mul_one] using! ((hasDerivAt_id' v).const_mul (step y)).const_add (mid y)
     have he := (((hg _).comp v ht).add hdz).add ((hdz.pow 2).div_const (4*A.R))
     have hk : gPrime A (c.t v) * (step y * ((1+height y v/(2*A.R)) / -gPrime A (c.t v)))
         + step y + 2*height y v*step y/(4*A.R) = 0 := by field_simp; ring

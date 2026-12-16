@@ -1,4 +1,8 @@
-import Sextic.RealScales
+module
+
+public import Sextic.RealScales
+
+@[expose] public section
 
 /-! Simple real branches at the scales of the polynomial part. -/
 
@@ -34,10 +38,10 @@ theorem outer_smooth {u : ℝ} (hu : u ≠ 0) : ContDiffAt ℝ ⊤ (d.outer j) (
   have hp : ∀ k, ContDiffAt ℝ ⊤ (d.poleTerm m (d.L j) 0 k) (0, u) := by
     intro k
     have hk : d.den m (d.L j) k (0, u) ≠ 0 := by
-      rw [d.den_zero (d.L_split j), if_pos k.isLt]
+      rw [d.den_zero (d.L_split j), ite_eq_left k.isLt]
       exact pow_ne_zero _ hu
     unfold poleTerm den at *
-    simp only [if_pos k.isLt] at hk ⊢
+    simp only [ite_eq_left k.isLt] at hk ⊢
     exact ((h₁.pow _).mul ((h₁.pow _).add h₂)).div ((h₂.pow 2).add (h₁.pow _)) hk
   have hf : ∀ k, ContDiffAt ℝ ⊤ (d.outerFactor j k) (0, u) := fun _ =>
     (h₁.pow _).sub ((h₁.pow _).mul h₂)
@@ -56,7 +60,6 @@ theorem outer_eq {x : ℝ} (hx : 0 < x) (u : ℝ) :
     rcases le_total (d.L j) (d.L k) with h | h
     · rw [Nat.sub_eq_zero_of_le h, pow_zero, one_mul, pow_sub₀ x hx.ne' h]
       field_simp
-      ring
     · rw [Nat.sub_eq_zero_of_le h, pow_zero, one_mul, pow_sub₀ x hx.ne' h, div_eq_mul_inv]
       ring
   simp_rw [outer, g, hp, hf, Finset.prod_mul_distrib, outerGain]
@@ -109,10 +112,10 @@ theorem outer_seed (i : Fin (m - 1)) :
       exact range_difference (by omega) le_rfl (by omega)
     have hf : (fun u => d.outer j (0, u)) = fun u => -u := by
       funext u
-      rw [d.outer_zero, d.outerGain_zero, if_pos hj, hj, pow_zero]
+      rw [d.outer_zero, d.outerGain_zero, ite_eq_left hj, hj, pow_zero]
       ring
     refine ⟨-centre i, hu, ?_, ?_⟩
-    · rw [d.outer_zero, d.outerGain_zero, if_pos hj, hj, pow_zero]
+    · rw [d.outer_zero, d.outerGain_zero, ite_eq_left hj, hj, pow_zero]
       ring
     · rw [vertical, hf, hj, pow_zero]
       simp
@@ -127,6 +130,7 @@ theorem outer_seed (i : Fin (m - 1)) :
         ((hasDerivAt_id' (1 : ℝ)).const_sub 1)).deriv
       have hv : vertical (d.outer j) (0, 1) = -((-1 : ℝ) ^ j.val) := by
         rw [vertical, hf]
+        change deriv (fun u : ℝ => (-u) ^ j.val * (1 - u)) 1 = _ at h
         simpa using h
       rw [hv]
       exact mul_self_pos.mpr (neg_ne_zero.mpr (pow_ne_zero _ (by norm_num)))

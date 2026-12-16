@@ -1,4 +1,8 @@
-import Sextic
+module
+
+public import Sextic
+
+@[expose] public section
 
 /-! A stand-alone test of the public theorem. The type below uses only
 Mathlib definitions and the explicit integer count. It quantifies over

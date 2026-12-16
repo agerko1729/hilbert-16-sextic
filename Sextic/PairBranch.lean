@@ -1,5 +1,9 @@
-import Sextic.LocalBranch
-import Sextic.Phase
+module
+
+public import Sextic.LocalBranch
+public import Sextic.Phase
+
+@[expose] public section
 
 /-! The simple upper-half-plane branch of the scaled equation (2). -/
 

@@ -1,5 +1,9 @@
-import Sextic.PassageOuter
-import Mathlib.Tactic
+module
+
+public import Sextic.PassageOuter
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! Continuous coefficients for crossing from fixed transverse sections
 to the edges of the shrinking strips. Off both strips, r³/z and
@@ -27,7 +31,7 @@ lemma ratio_exact {r z : ℝ} (hr : 0 < r) (hz : r^2 ≤ |z|) : ratio r z = r^3/
   have he : r^4 ≤ z^2 := by nlinarith [sq_abs z]
   have hn : z ≠ 0 := abs_pos.mp ((pow_pos hr 2).trans_le hz)
   rw [ratio,max_eq_right he]
-  field_simp; ring
+  field_simp
 
 lemma ratio_cont : Continuous (fun p : Pair => ratio p.1 p.2) := by
   apply continuous_iff_continuousAt.mpr
@@ -81,7 +85,7 @@ lemma outside (ε t : ℝ) {r z : ℝ} (hr : 0 < r) (hz : r^2 ≤ |z|) (hw : r^2
   refine ⟨eqn _ _ _ _ (z^2) (pow_ne_zero _ hn) ?_ ?_,
     eqn _ _ _ _ (z^4) (pow_ne_zero _ hn) ?_ ?_,
     eqn _ _ _ _ (z^2) (pow_ne_zero _ hn) ?_ ?_,
-    eqn _ _ _ _ ((z+2*A.R)^2) (pow_ne_zero _ hh) ?_ ?_⟩ <;> field_simp <;> ring_nf <;> simp
+    eqn _ _ _ _ ((z+2*A.R)^2) (pow_ne_zero _ hh) ?_ ?_⟩ <;> field_simp
 
 lemma slope_exact (ε t : ℝ) {r z : ℝ} (hr : 0 < r) (hz : r^2 ≤ |z|) (hw : r^2 ≤ |z+2*A.R|)
     (hn : Z A (r,z) t ≠ 0) :

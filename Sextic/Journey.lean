@@ -1,6 +1,10 @@
-import Sextic.Transition
-import Sextic.DegreeLeg
-import Sextic.PassageOuter
+module
+
+public import Sextic.Transition
+public import Sextic.DegreeLeg
+public import Sextic.PassageOuter
+
+@[expose] public section
 
 /-! Energy charts for the sections, and local arcs of the rational field. -/
 noncomputable section

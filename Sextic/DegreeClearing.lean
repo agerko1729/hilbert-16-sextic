@@ -1,6 +1,10 @@
-import Sextic.DegreeShear
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
+module
+
+public import Sextic.DegreeShear
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-!
 # Equation (6) and the positive time factor

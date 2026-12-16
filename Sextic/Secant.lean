@@ -1,6 +1,10 @@
-import Sextic.LocalBranch
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Tactic
+module
+
+public import Sextic.LocalBranch
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! Smooth divided differences along the second coordinate of a rational map. -/
 noncomputable section

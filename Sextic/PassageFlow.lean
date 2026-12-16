@@ -1,6 +1,10 @@
-import Sextic.PassageImpulse
-import Mathlib.Topology.ContinuousMap.Bounded.Normed
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+module
+
+public import Sextic.PassageImpulse
+public import Mathlib.Topology.ContinuousMap.Bounded.Normed
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+
+@[expose] public section
 
 /-!
 # Smooth local solutions of a weighted integral equation on the line
@@ -140,11 +144,11 @@ theorem smooth_fixed_point (A : Trajectory → Trajectory) (a : ℝ)
     apply ContinuousLinearMap.ext
     intro q
     simp [e]
-  let g := hR.localInverse hd le_top
+  let g := hR.localInverse hd (by simp)
   let X := fun p => (g (S p)).1
-  have hg : ContDiffAt ℝ ⊤ g (S (a,0)) := hs.symm ▸ hR.to_localInverse hd le_top
-  have hgs : g (S (a,0)) = (x,0) := by rw [hs]; exact hR.localInverse_apply_image hd le_top
-  have hstrict := hR.hasStrictFDerivAt' hd le_top
+  have hg : ContDiffAt ℝ ⊤ g (S (a,0)) := hs.symm ▸ hR.to_localInverse hd (by simp)
+  have hgs : g (S (a,0)) = (x,0) := by rw [hs]; exact hR.localInverse_apply_image hd (by simp)
+  have hstrict := hR.hasStrictFDerivAt' hd (by simp)
   refine ⟨X, (hg.comp _ hS).fst, congrArg Prod.fst hgs, ?_, ?_⟩
   · have hright : ∀ᶠ q in 𝓝 (S (a,0)), R (g q) = q := hs.symm ▸ hstrict.eventually_right_inverse
     filter_upwards [hS.continuousAt.eventually hright] with p hp
@@ -238,6 +242,6 @@ theorem exists_flowPatch {F : ℝ → ℝ → ℝ} {a : ℝ} {G : Trajectory →
       change (∫ v in univ, weighted (Y (b,0)) v) = _
       rw [setIntegral_univ]
       simp_rw [hbe, hx, constant_apply]
-    simpa only [one_mul, zero_mul, add_zero, hi] using hh
+    simpa only [one_mul, zero_mul, add_zero, hi] using! hh
 
 end Sextic.Passage

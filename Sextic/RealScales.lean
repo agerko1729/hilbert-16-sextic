@@ -1,4 +1,8 @@
-import Sextic.PairScale
+module
+
+public import Sextic.PairScale
+
+@[expose] public section
 
 /-! Simple real solutions on the two pole scales of equation (1). -/
 

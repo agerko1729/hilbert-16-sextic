@@ -1,4 +1,8 @@
-import Sextic.PassageInnerField
+module
+
+public import Sextic.PassageInnerField
+
+@[expose] public section
 
 /-! Verify that the central chart pulls back to the finite-width rational slope. -/
 
@@ -28,7 +32,6 @@ theorem J_mix (A : Degree.Data) (hm : A.μ ≠ 0) {s : ℝ} (hs : s ^ 2 = 1) (v 
     show A.μ ^ 2 * v ^ 2 + A.μ ^ 2 * A.W.eval t ^ 2 + A.μ ^ 4 =
       A.μ ^ 2 * (v ^ 2 + A.W.eval t ^ 2 + A.μ ^ 2) by ring]
   field_simp
-  ring
 
 theorem L_mix (A : Degree.Data) (hρ : 0 < A.ρ) (hc : 2 < A.c) (q t : ℝ) :
     Degree.L A t (A.ρ * q) = rate q / A.ρ * speed A.c A.ρ t (mix q) := by
@@ -46,7 +49,6 @@ theorem L_mix (A : Degree.Data) (hρ : 0 < A.ρ) (hc : 2 < A.c) (q t : ℝ) :
     show A.c * (A.ρ ^ 2 * q ^ 2) + (A.c-2) * A.ρ ^ 2 * t ^ 2 + A.ρ ^ 3 =
       A.ρ ^ 2 * (A.c * q ^ 2 + (A.c-2) * t ^ 2 + A.ρ) by ring]
   field_simp
-  ring
 
 theorem speed_diff {c ρ t u : ℝ} (hc : 2 < c) (hr : 0 < ρ) (ht : t ≠ 0)
     (hu : u ∈ Icc 0 1) :
@@ -82,11 +84,10 @@ theorem F_inside (hr : 0 < r) (hs : s ^ 2 = 1) :
   change s * factor A K p x * W A K p x ^ 2 * T K p x ^ 2 /
     (Z A K p x * ((v^2 + W A K p x ^ 2 + r^64) * weight v)) * weight v = _
   rw [mul_assoc (s * factor A K p x) (r^32), hj]
+  change _ = _ / Z A K p x
   by_cases hz : Z A K p x = 0
-  · change _ = _ / Z A K p x
-    simp [hz]
+  · simp [hz]
   field_simp [(weight_pos v).ne']
-  ring
 
 theorem defect_eq (hr : 0 < r) (hc : 2 < A.c)
     (ht : T K (params s r v) x ≠ 0) :
@@ -172,7 +173,6 @@ theorem edge_eq (hr : 0 < r) (hs : s ^ 2 = 1) :
   have h : (s * r ^ 16 * (r ^ 30)⁻¹) ^ 2 = 1 / r ^ 28 := by
     rw [mul_pow, mul_pow, hs]
     field_simp
-    ring
   have he : mix (s * r ^ 16 * (r ^ 30)⁻¹) = edgeU r := by
     rw [mix, h, edgeU]
     field_simp

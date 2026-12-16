@@ -1,5 +1,9 @@
-import Sextic.PassageStrip
-import Sextic.Transition
+module
+
+public import Sextic.PassageStrip
+public import Sextic.Transition
+
+@[expose] public section
 
 /-! Endpoints in the parameter order shared with the return itinerary. -/
 

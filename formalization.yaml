@@ -15,14 +15,30 @@ classification:
   msc2020: ["34C07", "34C08", "37C27"]
 sources:
   - title: "A sextic lower bound for the number of limit cycles"
-    authors: ["Anonymous"]
     type: paper
+    id: "https://github.com/agerko1729/hilbert-16-sextic/blob/32bc37a5002a0ccaef1b930fad5b1f53a6c3b6df/paper/sextic.pdf"
     location: "16 December 2026, paper/sextic.pdf, theorem and consequence on page 1"
     relationship: formalizes
     note: >-
       The proof note has no byline. Section 12 describes the relation
-      between the mathematical argument and the Lean development.
+      between the mathematical argument and the original Lean 4.19.0
+      development. The present snapshot ports it to Lean 4.35.0.
+  - title: "A power lower bound for the Hilbert numbers of planar polynomial vector fields"
+    authors: ["Jihao Liu", "Chaoyang Qin", "Xiaoming Sun"]
+    type: paper
+    id: "https://arxiv.org/abs/2611.37789"
+    relationship: background
+    note: "An earlier lower bound with exponent 2.221004."
+  - title: "A quartic lower bound for the Hilbert number"
+    authors: ["Erik Lundberg"]
+    type: paper
+    id: "https://arxiv.org/abs/2612.01169"
+    relationship: background
+    note: "An earlier construction with at least m⁴ cycles in degree at most 12m."
 related_formalizations:
+  - id: "https://github.com/agerko1729/hilbert-16-sextic/tree/32bc37a5002a0ccaef1b930fad5b1f53a6c3b6df"
+    relationship: adapts
+    note: "The same statements and construction in Lean 4.19.0."
   - id: "https://github.com/agerko1729/hilbert-16-uniform"
     relationship: adapts
     note: >-
@@ -43,8 +59,11 @@ status:
   axioms: ["propext", "Classical.choice", "Quot.sound"]
 fidelity:
   divergences: >-
-    The common section and the local first returns are proved in
-    Sextic.exact_shared. The proof note alone gives the annulus
+    The two compared statements cover the asymptotic lower bound,
+    exact degree and the explicit count of distinct isolated images.
+    The common section, hyperbolicity and the O(n⁵) error estimate
+    are additional library results in Sextic.exact_shared and
+    Sextic.countAt_bigO. The proof note alone gives the annulus
     argument and discusses the return map across the gaps.
 automation:
   methods:
@@ -52,7 +71,8 @@ automation:
       framework: "OpenAI Codex"
       tool_setup: >-
         AI agents assisted with the mathematical construction, the proof
-        note, the Lean development and the checks for publication.
+        note and the Lean development. Agents ported the proof to the
+        new module system and checked it against the original statements.
 review:
   status: "agent-reviewed"
   reviewers: ["OpenAI Codex"]
@@ -60,7 +80,8 @@ review:
     The verification report records the local comparison of the two
     statement types, the axiom audit and the Lean kernel replay.
     The external libraries are trusted. There has been no independent
-    mathematical peer review or Palomar verification of this release.
+    human mathematical peer review. The local report does not record
+    the separate Palomar verification and review.
 alignment:
   namespace: "Sextic.Palomar"
   statements:

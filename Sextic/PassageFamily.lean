@@ -1,6 +1,10 @@
-import Sextic.PassageWeights
-import Sextic.PassageAction
-import Mathlib.Analysis.Calculus.Deriv.Prod
+module
+
+public import Sextic.PassageWeights
+public import Sextic.PassageAction
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+
+@[expose] public section
 
 /-!
 # Dependence of endpoints on the width of a strip
@@ -59,13 +63,13 @@ theorem fixed_point {A B : Joint D → Joint D} {a : ℝ}
     apply ContinuousLinearMap.ext
     intro q
     simp [e]
-  let g := hR.localInverse hd le_top
+  let g := hR.localInverse hd (by simp)
   let X := fun p => (g (S p)).1
-  have hg : ContDiffAt ℝ ⊤ g (S (a,0,0)) := hs.symm ▸ hR.to_localInverse hd le_top
-  have hgs : g (S (a,0,0)) = (x,0,0) := by rw [hs]; exact hR.localInverse_apply_image hd le_top
+  have hg : ContDiffAt ℝ ⊤ g (S (a,0,0)) := hs.symm ▸ hR.to_localInverse hd (by simp)
+  have hgs : g (S (a,0,0)) = (x,0,0) := by rw [hs]; exact hR.localInverse_apply_image hd (by simp)
   refine ⟨X, (hg.comp _ hS).fst, congrArg Prod.fst hgs, ?_⟩
   have hright : ∀ᶠ q in 𝓝 (S (a,0,0)), R (g q) = q :=
-    hs.symm ▸ (hR.hasStrictFDerivAt' hd le_top).eventually_right_inverse
+    hs.symm ▸ (hR.hasStrictFDerivAt' hd (by simp)).eventually_right_inverse
   filter_upwards [hS.continuousAt.eventually hright] with p hp
   have h₁ := congrArg Prod.fst hp
   have h₂ := congrArg Prod.snd hp
@@ -89,8 +93,7 @@ theorem evaluated_continuous {Y : Params → (D →ᵇ ℝ)} {p : Params}
     ContinuousAt (fun q : Params × D => deriv (fun b => Y (b,q.1.2) q.2) q.1.1) (p,d) := by
   have he (A : Params → (D →ᵇ ℝ)) (hA : ContinuousAt A p) :
       ContinuousAt (fun q : Params × D => A q.1 q.2) (p,d) :=
-    BoundedContinuousFunction.continuous_eval.continuousAt.comp
-      ((hA.comp continuousAt_fst).prodMk continuousAt_snd)
+    (hA.comp continuousAt_fst).eval continuousAt_snd
   refine ⟨he Y hY.continuousAt, ?_⟩
   have h : ContDiffAt ℝ ⊤ (fun q => fderiv ℝ Y q (1,0,0)) p :=
     (hY.fderiv_right le_top).clm_apply contDiffAt_const
@@ -149,7 +152,8 @@ theorem exists_patch {w e : Weights D} {F G H : D × ℝ → ℝ → ℝ} {a : �
       p.2.2 * e.volterra (C (X p)) (d,v)) := by
     funext v
     have h := congrArg (fun z : Joint D => z (d,v)) hp
-    simpa only [add_apply, smul_apply, smul_eq_mul, flat_apply, Function.comp_apply] using h
+    simpa only [BoundedContinuousFunction.add_apply, BoundedContinuousFunction.smul_apply,
+      smul_eq_mul, flat_apply, Function.comp_apply] using h
   constructor
   · rw [he]
     have h := ((w.volterra_atBot (A (X p)) d).add
@@ -159,7 +163,8 @@ theorem exists_patch {w e : Weights D} {F G H : D × ℝ → ℝ → ℝ} {a : �
   · rw [he]
     have h := ((w.volterra_atTop (A (X p)) d).add
       (e.volterra_atTop (B (X p)) d)).const_mul p.2.1
-    simpa only [E, add_apply, smul_apply, smul_eq_mul, flat_apply] using
+    simpa only [E, BoundedContinuousFunction.add_apply, BoundedContinuousFunction.smul_apply,
+      smul_eq_mul, flat_apply] using
       (h.const_add p.1).add ((e.volterra_atTop (C (X p)) d).const_mul p.2.2)
   · intro v hwv hev
     rw [← ha, ← hb, ← hc, he]

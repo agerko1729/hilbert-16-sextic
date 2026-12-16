@@ -1,5 +1,9 @@
-import Sextic.PassageInverse
-import Sextic.PassageRegular
+module
+
+public import Sextic.PassageInverse
+public import Sextic.PassageRegular
+
+@[expose] public section
 
 /-!
 # Lifting the inverse power chart to bounded trajectories
@@ -88,7 +92,7 @@ private abbrev B (T : Type*) [TopologicalSpace T] := T →ᵇ ℝ
 
 private def residual (K m : ℕ) (u t x : B T) := t ^ K - x ^ K * (u + (1-u) * t ^ 2) ^ m
 
-variable (K m : ℕ) (u t i : B T)
+variable (K m : ℕ) (u t i : T →ᵇ ℝ)
 
 private theorem residual_apply (x : B T) (j : T) :
     residual K m u t x j = t j ^ K - x j ^ K * base (t j) (u j) ^ m := by
@@ -116,8 +120,8 @@ private theorem scalar_derivative (t₀ x₀ u₀ v w : ℝ) :
   have g := ((((hasDerivAt_id' (0 : ℝ)).mul_const w).const_add x₀).pow K)
   have hb := (((h.pow 2).const_mul (1-u₀)).const_add u₀).pow m
   have hr := ((h.pow K).sub (g.mul hb)).sub ((g.mul_const (base t₀ u₀ ^ m)).const_sub (t₀ ^ K))
-  convert hr using 1
-  simp only [zero_mul, one_mul, add_zero, residualD, base]
+  convert! hr using 1
+  simp only [Pi.pow_apply, zero_mul, one_mul, add_zero, residualD, base]
   ring
 
 private theorem centered_derivative (x : B T)
@@ -143,7 +147,8 @@ private theorem centered_derivative (x : B T)
       change HasDerivAt (fun z : ℝ =>
         i j * (residual K m u (t + z • v) (x + z • w) j - residual K m u t (x + z • w) j)
           + t j) ((fderiv ℝ F (t,x) (v,w)).1 j) 0 at hd'
-      simp only [residual_apply, add_apply, smul_apply, smul_eq_mul] at hd'
+      simp only [residual_apply, BoundedContinuousFunction.add_apply,
+        BoundedContinuousFunction.smul_apply, smul_eq_mul] at hd'
       rw [← mul_assoc, hi, one_mul] at hd''
       exact hd'.unique hd''
     · exact (hasFDerivAt_snd.comp_hasDerivAt 0 hd).unique hx
@@ -190,14 +195,14 @@ theorem path_acts {K : ℕ} (hK : 1 < K) (ho : Odd K) {a : ℝ} (ha : a ≠ 0)
   have hR := centered_smooth K m u t i (t,x)
   have hd := centered_derivative K m u t i x hi'
   have h₀ : S x = R (t,x) := by simp [R, S, centered, ht']
-  let g := hR.localInverse hd le_top
+  let g := hR.localInverse hd (by simp)
   let X := fun y => (g (S y)).1
-  have hg : ContDiffAt ℝ ⊤ g (S x) := h₀.symm ▸ hR.to_localInverse hd le_top
+  have hg : ContDiffAt ℝ ⊤ g (S x) := h₀.symm ▸ hR.to_localInverse hd (by simp)
   have hX : ContDiffAt ℝ ⊤ X x := (hg.comp _ hS).fst
-  have hgs : g (S x) = (t,x) := by rw [h₀]; exact hR.localInverse_apply_image hd le_top
+  have hgs : g (S x) = (t,x) := by rw [h₀]; exact hR.localInverse_apply_image hd (by simp)
   have hxt : X x = t := congrArg Prod.fst hgs
   have hright : ∀ᶠ q in 𝓝 (S x), R (g q) = q :=
-    h₀.symm ▸ (hR.hasStrictFDerivAt' hd le_top).eventually_right_inverse
+    h₀.symm ▸ (hR.hasStrictFDerivAt' hd (by simp)).eventually_right_inverse
   obtain ⟨δ,hδ,hδ'⟩ := isCompact_Icc.exists_forall_le' hc.abs (fun v hv => abs_pos.mpr (hn v hv))
   have hclose : ∀ᶠ y in 𝓝 x, ‖X y - t‖ < δ := by
     have hz := (hX.continuousAt.tendsto.sub_const t).norm

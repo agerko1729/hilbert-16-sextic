@@ -1,4 +1,8 @@
-import Sextic.ReferenceCircuit
+module
+
+public import Sextic.ReferenceCircuit
+
+@[expose] public section
 
 /-! The first variation on a complete circuit in the ordinate coordinate. -/
 

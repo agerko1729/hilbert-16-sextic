@@ -1,6 +1,10 @@
-import Sextic.PassageCutoff
-import Sextic.PassageFamily
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+module
+
+public import Sextic.PassageCutoff
+public import Sextic.PassageFamily
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+
+@[expose] public section
 
 /-! Extracting finite and infinite crossing maps on a shrinking strip. -/
 
@@ -59,7 +63,7 @@ private theorem continuousAt_indicator {v b : ℝ} (hv : b * |v| ≠ 1)
     exact indicator_of_mem (show x ∈ region b from hx.le) f
   · apply (continuousAt_const (y := (0 : ℝ))).congr_of_eventuallyEq
     filter_upwards [h.eventually (eventually_gt_nhds hv)] with x hx
-    exact indicator_of_not_mem (show x ∉ region b from not_le.mpr hx) f
+    exact indicator_of_notMem (show x ∉ region b from not_le.mpr hx) f
 
 private theorem constant_on {f : ℝ → ℝ} {s : Set ℝ} (hs : Convex ℝ s) (hc : Continuous f)
     (hd : ∀ v ∈ interior s, HasDerivAt f 0 v) {v w : ℝ} (hv : v ∈ s) (hw : w ∈ s) (h : v ≤ w) :
@@ -113,7 +117,7 @@ theorem finite_ode (P : Family.Patch S.main S.error F G H a) :
     (P.state p).continuous.comp (continuous_const.prodMk continuous_id)
   have hz (v : ℝ) (hv : 1 < S.b d * |v|) : HasDerivAt (fun s => P.state p (d,s)) 0 v := by
     have hv' : v ∉ region (S.b d) := not_le.mpr hv
-    simpa only [Scale.main, Scale.error, impulseWeight, errorWeight, indicator_of_not_mem hv',
+    simpa only [Scale.main, Scale.error, impulseWeight, errorWeight, indicator_of_notMem hv',
       mul_zero, add_zero] using h v hv.ne'
   obtain ⟨hl,hr⟩ := endpoints hd hf h₁ h₂ hz
   refine ⟨hl, hr, fun v hv => ?_⟩

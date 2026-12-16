@@ -1,5 +1,9 @@
-import Sextic.TailCoefficients
-import Sextic.Journey
+module
+
+public import Sextic.TailCoefficients
+public import Sextic.Journey
+
+@[expose] public section
 
 /-! Regularity of the slope operator in a fixed transverse box. -/
 noncomputable section

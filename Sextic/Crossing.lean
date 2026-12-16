@@ -1,6 +1,10 @@
-import Sextic.NearSection
-import Mathlib.Analysis.Calculus.Deriv.Slope
-import Mathlib.Tactic
+module
+
+public import Sextic.NearSection
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! Geometric first returns to the lower vertical ray.
 The arc and its travel time are actual ODE data in the plane. -/
@@ -62,7 +66,7 @@ theorem Hit.stays (h : Hit V cut r s T z) {C : Set Plane} (hC : PeriodicOrbit V 
   have hS := (isCompact_Icc.image_of_continuousOn hc).union (isCompact_Icc.image_of_continuousOn hd)
   obtain ⟨R,hR⟩ := (Metric.isBounded_iff_subset_closedBall (0:Plane)).mp hS.isBounded
   let B := Metric.closedBall (0:Plane) R
-  have hn := ((contDiff_velocity V).continuous_fderiv le_rfl).nnnorm
+  have hn := ((contDiff_velocity V).continuous_fderiv (by simp)).nnnorm
   obtain ⟨K,hK⟩ := (isCompact_closedBall (0:Plane) R).bddAbove_image hn.continuousOn
   have hl : LipschitzOnWith K (velocity V) B :=
     (convex_closedBall (0:Plane) R).lipschitzOnWith_of_nnnorm_fderiv_le

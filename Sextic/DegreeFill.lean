@@ -1,4 +1,8 @@
-import Sextic.Journey
+module
+
+public import Sextic.Journey
+
+@[expose] public section
 
 /-! Glue the patchwise limits of the positive-width first-return maps. -/
 
@@ -40,9 +44,9 @@ private theorem fill_near {ret M : Transition} {r : ℝ}
     have hh : M ∘ line =ᶠ[𝓝[>] (0:ℝ)] ret ∘ line := by
       filter_upwards [hline.eventually he',self_mem_nhdsWithin] with t ht ht'
       exact (ht ht').symm
-    rw [fill, if_pos hz, Function.comp_apply, hfix]
+    rw [fill, ite_eq_left hz, Function.comp_apply, hfix]
     exact ((hc'.tendsto.comp hline).congr' hh).limUnder_eq
-  · rw [fill,if_neg hz]
+  · rw [fill,ite_eq_right hz]
     exact hpos (abs_pos.mpr hz)
 
 private theorem slice_congr {M N : Transition} {p : Params} (h : N =ᶠ[𝓝 p] M ∘ reflectWidth) :

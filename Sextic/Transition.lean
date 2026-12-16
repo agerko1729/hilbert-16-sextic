@@ -1,4 +1,8 @@
-import Sextic.FirstVariation
+module
+
+public import Sextic.FirstVariation
+
+@[expose] public section
 
 /-! Scalar transition families. The parameters are the width coordinate,
 the perturbation, and the incoming label, in that order. -/

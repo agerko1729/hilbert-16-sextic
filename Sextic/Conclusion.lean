@@ -1,7 +1,11 @@
-import Sextic.Asymptotics
-import Sextic.Bands
-import Sextic.DegreeClearing
-import Sextic.PhaseEnergy
+module
+
+public import Sextic.Asymptotics
+public import Sextic.Bands
+public import Sextic.DegreeClearing
+public import Sextic.PhaseEnergy
+
+@[expose] public section
 
 /-!
 # The approximation proposition and its consequences

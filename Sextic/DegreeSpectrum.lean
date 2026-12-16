@@ -1,4 +1,8 @@
-import Sextic.Spectrum
+module
+
+public import Sextic.Spectrum
+
+@[expose] public section
 
 /-! Counting distinct roots exhausts the complex fibre, including multiplicities. -/
 
@@ -11,7 +15,7 @@ open Trace Function
 variable {m : ℕ} (u : Scales m)
 
 theorem val_E_ne {z : ℂ} (h : ∀ j, z^2 + u.p2 j ≠ 0) : val u.E z ≠ 0 := by
-  simp only [val, E, Polynomial.eval₂_finset_prod, poleFactor, Polynomial.eval₂_add,
+  simp only [val, E, Polynomial.eval₂_finsetProd, poleFactor, Polynomial.eval₂_add,
     Polynomial.eval₂_pow, Polynomial.eval₂_X, Polynomial.eval₂_C]
   exact Finset.prod_ne_zero_iff.mpr (fun i _ => h i)
 

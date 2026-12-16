@@ -1,12 +1,17 @@
-import Sextic.Degree
-import Sextic.Orbit.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Topology.UniformSpace.CompactConvergence
-import Mathlib.Tactic.FinCases
+module
+
+public import Sextic.Degree
+public import Sextic.Orbit.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Topology.UniformSpace.CompactConvergence
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-!
 # The lift in (11)
@@ -69,17 +74,17 @@ theorem shear_smooth (b : ℕ) (κ : ℝ) : ContDiff ℝ ⊤ (shear b κ) := by
   apply contDiff_pi.mpr
   intro i
   fin_cases i
-  · exact contDiff_apply ℝ ℝ (0 : Fin 2)
-  · exact ((contDiff_apply ℝ ℝ (0 : Fin 2)).pow b).add
-      (contDiff_const.mul (contDiff_apply ℝ ℝ (1 : Fin 2)))
+  · exact contDiff_apply ℝ (fun _ : Fin 2 => ℝ) (0 : Fin 2)
+  · exact ((contDiff_apply ℝ (fun _ : Fin 2 => ℝ) (0 : Fin 2)).pow b).add
+      (contDiff_const.mul (contDiff_apply ℝ (fun _ : Fin 2 => ℝ) (1 : Fin 2)))
 
 theorem inverse_smooth (b : ℕ) (κ : ℝ) : ContDiff ℝ ⊤ (inverse b κ) := by
   apply contDiff_pi.mpr
   intro i
   fin_cases i
-  · exact contDiff_apply ℝ ℝ (0 : Fin 2)
-  · exact ((contDiff_apply ℝ ℝ (1 : Fin 2)).sub
-      ((contDiff_apply ℝ ℝ (0 : Fin 2)).pow b)).div_const κ
+  · exact contDiff_apply ℝ (fun _ : Fin 2 => ℝ) (0 : Fin 2)
+  · exact ((contDiff_apply ℝ (fun _ : Fin 2 => ℝ) (1 : Fin 2)).sub
+      ((contDiff_apply ℝ (fun _ : Fin 2 => ℝ) (0 : Fin 2)).pow b)).div_const κ
 
 def shearHomeo (b : ℕ) {κ : ℝ} (hk : κ ≠ 0) : Plane ≃ₜ Plane where
   toFun := shear b κ
@@ -217,9 +222,9 @@ theorem approx_smooth (a : Data) (b : ℕ) :
   apply ContDiff.sum
   intro i hi
   have hx : ContDiff ℝ ⊤ (fun w : ℝ × Plane => w.2 0) :=
-    (contDiff_apply ℝ ℝ (0 : Fin 2)).comp contDiff_snd
+    (contDiff_apply ℝ (fun _ : Fin 2 => ℝ) (0 : Fin 2)).comp contDiff_snd
   have hy : ContDiff ℝ ⊤ (fun w : ℝ × Plane => w.2 1) :=
-    (contDiff_apply ℝ ℝ (1 : Fin 2)).comp contDiff_snd
+    (contDiff_apply ℝ (fun _ : Fin 2 => ℝ) (1 : Fin 2)).comp contDiff_snd
   exact ((contDiff_const.mul (hx.pow _)).mul (((hx.pow b).add
     (contDiff_fst.mul hy)).pow _)).mul (hy.pow _)
 

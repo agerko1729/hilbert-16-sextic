@@ -1,5 +1,9 @@
-import Sextic.DegreeData
-import Mathlib.Tactic
+module
+
+public import Sextic.DegreeData
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! Orient disjoint excursions by a single even polynomial. Only ranges
 with the minority sign require roots. Each such range costs degree four. -/
@@ -30,7 +34,7 @@ private lemma minority (σ : ι → ℝ) (hσ : ∀ i, σ i = 1 ∨ σ i = -1) :
   · exact ⟨1,Or.inl rfl,hp⟩
   refine ⟨-1,Or.inr rfl,?_⟩
   rw [h]
-  rw [Finset.filter_not,Finset.card_sdiff (filter_subset _ _),card_univ] at hp
+  rw [Finset.filter_not, Finset.card_sdiff, Finset.inter_univ, card_univ] at hp
   omega
 
 theorem orientation_exists (lo hi σ : ι → ℝ) (hlo : ∀ i, 0 ≤ lo i)
@@ -64,7 +68,11 @@ theorem orientation_exists (lo hi σ : ι → ℝ) (hlo : ∀ i, 0 ≤ lo i)
   by_cases h : i ∈ S
   · have hneg : σ i * ω < 0 := by
       have hne := (mem_filter.mp h).2
-      rcases hσ i with h₁ | h₁ <;> rcases hω with h₂ | h₂ <;> norm_num [h₁,h₂] at *
+      rcases hσ i with h₁ | h₁ <;> rcases hω with h₂ | h₂
+      · exact (hne (h₁.trans h₂.symm)).elim
+      · norm_num [h₁, h₂]
+      · norm_num [h₁, h₂]
+      · exact (hne (h₁.trans h₂.symm)).elim
     rw [← mul_prod_erase S _ h]
     exact mul_pos_of_neg_of_neg hneg (mul_neg_of_neg_of_pos hn
       (Finset.prod_pos (fun j hj => hp j (mem_erase.mp hj).1)))

@@ -1,7 +1,11 @@
-import Sextic.CircuitSpec
-import Sextic.DegreeTransfer
-import Sextic.JetApprox
-import Sextic.SpectrumExistence
+module
+
+public import Sextic.CircuitSpec
+public import Sextic.DegreeTransfer
+public import Sextic.JetApprox
+public import Sextic.SpectrumExistence
+
+@[expose] public section
 
 /-!
 # Simultaneous approximation by one polynomial field

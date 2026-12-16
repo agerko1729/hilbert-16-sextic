@@ -1,5 +1,9 @@
-import Sextic.PairBranch
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+module
+
+public import Sextic.PairBranch
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+
+@[expose] public section
 
 /-! Extracting first variations uniformly, including derivatives with
 respect to the entering label. Width is held fixed at zero in this step. -/
@@ -46,7 +50,7 @@ theorem quotientAt_zero (h : ContDiffAt ℝ ⊤ F (0,x)) :
   have ht := (h.hasStrictFDerivAt (by simp)).isLittleO.bound (half_pos hδ)
   have hh := Metric.tendsto_nhds.mp (horizontal_smooth h).continuousAt.tendsto δ hδ
   filter_upwards [hc.tendsto.eventually ht,hh] with q hq he
-  rw [firstQuotient,firstQuotient, if_pos (show ((0,x):ℝ×ℝ).1 = 0 from rfl)]
+  rw [firstQuotient,firstQuotient, ite_eq_left (show ((0,x):ℝ×ℝ).1 = 0 from rfl)]
   split
   · exact he
   next hne =>
@@ -69,13 +73,13 @@ theorem quotient_vertical (h : ContDiffAt ℝ ⊤ F (0,x)) :
   rcases q with ⟨t,s⟩
   by_cases he : t = 0
   · subst t
-    simpa only [vertical,firstQuotient,if_true,eq_self] using mixed_partials hq
+    simpa only [vertical,firstQuotient,ite_true,eq_self] using mixed_partials hq
   have hds (z : ℝ) (hz : ContDiffAt ℝ ⊤ F (z,s)) :
       HasDerivAt (fun y => F (z,y)) (vertical F (z,s)) s :=
     ((hz.differentiableAt (by simp)).comp s
       ((differentiableAt_const z).prodMk differentiableAt_id)).hasDerivAt
   have hd := (((hds _ hq).sub (hds 0 h₀)).div_const t).deriv
-  simpa only [vertical,firstQuotient,he,if_false,Pi.sub_apply] using hd
+  simpa only [vertical,firstQuotient,he,ite_false,Pi.sub_apply] using hd
 
 theorem quotient_deriv_at_zero (h : ContDiffAt ℝ ⊤ F (0,x)) :
     ContinuousAt (vertical (firstQuotient F)) (0,x) :=

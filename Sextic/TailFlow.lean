@@ -1,4 +1,8 @@
-import Sextic.TailBox
+module
+
+public import Sextic.TailBox
+
+@[expose] public section
 
 /-! A bounded time interval of arbitrary small vertical length. -/
 noncomputable section
@@ -65,7 +69,7 @@ theorem flow {A : Data} {z a b : ℝ} (h : A.regular) (ha : a ≠ 0)
       hc'.tendsto.eventually (lt_mem_nhds hv),hsc.eventually_ne ((tt v).symm ▸ ha)]
       with q hv h1 h2
     refine ⟨?_,h1,h2⟩
-    exact Prod.ext (clip_eq (by simpa only [zero_sub,zero_add] using hv.1)) (clip_eq hv.2)
+    exact Prod.ext (clip_eq (by simpa only [zero_sub,zero_add] using! hv.1)) (clip_eq hv.2)
   have hv : ∀ᶠ p in 𝓝 (start z a), stable F p ∧ Nonempty (Curve A b p (F p)) := by
     filter_upwards [ht.eventually (Strip.finite_ode P),ht.eventually P.stability,hstate] with p hp hs he
     obtain ⟨h₁,h₂,h₃⟩ := hs (settings p)
@@ -78,7 +82,7 @@ theorem flow {A : Data} {z a b : ℝ} (h : A.regular) (ha : a ≠ 0)
     intro v hv
     have heq := (he v ⟨hv.1.le,hv.2.le⟩).1
     have he' := hd v (by simpa only [scale,one_mul,abs_lt,mem_Ioo] using hv)
-    simp only [scale,zero_mul,one_mul,mul_one,zero_add,heq] at he'
+    simp only [scale,zero_mul,mul_one,zero_add,heq] at he'
     change HasDerivAt (t p) ((step p.1.2*p.1.1.2)*_ + step p.1.2*_) v at he'
     convert he' using 1
     dsimp only [t]

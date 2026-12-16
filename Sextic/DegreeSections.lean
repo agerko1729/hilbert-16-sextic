@@ -1,5 +1,9 @@
-import Sextic.DegreeOrdinaryFlow
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+module
+
+public import Sextic.DegreeOrdinaryFlow
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+
+@[expose] public section
 
 /-! Labelled transverse sections and ordinary energy-preserving arcs. -/
 
@@ -9,7 +13,7 @@ open Hilbert16 Set Filter Topology
 
 theorem energy_smooth {g : ℝ → ℝ} (hg : ContDiff ℝ ⊤ g) (R : ℝ) :
     ContDiff ℝ ⊤ (energy g R) := by
-  have h (i : Fin 2) : ContDiff ℝ ⊤ (fun p : Plane => p i) := contDiff_apply ℝ ℝ _
+  have h (i : Fin 2) : ContDiff ℝ ⊤ (fun p : Plane => p i) := contDiff_apply ℝ (fun _ : Fin 2 => ℝ) _
   exact ((hg.comp (h 0)).add (h 1)).add (((h 1).pow 2).div_const (4*R))
 
 /-- The free coordinate is locally open, since its derivative cannot
@@ -20,7 +24,7 @@ theorem Section.inverse {g : ℝ → ℝ} {A : Data} {s : ℝ} {i : Fin 2} {X : 
   let j := Fin.rev i
   have hij (k : Fin 2) : k = i ∨ k = j := by fin_cases i <;> fin_cases k <;> simp [j]
   let f := fun t => X t j
-  have hf : ContDiffAt ℝ ⊤ f s := (contDiff_apply ℝ ℝ j).contDiffAt.comp _ h.smooth
+  have hf : ContDiffAt ℝ ⊤ f s := (contDiff_apply ℝ (fun _ : Fin 2 => ℝ) j).contDiffAt.comp _ h.smooth
   have hne : deriv f s ≠ 0 := by
     intro hn
     have hx : HasDerivAt X 0 s := by
@@ -38,7 +42,7 @@ theorem Section.inverse {g : ℝ → ℝ} {A : Data} {s : ℝ} {i : Fin 2} {X : 
     exact zero_ne_one (he'.unique (hasDerivAt_id' s))
   have ht : ∀ᶠ y in 𝓝 (X s j), ∃ t, X t j = y ∧ X t i = X s i ∧ energy g A.R (X t) = t := by
     change ∀ᶠ y in 𝓝 (f s), _
-    rw [← (hf.hasStrictDerivAt le_top).map_nhds_eq hne,eventually_map]
+    rw [← (hf.hasStrictDerivAt (by simp)).map_nhds_eq hne,eventually_map]
     filter_upwards [h.fixed,h.label] with t h₁ h₂
     exact ⟨t,rfl,h₁,h₂⟩
   filter_upwards [(continuous_apply j).continuousAt.eventually ht] with x hx he
@@ -63,7 +67,7 @@ theorem energy_constant {A : Data} (ha : A.regular) {g : ℝ → ℝ} (hg : Cont
     rw [hd] at hder
     have he := ((hder.comp t hx).add hy).add ((hy.pow 2).div_const (4*A.R))
     have hr := ha.2.2.1.ne'
-    convert he using 1
+    convert! he using 1
     simp [reference]
     field_simp
     ring

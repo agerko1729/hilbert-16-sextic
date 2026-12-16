@@ -1,6 +1,10 @@
-import Sextic.DegreeShear
-import Sextic.DegreeFlowFamily
-import Sextic.DegreeContinuation
+module
+
+public import Sextic.DegreeShear
+public import Sextic.DegreeFlowFamily
+public import Sextic.DegreeContinuation
+
+@[expose] public section
 
 /-!
 # Analytic dependence of the flow on the shear parameter
@@ -18,13 +22,13 @@ open Hilbert16 Hilbert16.LocalFlow Hilbert16.Continuation Filter Set Topology
 
 abbrev ScalarCurve := C(I, ℝ)
 
-private def coord (i : Fin 2) : Curve →L[ℝ] ScalarCurve :=
-  (ContinuousLinearMap.proj i : Plane →L[ℝ] ℝ).compLeftContinuousCompact I
+def coord (i : Fin 2) : Curve →L[ℝ] ScalarCurve :=
+  (ContinuousLinearMap.proj i : Plane →L[ℝ] ℝ).compLeftContinuous ℝ I
 
-private def toVector (i : Fin 2) : ScalarCurve →L[ℝ] Curve :=
-  ((ContinuousLinearMap.id ℝ ℝ).smulRight (Pi.single i 1 : Plane)).compLeftContinuousCompact I
+def toVector (i : Fin 2) : ScalarCurve →L[ℝ] Curve :=
+  ((ContinuousLinearMap.id ℝ ℝ).smulRight (Pi.single i 1 : Plane)).compLeftContinuous ℝ I
 
-private def scalarSpeed (b : ℕ) (p : Poly) (κ : ℝ) (q : Curve) : ScalarCurve :=
+def scalarSpeed (b : ℕ) (p : Poly) (κ : ℝ) (q : Curve) : ScalarCurve :=
   ∑ i ∈ p.support, ContinuousMap.const I (p.coeff i) * coord 0 q ^ (i 0 % b)
     * (coord 0 q ^ b + κ • coord 1 q) ^ (i 0 / b) * coord 1 q ^ (i 1)
 
@@ -44,7 +48,7 @@ private theorem scalarSpeed_analytic (b : ℕ) (p : Poly) (z : Source ℝ × Cur
   have hc (i : Fin 2) : AnalyticAt ℝ (fun w : Source ℝ × Curve => coord i w.2) z :=
     ((coord i).analyticAt _).comp analyticAt_snd
   unfold scalarSpeed
-  apply Finset.analyticAt_sum
+  apply Finset.analyticAt_fun_sum
   intro i hi
   exact ((analyticAt_const.fun_mul ((hc 0).fun_pow _)).fun_mul
     ((((hc 0).fun_pow b).fun_add (hκ.fun_smul (hc 1))).fun_pow _)).fun_mul ((hc 1).fun_pow _)
@@ -59,8 +63,8 @@ def family (a : Data) (b : ℕ) : Family (State ℝ) where
   speed_apply w q t := by
     funext i
     fin_cases i <;> simp [toVector, velocity, approxField, scalarSpeed_apply]
-  analytic_speed z :=
-    (((toVector 0).analyticAt _).comp (scalarSpeed_analytic b _ z)).fun_add
+  analytic_speed z := by
+    exact (((toVector 0).analyticAt _).comp (scalarSpeed_analytic b _ z)).fun_add
       (((toVector 1).analyticAt _).comp (scalarSpeed_analytic b _ z))
 
 theorem approx_local (a : Data) (b : ℕ) (q : State ℝ) :
@@ -82,7 +86,7 @@ theorem agree_arc {V : Field} {z f : ℝ → Plane} {T : ℝ}
   have hS := (isCompact_Icc.image_of_continuousOn hc).union (isCompact_Icc.image_of_continuousOn hd)
   obtain ⟨R,hR⟩ := (Metric.isBounded_iff_subset_closedBall (0:Plane)).mp hS.isBounded
   let B := Metric.closedBall (0:Plane) R
-  have hn := ((contDiff_velocity V).continuous_fderiv le_rfl).nnnorm
+  have hn := ((contDiff_velocity V).continuous_fderiv one_ne_zero).nnnorm
   obtain ⟨K,hK⟩ := (isCompact_closedBall (0:Plane) R).bddAbove_image hn.continuousOn
   have hl : LipschitzOnWith K (velocity V) B :=
     (convex_closedBall (0:Plane) R).lipschitzOnWith_of_nnnorm_fderiv_le

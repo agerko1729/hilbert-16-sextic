@@ -1,5 +1,10 @@
-import Sextic.PhasePersistence
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+module
+
+public import Sextic.PhasePersistence
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+
+@[expose] public section
 
 /-!
 # The phase profile for the omitted conjugate pair
@@ -43,8 +48,9 @@ theorem phase_hasDerivAt (K : ℕ) (θ : ℝ) :
     HasDerivAt (phaseProfile K)
       (4 * (Real.cos (K * θ) * K) * Real.sin θ +
         4 * Real.sin (K * θ) * Real.cos θ) θ := by
-  simpa only [phaseProfile, mul_one] using
-    ((((hasDerivAt_id' θ).const_mul (K : ℝ)).sin.const_mul 4).mul
+  unfold phaseProfile
+  simpa only [mul_one] using
+    ((((hasDerivAt_id' θ).const_mul (K : ℝ)).sin.const_mul 4).fun_mul
       (Real.hasDerivAt_sin θ))
 
 theorem phase_continuous_deriv (K : ℕ) : Continuous (deriv (phaseProfile K)) := by
@@ -78,15 +84,14 @@ theorem phaseRoot_mem {K : ℕ} (hK : 3 ≤ K) (j : Fin (K - 1)) :
   have hleft : (K : ℝ) * phaseLeft K = Real.pi / 2 := by
     unfold phaseLeft
     field_simp
-    ring
   have hj : j.val + 1 + 1 ≤ K := by omega
   have hj' : ((j.val + 1 : ℕ) : ℝ) + 1 ≤ K := by exact_mod_cast hj
   have h1 : 1 ≤ ((j.val + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.succ_pos j.val
   constructor
-  · apply (mul_lt_mul_left hk).mp
+  · apply (mul_lt_mul_iff_right₀ hk).mp
     rw [phaseRoot_mul hK, hleft]
     nlinarith [Real.pi_pos]
-  · apply (mul_lt_mul_left hk).mp
+  · apply (mul_lt_mul_iff_right₀ hk).mp
     rw [phaseRoot_mul hK, phaseRight, mul_sub, hleft]
     nlinarith [Real.pi_pos]
 
@@ -114,7 +119,7 @@ theorem phase_zero_mem_range {K : ℕ} (hK : 3 ≤ K) {θ : ℝ}
   obtain ⟨n, hn⟩ := Real.sin_eq_zero_iff.mp hs
   have hnpos : 0 < (n : ℝ) := (mul_pos_iff_of_pos_right Real.pi_pos).mp
     (hn.symm ▸ mul_pos hk hp.1)
-  have hnk : (n : ℝ) < K := (mul_lt_mul_right Real.pi_pos).mp
+  have hnk : (n : ℝ) < K := (mul_lt_mul_iff_left₀ Real.pi_pos).mp
     (hn.trans_lt (mul_lt_mul_of_pos_left hp.2 hk))
   have hn0 : 0 < n := by exact_mod_cast hnpos
   have hnK : n < (K : ℤ) := by exact_mod_cast hnk

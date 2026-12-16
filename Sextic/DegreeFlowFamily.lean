@@ -1,8 +1,13 @@
+module
+
+public import Sextic.DegreeFlowCurves
+public import Sextic.DegreeFlowImplicit
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+
+@[expose] public section
+
 /- Adapted from A. Gerko, hilbert-16-uniform, Hilbert16/LocalFlow/Family.lean. -/
-import Sextic.DegreeFlowCurves
-import Sextic.DegreeFlowImplicit
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
 # Analytic flow for parameters in a Banach space

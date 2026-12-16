@@ -1,4 +1,8 @@
-import Sextic.PassageAction
+module
+
+public import Sextic.PassageAction
+
+@[expose] public section
 
 /-!
 # Compact coefficient ranges
@@ -35,7 +39,7 @@ variable (L : Coeffs T C)
 theorem Coeffs.bounded_action {f : C → ℝ} (hf : ContinuousOn f L.domain) :
     ∃ g : T →ᵇ ℝ, ∀ t, g t = f (L.atTime t) := by
   have hc : Continuous (f ∘ L.atTime) :=
-    continuous_iff_continuousOn_univ.mpr (hf.comp L.cont.continuousOn (fun t _ => L.mem t))
+    continuousOn_univ.mp (hf.comp L.cont.continuousOn (fun t _ => L.mem t))
   obtain ⟨M, hM⟩ := L.compact.bddAbove_image hf.norm
   exact ⟨BoundedContinuousFunction.ofNormedAddCommGroup _ hc M
     (fun t => hM ⟨_, L.mem t, rfl⟩), fun _ => rfl⟩

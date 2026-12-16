@@ -1,7 +1,11 @@
-import Sextic.DegreeClearing
-import Sextic.PassageMaps
-import Sextic.PassageStrip
-import Sextic.PassageRegular
+module
+
+public import Sextic.DegreeClearing
+public import Sextic.PassageMaps
+public import Sextic.PassageStrip
+public import Sextic.PassageRegular
+
+@[expose] public section
 
 /-!
 # The outer strip in the rational vector field
@@ -81,7 +85,6 @@ theorem Z_zero {z : ℝ} (hz : z ≠ 0) (x : ℝ) : Z A (0,z) x = -Degree.gPrime
     zero_pow (by norm_num : 2 ≠ 0), zero_mul, add_zero]
   change -z ^ 2 * Degree.gPrime A x / z ^ 2 = _
   field_simp
-  ring
 
 theorem exists_box {a : ℝ} (hR : 0 < A.R) (hs : 0 < s * -Degree.gPrime A a) :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ ∀ p ∈ box A δ, p.2 ≠ 0 ∧ 0 < s * Z A p a := by
@@ -181,7 +184,6 @@ theorem B_inside {r : ℝ} (hr : r ≠ 0) (hs : s ^ 2 = 1) (v x : ℝ) :
   · simp [hk]
   unfold weight
   field_simp
-  ring
 
 theorem finite_eq (hs : s ^ 2 = 1) {r : ℝ} (hr : r ≠ 0) (ε v x : ℝ)
     (hz : Z A (r,height A s r v) x ≠ 0) :

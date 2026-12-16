@@ -1,4 +1,8 @@
-import Sextic.PassageWeights
+module
+
+public import Sextic.PassageWeights
+
+@[expose] public section
 
 /-!
 # Time weights for shrinking strips
@@ -26,7 +30,7 @@ theorem measurable_region (b : ℝ) : MeasurableSet (region b) :=
 
 theorem region_pos {b : ℝ} (hb : 0 < b) : region b = Icc (-b⁻¹) b⁻¹ := by
   ext v
-  rw [region, mem_setOf_eq, mem_Icc, ← abs_le, ← one_div, le_div_iff₀ hb, mul_comm]
+  rw [region, mem_ofPred_eq, mem_Icc, ← abs_le, ← one_div, le_div_iff₀ hb, mul_comm]
 
 private theorem ae_ne (x : ℝ) : ∀ᵐ v : ℝ, v ≠ x := by simp [ae_iff]
 
@@ -134,8 +138,8 @@ private theorem error_bound {d : D} {c : ℝ} (h : c ≤ S.b d) (v : ℝ) :
   · have hc : v ∈ region c := (mul_le_mul_of_nonneg_right h (abs_nonneg v)).trans hv
     rw [errorWeight, indicator_of_mem hv, indicator_of_mem hc,
       Real.norm_of_nonneg (mul_nonneg (S.r_mem d).1 (S.b_mem d).1)]
-    exact mul_le_one₀ (S.r_mem d).2 (S.b_mem d).1 (S.b_mem d).2
-  · rw [errorWeight, indicator_of_not_mem hv, norm_zero]
+    exact (mul_le_of_le_one_left (S.b_mem d).1 (S.r_mem d).2).trans (S.b_mem d).2
+  · rw [errorWeight, indicator_of_notMem hv, norm_zero]
     exact Set.indicator_nonneg (fun _ _ => zero_le_one) _
 
 variable [FirstCountableTopology D]
@@ -175,7 +179,7 @@ theorem error_varies (d : D) :
           exact indicator_of_mem (he.mpr hin) _
         · apply (continuousAt_const (y := (0 : ℝ))).congr_of_eventuallyEq
           filter_upwards [(S.b_cont.tendsto d).eventually hv] with e he
-          exact indicator_of_not_mem (mt he.mp hin) _
+          exact indicator_of_notMem (mt he.mp hin) _
       simpa only [sub_self, norm_zero] using (he.tendsto.sub_const (errorWeight (S.b d) (S.r d) v)).norm
 
 def error : Weights D where

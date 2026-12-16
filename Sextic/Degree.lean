@@ -1,13 +1,17 @@
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Data.Matrix.Notation
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.Polynomial.Eval.Degree
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 /-!
 # Degree of the polynomial field
 
-We use the numerators and denominators in (6) of `shared_trace.tex`.
+We use the numerators and denominators in (6) of `paper/sextic.tex`.
 The support weight of a monomial `t^i z^j` is `i + m*j`.
 After (11) the field has total degree at most `29*b-1` for `m=b^2`.
 -/
@@ -36,19 +40,19 @@ private lemma wc (m : ℕ) (r : ℝ) : wd m (C r) ≤ 0 := by
   simp [this, wt]
 
 private lemma wx (m : ℕ) : wd m (X 0) ≤ 1 := by
-  simp [wd, support_X, wt, Finsupp.single_apply]
+  simp [wd, support_X, wt]
 
 private lemma wz (m : ℕ) : wd m (X 1) ≤ m := by
-  simp [wd, support_X, wt, Finsupp.single_apply]
+  simp [wd, support_X, wt]
 
 private lemma wmul {m u v : ℕ} {p q : Poly} (h : wd m p ≤ u) (k : wd m q ≤ v) :
     wd m (p * q) ≤ u + v :=
-  (AddMonoidAlgebra.sup_support_mul_le (fun {_ _} => wt_add m _ _) p q).trans
+  (AddMonoidAlgebra.sup_support_coeff_mul_le (fun {_ _} => wt_add m _ _) p q).trans
     (add_le_add h k)
 
 private lemma wadd {m u v : ℕ} {p q : Poly} (h : wd m p ≤ u) (k : wd m q ≤ v) :
     wd m (p + q) ≤ max u v :=
-  (AddMonoidAlgebra.sup_support_add_le (wt m) p q).trans (max_le_max h k)
+  (AddMonoidAlgebra.sup_support_coeff_add_le (wt m) p q).trans (max_le_max h k)
 
 private lemma wsub {m u v : ℕ} {p q : Poly} (h : wd m p ≤ u) (k : wd m q ≤ v) :
     wd m (p - q) ≤ max u v := by

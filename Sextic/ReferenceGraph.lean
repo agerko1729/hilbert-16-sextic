@@ -1,6 +1,10 @@
-import Sextic.DegreeLeg
-import Sextic.SectionChart
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import Sextic.DegreeLeg
+public import Sextic.SectionChart
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+@[expose] public section
 
 /-!
 # Upper and lower reference arcs

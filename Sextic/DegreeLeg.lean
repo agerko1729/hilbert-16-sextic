@@ -1,4 +1,8 @@
-import Sextic.DegreeFiniteTime
+module
+
+public import Sextic.DegreeFiniteTime
+
+@[expose] public section
 
 /-! Concatenation and positive reparametrization of rational solution arcs. -/
 
@@ -50,31 +54,31 @@ theorem Leg.join {a : Data} {cut : ℝ} {x y z : Plane} (h : Leg a cut x y)
     by simpa [F,G,not_le.mpr (lt_add_of_pos_right T hS)] using h₃,?_,?_⟩
   · intro t ht
     rcases lt_trichotomy t T with hl|rfl|hr
-    · have he : F =ᶠ[𝓝 t] f := (gt_mem_nhds hl).mono fun _ hx => if_pos hx.le
+    · have he : F =ᶠ[𝓝 t] f := (gt_mem_nhds hl).mono fun _ hx => ite_eq_left hx.le
       rw [he.self_of_nhds]
       exact (hf t ⟨ht.1,hl.le⟩).congr_of_eventuallyEq he
     · rw [hTF]
-      have he : EqOn F f (Iic t) := fun _ hx => if_pos hx
+      have he : EqOn F f (Iic t) := fun _ hx => ite_eq_left hx
       have he' : EqOn F G (Ici t) := by
         intro s hs
         change t ≤ s at hs
         rcases hs.eq_or_lt with rfl | hs
         · exact hTF.trans hTG.symm
-        · exact if_neg hs.not_le
+        · exact ite_eq_right (not_le_of_gt hs)
       have l := (hf t ⟨hT.le,le_rfl⟩).hasDerivWithinAt.congr_of_mem he (le_refl t)
       have r := (hfG t ⟨le_rfl,ht.2⟩).hasDerivWithinAt.congr_of_mem he' (le_refl t)
       rw [h₁] at l
       rw [hTG] at r
       apply (l.union r).hasDerivAt
       simp
-    · have he : F =ᶠ[𝓝 t] G := (lt_mem_nhds hr).mono fun _ hx => if_neg hx.not_le
+    · have he : F =ᶠ[𝓝 t] G := (lt_mem_nhds hr).mono fun _ hx => ite_eq_right (not_le_of_gt hx)
       rw [he.self_of_nhds]
       exact (hfG t ⟨hr.le,ht.2⟩).congr_of_eventuallyEq he
   · intro t ht
     rcases lt_trichotomy t T with hl|rfl|hr
-    · simpa only [F, if_pos hl.le] using hf' t ⟨ht.1,hl⟩
+    · simpa only [F, ite_eq_left hl.le] using hf' t ⟨ht.1,hl⟩
     · rwa [hTF]
-    · simpa only [F, if_neg hr.not_le, G] using hg' (t-T) ⟨sub_pos.mpr hr,by linarith [ht.2]⟩
+    · simpa only [F, ite_eq_right (not_le_of_gt hr), G] using hg' (t-T) ⟨sub_pos.mpr hr,by linarith [ht.2]⟩
 
 /-- Positive variable-speed arcs admit an increasing change of time. -/
 theorem reparam_arc {v : Plane → Plane} {f : ℝ → Plane} {c : ℝ → ℝ} {l r : ℝ}

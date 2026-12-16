@@ -1,5 +1,9 @@
-import Sextic.PassageFlow
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Sextic.PassageFlow
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+
+@[expose] public section
 
 /-!
 # Volterra operators continuous in a strip parameter
@@ -69,7 +73,7 @@ theorem partial_continuous : Continuous (fun p : D × ℝ => ∫ v in Iic p.2, w
     (w.varies p.1).comp continuousAt_fst
   have h := squeeze_zero_norm (fun q : D × ℝ => w.delta_norm q.1 p.1 (Iic q.2)) hv
   have h' := h.add ((hc.comp continuous_snd).tendsto p)
-  simpa only [Function.comp_apply, zero_add, sub_add_cancel] using h'
+  simpa only [Function.comp_apply, zero_add, sub_add_cancel] using! h'
 
 omit [FirstCountableTopology D] in
 private theorem product_integrable (f : Joint D) {g : ℝ → ℝ} (hg : Integrable g) (d : D) :
@@ -111,7 +115,7 @@ private theorem fixed_weight_limit (f : Joint D) (d : D) :
 
 def product (f : Joint D) : Weights D where
   k d v := f (d,v) * w.k d v
-  integrable d := product_integrable f (w.integrable d) d
+  integrable d := by exact product_integrable f (w.integrable d) d
   bound := w.bound * ‖f‖
   bound_nonneg := mul_nonneg w.bound_nonneg (norm_nonneg _)
   mass_le d := by
@@ -140,7 +144,7 @@ def product (f : Joint D) : Weights D where
       _ ≤ _ := by
         apply (norm_add_le _ _).trans
         rw [norm_mul]
-        exact add_le_add_right (mul_le_mul_of_nonneg_right (f.norm_coe_le_norm _) (norm_nonneg _)) _
+        exact add_le_add_left (mul_le_mul_of_nonneg_right (f.norm_coe_le_norm _) (norm_nonneg _)) _
 
 end Weights
 
@@ -148,7 +152,7 @@ namespace Weights
 
 variable (w : Weights D)
 
-private def operator {T : Type*} [TopologicalSpace T] (d : T → D) (s : T → Set ℝ)
+def operator {T : Type*} [TopologicalSpace T] (d : T → D) (s : T → Set ℝ)
     (h : ∀ q : Weights D, Continuous (fun p => ∫ v in s p, q.k (d p) v)) :
     Joint D →L[ℝ] (T →ᵇ ℝ) :=
   LinearMap.mkContinuous

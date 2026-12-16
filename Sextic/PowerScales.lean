@@ -1,7 +1,11 @@
-import Sextic.Scales
-import Sextic.LocalBranch
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Order.Interval.Finset.Fin
+module
+
+public import Sextic.Scales
+public import Sextic.LocalBranch
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Order.Interval.Finset.Fin
+
+@[expose] public section
 
 /-!
 # Power scales and the desingularized rational family
@@ -151,7 +155,6 @@ theorem den_mul {k q e : ℕ} (h : d.PoleSplit k q e) (j : Fin m) {x : 𝕂} (hx
   · have := h.small j hj
     rw [pow_sub₀ x hx (by omega : 2 * q ≤ d.l j + d.a j), mul_comm 2 q, pow_mul]
     field_simp
-    ring
   · have := h.large j (by omega)
     rw [pow_sub₀ x hx (by omega : d.l j + d.a j ≤ 2 * q), mul_comm 2 q, pow_mul]
     field_simp
@@ -174,23 +177,22 @@ theorem poleTerm_mul {k q e : ℕ} (h : d.PoleSplit k q e) (j : Fin m) {x u : �
   · have hl := h.small j hj
     have hterm : d.poleTerm k q e j (x, u) =
         x ^ (d.a j - (q + e)) * (x ^ (d.l j - q) + u) / d.den k q j (x, u) := by
-      simp only [poleTerm, den, if_pos hj]
-    rw [if_pos hj, if_pos hj, sub_zero, hterm, pow_sub₀ x hx hl,
+      simp only [poleTerm, den, ite_eq_left hj]
+    rw [ite_eq_left hj, ite_eq_left hj, sub_zero, hterm, pow_sub₀ x hx hl,
       pow_sub₀ x hx (by omega : q ≤ d.l j), pow_add, pow_add]
     simp only [← div_eq_mul_inv]
     field_simp [hx, hd]
-    ring
   · have hl := h.large j (by omega)
     have hterm : d.poleTerm k q e j (x, u) =
         x ^ (q - (d.l j + e)) * (u - x ^ (q - d.a j) * u ^ 2) / d.den k q j (x, u) := by
-      simp only [poleTerm, den, if_neg hj]
+      simp only [poleTerm, den, ite_eq_right hj]
     have hm := d.den_mul h j hx u
-    rw [if_neg hj, pow_add] at hm
-    rw [if_neg hj, if_neg hj, hterm, pow_sub₀ x hx hl,
+    rw [ite_eq_right hj, pow_add] at hm
+    rw [ite_eq_right hj, ite_eq_right hj, hterm, pow_sub₀ x hx hl,
       pow_sub₀ x hx (by omega : d.a j ≤ q), pow_add, pow_add]
     simp only [← div_eq_mul_inv]
     field_simp [hx, hd]
-    linear_combination x ^ e * x ^ d.a j * x ^ d.l j * d.den k q j (x, u) * hm
+    linear_combination hm
 
 theorem farTerm_mul {k q e : ℕ} (h : d.Split k q e) (j : Fin m) {x : 𝕂}
     (hx : x ≠ 0) (u : 𝕂) :
@@ -201,7 +203,6 @@ theorem farTerm_mul {k q e : ℕ} (h : d.Split k q e) (j : Fin m) {x : 𝕂}
   apply congrArg₂ (· * ·)
   · rw [pow_sub₀ x hx (h.far j), pow_add]
     field_simp
-    ring
   · apply Finset.prod_congr rfl
     intro t _
     have ht := h.far t
@@ -266,18 +267,17 @@ theorem poleTerm_zero {k q e : ℕ} (h : d.PoleSplit k q e) (j : Fin m) (u : �
   have hal := d.al j
   by_cases hj : j.val < k
   · have hl := h.small j hj
-    rw [poleTerm, if_pos hj, if_neg (by omega : d.l j + e ≠ q), add_zero]
+    rw [poleTerm, ite_eq_left hj, ite_eq_right (by omega : d.l j + e ≠ q), add_zero]
     simp only [zero_pow (by omega : d.l j - q ≠ 0),
       zero_pow (by omega : d.l j + d.a j - 2 * q ≠ 0), zero_add, add_zero]
     by_cases he : d.a j = q + e
-    · simp only [he, if_true, tsub_self, pow_zero, one_mul]
+    · simp only [he, ite_true, tsub_self, pow_zero, one_mul]
       by_cases hu : u = 0
       · simp [hu]
       · field_simp
-        ring
     · simp [he, show d.a j - (q + e) ≠ 0 by omega]
   · have hl := h.large j (by omega)
-    rw [poleTerm, if_neg hj, if_neg (by omega : d.a j ≠ q + e), zero_add]
+    rw [poleTerm, ite_eq_right hj, ite_eq_right (by omega : d.a j ≠ q + e), zero_add]
     simp only [zero_pow (by omega : q - d.a j ≠ 0),
       zero_pow (by omega : 2 * q - (d.l j + d.a j) ≠ 0),
       zero_mul, sub_zero, add_zero, div_one]

@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 /-! Local inverse branches for a family of real or complex scalar maps. -/
 
@@ -35,7 +39,7 @@ theorem local_branch [FiniteDimensional 𝕂 X] {F : X × 𝕂 → 𝕂} {p : X 
     ∃ H : X × 𝕂 → 𝕂, ContDiffAt 𝕂 ⊤ H (p.1, F p) ∧ H (p.1, F p) = p.2 ∧
       (∀ᶠ q in 𝓝 (p.1, F p), F (q.1, H q) = q.2 ∧ vertical F (q.1, H q) ≠ 0) ∧
       (∀ᶠ q in 𝓝 p, H (q.1, F q) = q.2) := by
-  haveI : CompleteSpace X := FiniteDimensional.complete 𝕂 X
+  have : CompleteSpace X := FiniteDimensional.complete 𝕂 X
   let G := fun q : X × 𝕂 => (q.1, F q)
   let L := (ContinuousLinearMap.fst 𝕂 X 𝕂).prod (fderiv 𝕂 F p)
   have hG : ContDiffAt 𝕂 ⊤ G p := contDiffAt_fst.prodMk h
@@ -55,12 +59,12 @@ theorem local_branch [FiniteDimensional 𝕂 X] {F : X × 𝕂 → 𝕂} {p : X 
     exact sub_eq_zero.mp (hzero (q - r) (by rw [map_sub, he, sub_self]))
   let E := (LinearEquiv.ofInjectiveEndo L.toLinearMap hinj).toContinuousLinearEquiv
   have hE : HasFDerivAt G (E : _ →L[𝕂] _) p := hder
-  let J := hG.localInverse hE le_top
-  have hJ : ContDiffAt 𝕂 ⊤ J (G p) := hG.to_localInverse hE le_top
-  have hJp : J (G p) = p := hG.localInverse_apply_image hE le_top
-  have hleft : ∀ᶠ q in 𝓝 p, J (G q) = q := (hG.hasStrictFDerivAt' hE le_top).eventually_left_inverse
+  let J := hG.localInverse hE (by simp)
+  have hJ : ContDiffAt 𝕂 ⊤ J (G p) := hG.to_localInverse hE (by simp)
+  have hJp : J (G p) = p := hG.localInverse_apply_image hE (by simp)
+  have hleft : ∀ᶠ q in 𝓝 p, J (G q) = q := (hG.hasStrictFDerivAt' hE (by simp)).eventually_left_inverse
   have hright : ∀ᶠ q in 𝓝 (G p), G (J q) = q :=
-    (hG.hasStrictFDerivAt' hE le_top).eventually_right_inverse
+    (hG.hasStrictFDerivAt' hE (by simp)).eventually_right_inverse
   have hreg : ∀ᶠ q in 𝓝 (G p), vertical F (J q) ≠ 0 :=
     (hJp ▸ hJ.continuousAt.tendsto).eventually ((vertical_contDiffAt h).continuousAt.eventually_ne hn)
   refine ⟨fun q => (J q).2, hJ.snd, congrArg Prod.snd hJp, ?_,

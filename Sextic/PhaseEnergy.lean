@@ -1,5 +1,9 @@
-import Sextic.Phase
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import Sextic.Phase
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+@[expose] public section
 
 /-!
 # From phase to energy and the lower section

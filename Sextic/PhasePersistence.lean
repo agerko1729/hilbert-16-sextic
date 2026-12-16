@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.LocalExtr.Rolle
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Analysis.Calculus.LocalExtr.Rolle
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 /-!
 # Stability of finitely many simple real zeros
@@ -187,7 +191,7 @@ theorem exact_simple_zeros_persistence {ι : Type*} [Finite ι] {s : Set ℝ}
     obtain ⟨i, rfl⟩ := hfull x hx.1 he
     exact hx.2 (mem_iUnion_of_mem i (hab i).1)
   obtain ⟨δ, hδ, hbound⟩ :=
-    (hs.diff hU).exists_forall_le' (hf.abs.mono diff_subset) haway
+    (hs.diff hU).exists_forall_le' (hf.abs.mono sdiff_subset) haway
   refine ⟨min ε δ, lt_min hε hδ, ?_⟩
   intro g hg
   obtain ⟨w, hwi, hw⟩ := huse g

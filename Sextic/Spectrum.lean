@@ -1,6 +1,10 @@
-import Sextic.DegreeData
-import Sextic.Bands
-import Sextic.PhaseEnergy
+module
+
+public import Sextic.DegreeData
+public import Sextic.Bands
+public import Sextic.PhaseEnergy
+
+@[expose] public section
 
 /-! Real crossing data used in the finite-time approximation. -/
 noncomputable section
@@ -22,7 +26,7 @@ theorem realRoots_pair {w : ℂ} {r : Multiset ℝ} {s : ℝ} (hw : w.im ≠ 0)
     intro z he
     obtain ⟨a,_,rfl⟩ := Multiset.mem_map.mp he
     exact Complex.ofReal_im _
-  simp [realRoots,hr,hw,hz,Multiset.map_map, Function.comp_def]
+  simp [realRoots, hr, hw, hz, Multiset.map_map]
 end Scales
 
 /-- Every real root is transverse. W keeps the correct sign throughout the excursion. -/

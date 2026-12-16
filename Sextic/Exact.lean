@@ -1,5 +1,9 @@
-import Sextic.Assembly
-import Sextic.Shared
+module
+
+public import Sextic.Assembly
+public import Sextic.Shared
+
+@[expose] public section
 
 /-!
 # Adjustment to exact degree
@@ -100,10 +104,10 @@ theorem exact_hyperbolic {cut r : ℝ} {P : ℝ → ℝ} (hb : b ≠ 0) (hk : 0 
 open Hilbert16.LocalFlow Hilbert16.Continuation
 
 private def abscissa : Curve →L[ℝ] ScalarCurve :=
-  (ContinuousLinearMap.proj 0 : Plane →L[ℝ] ℝ).compLeftContinuousCompact I
+  (ContinuousLinearMap.proj 0 : Plane →L[ℝ] ℝ).compLeftContinuous ℝ I
 
 private def liftVertical : ScalarCurve →L[ℝ] Curve :=
-  ((ContinuousLinearMap.id ℝ ℝ).smulRight (Pi.single 1 1 : Plane)).compLeftContinuousCompact I
+  ((ContinuousLinearMap.id ℝ ℝ).smulRight (Pi.single 1 1 : Plane)).compLeftContinuous ℝ I
 
 private def exactFamily (a : Data) (b n : ℕ) : Family (State ℝ) where
   start := ContinuousLinearMap.fst ℝ Plane ℝ

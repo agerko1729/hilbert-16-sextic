@@ -1,10 +1,15 @@
+module
+
+public import Mathlib.Algebra.Field.Periodic
+public import Mathlib.Algebra.MvPolynomial.Degrees
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Data.Set.Card
+public import Mathlib.Data.ENat.Lattice
+
+@[expose] public section
+
 /- Adapted from A. Gerko, hilbert-16-uniform, Hilbert16/Basic.lean. -/
-import Mathlib.Algebra.Field.Periodic
-import Mathlib.Algebra.MvPolynomial.Degrees
-import Mathlib.Algebra.MvPolynomial.Eval
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Data.Set.Card
-import Mathlib.Data.ENat.Lattice
 
 /-!
 # Real polynomial fields, periodic orbits and the Hilbert number
@@ -59,7 +64,7 @@ theorem theoremA_iff :
   constructor
   · intro h d hd
     obtain ⟨B, hB⟩ := h d hd
-    exact lt_of_le_of_lt ((degreeBound_iff d B).mp hB) (ENat.coe_lt_top B)
+    exact lt_of_le_of_lt ((degreeBound_iff d B).mp hB) (ENat.natCast_lt_top B)
   · intro h d hd
     obtain ⟨B, hB⟩ := ENat.ne_top_iff_exists.mp (h d hd).ne
     exact ⟨B, (degreeBound_iff d B).mpr hB.ge⟩

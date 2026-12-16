@@ -1,5 +1,9 @@
-import Sextic.DegreeFill
-import Sextic.Corrected
+module
+
+public import Sextic.DegreeFill
+public import Sextic.Corrected
+
+@[expose] public section
 
 /-!
 # One perturbation and one width on every return window
@@ -55,12 +59,12 @@ theorem perturbation_close (hK : 3 ≤ K) (hc : c ≠ 0)
   have hsm (θ : ℝ) (ht : θ ∈ window K) := scaledRet_smooth (c := c) (hy θ ht) (hF θ ht).1
   have hval : ∀ θ ∈ window K, U (0, θ) = B θ := by
     intro θ ht
-    rw [show U (0, θ) = horizontal (scaledRet F y c) (0, θ) from if_pos rfl,
+    rw [show U (0, θ) = horizontal (scaledRet F y c) (0, θ) from ite_eq_left rfl,
       scaledRet_horizontal (hy θ ht) (hF θ ht), ← mul_assoc, mul_inv_cancel₀ hc, one_mul]
   have hder (θ : ℝ) (ht : θ ∈ window K) :
       deriv (fun t => U (0, t)) θ = deriv B θ := by
     have he : (fun t => U (0, t)) = fun t => horizontal (scaledRet F y c) (0, t) :=
-      funext fun _ => if_pos rfl
+      funext fun _ => ite_eq_left rfl
     have hh : DifferentiableAt ℝ (fun t => U (0, t)) θ := by
       rw [he]
       exact ((horizontal_smooth (hsm θ ht)).differentiableAt (by simp)).comp θ
@@ -75,7 +79,7 @@ theorem perturbation_close (hK : 3 ≤ K) (hc : c ≠ 0)
   have he : scaledJump F y c 0 ε =ᶠ[𝓝 θ] fun t => U (ε, t) := by
     filter_upwards [(hy θ ht).continuousAt.eventually (hF θ ht).2.1] with t ht'
     change c / ε * (F ((0, ε), y t) - y t) = _
-    simp only [U, firstQuotient, if_neg (ne_of_gt hε), scaledRet, zeroWidth]
+    simp only [U, firstQuotient, ite_eq_right (ne_of_gt hε), scaledRet, zeroWidth]
     change F ((0, 0), y t) = y t at ht'
     rw [ht']
     ring

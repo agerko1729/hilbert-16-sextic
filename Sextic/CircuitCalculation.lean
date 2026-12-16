@@ -1,6 +1,10 @@
-import Sextic.CircuitSpec
-import Sextic.DegreeOrdinary
-import Sextic.DegreeBottom
+module
+
+public import Sextic.CircuitSpec
+public import Sextic.DegreeOrdinary
+public import Sextic.DegreeBottom
+
+@[expose] public section
 
 /-! The variation on concatenated arcs. The ordinary arcs have variation
 zero. The outer passages have opposite signs. -/
@@ -56,7 +60,7 @@ lemma energy_sum {s : ℝ} (hg : Turning.Geometry v h s) :
   rw [ht,Multiset.sum_map_mul_left]
   unfold endTerm
   rw [← a.data_prime v P h,← a.data_prime v P h]
-  simp only [Passage.direction,if_neg (not_lt.mpr hg.left_slope.le),if_pos hg.right_slope]
+  simp only [Passage.direction,ite_eq_right (not_lt.mpr hg.left_slope.le),ite_eq_left hg.right_slope]
   unfold Turning.Far.signed Scales.realSum
   have he : (a.data v P h).S = v.S P h := rfl
   rw [he]
@@ -70,6 +74,6 @@ lemma normalize (hk : 0 < K) (i : Fin (m-1)) (θ : ℝ) :
   dsimp only
   have hi := (a.weight_pos i).ne'
   have hk' : (K:ℝ) ≠ 0 := (Nat.cast_pos.mpr hk).ne'
-  field_simp; ring
+  field_simp
 end Spectrum
 end Sextic

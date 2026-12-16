@@ -1,9 +1,13 @@
-import Sextic.Orbit.Basic
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Data.Real.ENatENNReal
-import Mathlib.Topology.Instances.ENNReal.Lemmas
-import Mathlib.Topology.Algebra.Order.LiminfLimsup
-import Mathlib.Tactic
+module
+
+public import Sextic.Orbit.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Basic.Real.ENatENNReal
+public import Mathlib.Topology.Instances.ENNReal.Lemmas
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-! Exact growth of the proposed count. The growth of the Hilbert number
 is treated separately. It lives in the extended naturals. -/
@@ -67,7 +71,6 @@ theorem count_ratio :
   have hp : (n : ℝ) ≠ 0 := by exact_mod_cast (show n ≠ 0 by omega)
   simp only [countAt, count, Nat.cast_mul, Nat.cast_sub hs, Nat.cast_pow, Nat.cast_one]
   field_simp
-  ring
 
 /-- The isolated geometric orbits in any one field give a lower bound on the supremum. -/
 theorem field_le_hilbert {V : Field} {n : ℕ} (h : DegreeLE V n) :
@@ -103,9 +106,7 @@ theorem count_exceeds_quartic :
   have hmul := (lt_div_iff₀ (pow_pos hnpos 6)).mp hn
   have he : (1 / (n : ℝ))^2 * (n : ℝ)^6 = (n : ℝ)^4 := by
     field_simp
-    ring
   rw [he] at hmul
   exact_mod_cast hmul
 
 end Sextic
-

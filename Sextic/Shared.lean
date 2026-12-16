@@ -1,4 +1,8 @@
-import Sextic.Conclusion
+module
+
+public import Sextic.Conclusion
+
+@[expose] public section
 
 /-!
 # Hyperbolic cycles on a common physical section
@@ -67,8 +71,8 @@ theorem scaled_derivative {v : ℝ} (hk : κ ≠ 0) (hd : HasDerivAt P v r) :
     HasDerivAt (scaled κ P) v (κ*r) := by
   have he : κ*r/κ = r := by field_simp
   have h := (hd.comp_of_eq (κ*r) ((hasDerivAt_id' _).div_const κ) he.symm).const_mul κ
-  convert h using 1
-  field_simp
+  rw [show κ * (v * (1 / κ)) = v by field_simp] at h
+  exact h
 
 theorem hyperbolic_shear (hb : b ≠ 0) (hk : 0 < κ)
     (h : HyperbolicAt (Degree.approxField A b κ) cut P r) :

@@ -1,4 +1,8 @@
-import Sextic.Corrected
+module
+
+public import Sextic.Corrected
+
+@[expose] public section
 
 /-! The high level has exactly two simple roots, enclosing its strict sublevel. -/
 

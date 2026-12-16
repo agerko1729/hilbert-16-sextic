@@ -1,6 +1,11 @@
-import Sextic.Orbit.Arc
-import Sextic.PhasePersistence
-import Mathlib.Analysis.Calculus.Deriv.Prod
+module
+
+public import Sextic.Orbit.Arc
+public import Mathlib.Analysis.ODE.Gronwall
+public import Sextic.PhasePersistence
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+
+@[expose] public section
 
 /-! Nearby periodic orbits meet any prescribed neighborhood of a transverse hit. -/
 
@@ -29,7 +34,7 @@ theorem periodic_orbit_tracking {V : Field} {γ : ℝ → Plane}
   have hcompact : IsCompact (range γ) := hrange ▸ isCompact_Icc.image hcγ
   obtain ⟨R, hR⟩ := (Metric.isBounded_iff_subset_ball (0 : Plane)).mp hcompact.isBounded
   let B := Metric.closedBall (0 : Plane) R
-  have hf := ((contDiff_velocity V).continuous_fderiv le_rfl).nnnorm
+  have hf := ((contDiff_velocity V).continuous_fderiv (by simp)).nnnorm
   obtain ⟨K, hK⟩ := (isCompact_closedBall (0 : Plane) R).bddAbove_image hf.continuousOn
   have hl : LipschitzOnWith K (velocity V) B :=
     (convex_closedBall (0 : Plane) R).lipschitzOnWith_of_nnnorm_fderiv_le

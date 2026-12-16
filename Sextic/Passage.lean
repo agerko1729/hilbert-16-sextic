@@ -1,8 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # The power coordinate of the central passage
@@ -68,13 +73,14 @@ theorem xi_chain {c x t' u' : ℝ} {t u : ℝ → ℝ}
       (xiT c (t x) (u x) * t' + xiU c (t x) (u x) * u') x := by
   have h := hu.add ((hu.const_sub 1).mul (ht.pow 2))
   have hr := ht.mul (h.rpow_const (p := -1 / c) (Or.inl hb.ne'))
-  convert hr using 1
+  convert! hr using 1
   unfold xiT xiU
   change _ = t' * base (t x) (u x) ^ (-1 / c : ℝ) +
     t x * (_ * (-1 / c) * base (t x) (u x) ^ (-1 / c - 1 : ℝ))
   rw [Real.rpow_sub hb, Real.rpow_one]
   field_simp [hc, hb.ne']
   unfold den base
+  simp only [Pi.pow_apply]
   ring
 
 theorem hasDerivAt_xi_t {c t u : ℝ} (hc : c ≠ 0) (hb : 0 < base t u) :

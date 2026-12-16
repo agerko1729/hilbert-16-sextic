@@ -1,9 +1,13 @@
-import Sextic.DegreeClearing
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Analysis.Calculus.Deriv.Inverse
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
-import Mathlib.Topology.Algebra.MvPolynomial
+module
+
+public import Sextic.DegreeClearing
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Topology.Algebra.MvPolynomial
+
+@[expose] public section
 
 /-!
 # Clearing the denominator preserves the periodic image sets
@@ -82,7 +86,7 @@ theorem periodicImage_rescale {v : Plane → Plane} {c : Plane → ℝ}
   constructor
   · intro h
     have h' := h.rescale (hc.inv₀ fun x => (hp x).ne') (fun x => inv_pos.mpr (hp x))
-    simpa only [smul_smul, inv_mul_cancel₀ (hp _).ne', one_smul] using h'
+    simpa only [Pi.inv_apply, smul_smul, inv_mul_cancel₀ (hp _).ne', one_smul] using h'
   · exact fun h => h.rescale hc hp
 
 theorem periodicOrbit_cleared {a : Data} (h : a.regular) (C : Set Plane) :

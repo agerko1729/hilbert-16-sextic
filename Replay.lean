@@ -1,4 +1,8 @@
-import Lean.Replay
+module
+
+public import Lean.Replay
+
+public section
 
 /-!
 # Kernel replay of compiled project modules
@@ -42,7 +46,7 @@ private def checkClosure (imports : Array Import) : IO Unit := do
     if isProject name then
       throw <| IO.userError s!"Project module {name} in the trusted environment."
 
-  let mut checked := base
+  let mut checked := base.toKernelEnv
   let mut constants : Std.HashMap Name ConstantInfo := {}
   let mut skipped := 0
   let mut repeated := 0
@@ -74,14 +78,13 @@ private def checkClosure (imports : Array Import) : IO Unit := do
           if c.isTheorem then
             theorems := theorems + 1
       try
-        let next ← checked.replay batch
-        checked := Environment.ofKernelEnv next.toKernelEnv
+        checked ← checked.replay batch
       catch e =>
         throw <| IO.userError s!"Replay failed in {name}. {e}"
   if constants.isEmpty then
     throw <| IO.userError "No project declarations were checked."
   for (name, _) in constants.toList do
-    unless (checked.toKernelEnv.find? name).isSome do
+    unless (checked.find? name).isSome do
       throw <| IO.userError s!"The reconstructed environment is missing {name}."
   IO.println s!"Rechecked {constants.size} declarations, including {theorems} theorems, in {modules} project modules."
   IO.println s!"Trusted {base.header.moduleNames.size} external modules at trust level zero."

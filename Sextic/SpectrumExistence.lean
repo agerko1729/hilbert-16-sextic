@@ -1,5 +1,9 @@
-import Sextic.RealSpectrum
-import Sextic.DegreeSpectrum
+module
+
+public import Sextic.RealSpectrum
+public import Sextic.DegreeSpectrum
+
+@[expose] public section
 
 /-!
 # A simultaneous oriented spectrum
@@ -108,7 +112,7 @@ theorem spectrum_exists (hm : 2 ≤ m) (hK : 3 ≤ K) (ho : Odd K) {δ : ℝ} (h
         exact hrz j
       · intro ht
         obtain ⟨j, rfl⟩ := hall t ht
-        exact Multiset.mem_map.mpr ⟨j, Finset.mem_univ _, rfl⟩
+        exact Multiset.mem_map.mpr ⟨j, Finset.mem_def.mp (Finset.mem_univ j), rfl⟩
     let a : Spectrum m K :=
       ⟨d.scales x, hL, hpos, hi, W, hdeg, d.width x, he, d.weight K x, hw, hgood, hroots⟩
     refine ⟨a, ?_⟩

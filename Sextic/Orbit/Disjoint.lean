@@ -1,12 +1,17 @@
+module
+
+public import Sextic.Orbit.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Calculus.Deriv.Shift
+public import Mathlib.Analysis.ODE.ExistUnique
+public import Mathlib.Order.Filter.Bases.Finite
+public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Separation.Hausdorff
+
+@[expose] public section
+
 /- Adapted from A. Gerko, hilbert-16-uniform, Hilbert16/Disjoint.lean. -/
-import Sextic.Orbit.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.ContDiff.RCLike
-import Mathlib.Analysis.Calculus.Deriv.Shift
-import Mathlib.Analysis.ODE.Gronwall
-import Mathlib.Order.Filter.Bases.Finite
-import Mathlib.Topology.Connected.Clopen
-import Mathlib.Topology.Separation.Hausdorff
 
 /-!
 # Uniqueness and separation of periodic orbits
@@ -32,7 +37,7 @@ private theorem contDiff_eval (p : MvPolynomial (Fin 2) ℝ) :
       exact hp.add hq
   | mul_X p i hp =>
       simp only [map_mul, MvPolynomial.eval_X]
-      exact hp.mul (contDiff_apply ℝ ℝ i)
+      exact hp.mul (contDiff_apply ℝ (fun _ : Fin 2 => ℝ) i)
 
 theorem contDiff_velocity (V : Field) : ContDiff ℝ 1 (velocity V) :=
   contDiff_pi.mpr fun i => contDiff_eval (V i)

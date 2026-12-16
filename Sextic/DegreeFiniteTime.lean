@@ -1,6 +1,10 @@
-import Sextic.DegreeTime
-import Sextic.DegreeBridge
-import Sextic.DegreeHit
+module
+
+public import Sextic.DegreeTime
+public import Sextic.DegreeBridge
+public import Sextic.DegreeHit
+
+@[expose] public section
 
 /-! Positive time change along a finite arc, preserving the first hit. -/
 
@@ -31,7 +35,7 @@ theorem finite_clock {T : ℝ} (hT : 0 < T) {f : ℝ → ℝ}
   have h₀ : F 0 = 0 := by simp [F]
   have ht : 0 < F T := by simpa [h₀] using hi hT
   have hd' (t : ℝ) : HasDerivAt (fun x => F x - x*f u) (g t-f u) t := by
-    simpa using (hd t).sub ((hasDerivAt_id' t).mul_const (f u))
+    simpa only [one_mul] using (hd t).fun_sub ((hasDerivAt_id' t).mul_const (f u))
   have hinc : Monotone (fun x => F x - x*f u) :=
     monotone_of_deriv_nonneg (fun t => (hd' t).differentiableAt)
       (fun t => (hd' t).deriv.symm ▸ sub_nonneg.mpr (hl t))

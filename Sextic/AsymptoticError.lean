@@ -1,5 +1,9 @@
-import Sextic.Asymptotics
-import Mathlib.Analysis.Asymptotics.Defs
+module
+
+public import Sextic.Asymptotics
+public import Mathlib.Analysis.Asymptotics.Defs
+
+@[expose] public section
 
 /-!
 # The rounding loss in the count

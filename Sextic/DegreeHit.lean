@@ -1,6 +1,10 @@
-import Sextic.DegreeFlow
-import Sextic.Crossing
-import Sextic.LocalBranch
+module
+
+public import Sextic.DegreeFlow
+public import Sextic.Crossing
+public import Sextic.LocalBranch
+
+@[expose] public section
 
 /-!
 # First-return maps along finite arcs
@@ -42,7 +46,7 @@ def returnMap (V : Field) (cut r : ℝ) : ℝ := by
 theorem returnMap_eq {V : Field} {cut r s T : ℝ} {z : ℝ → Plane} (h : Hit V cut r s T z) :
     returnMap V cut r = s := by
   have he : ∃ s T z, Hit V cut r s T z := ⟨s,T,z,h⟩
-  rw [returnMap,dif_pos he]
+  rw [returnMap,dite_eq_left he]
   obtain ⟨T',z',h'⟩ := he.choose_spec
   exact hit_unique h' h
 
@@ -69,7 +73,7 @@ private theorem hit_time {V : ℝ → Field} {F : Evolution ℝ} {q : State ℝ}
       (∀ᶠ z in 𝓝 (q,T), F z 0 = 0 → z.2 = H z.1) := by
   let f := fun z : Source ℝ => F z 0
   have hf : ContDiffAt ℝ ⊤ f (q,T) :=
-    (contDiff_apply ℝ ℝ (0 : Fin 2)).contDiffAt.comp _ h.1.contDiffAt
+    (contDiff_apply ℝ (fun _ : Fin 2 => ℝ) (0 : Fin 2)).contDiffAt.comp _ h.1.contDiffAt
   have he {z : Source ℝ} (hz : ODE V F z) :
       Sextic.vertical f z = velocity (V z.1.2) (F z) 0 := (hasDerivAt_pi.mp hz 0).deriv
   have hv' : Sextic.vertical f (q,T) ≠ 0 := by rw [he h.2.self_of_nhds]; exact hv
@@ -158,7 +162,7 @@ theorem StrictHit.stable {V : ℝ → Field} (hl : ∀ q, ∃ F, Runs V F q 0)
       contDiffAt_id.prodMk hcH
     rw [← heH] at hB
     have hf : ContDiffAt ℝ ⊤ (fun u : State ℝ => F (u,H u) 1) (A (κ,r)) :=
-      (contDiff_apply ℝ ℝ (1 : Fin 2)).contDiffAt.comp q
+      (contDiff_apply ℝ (fun _ : Fin 2 => ℝ) (1 : Fin 2)).contDiffAt.comp q
         (hB.1.contDiffAt.comp q hmap)
     exact hf.comp (κ,r) ha.contDiffAt
   have hPs : P (κ,r) = s := by change F (q,H q) 1 = s; rw [heH,hT]; rfl

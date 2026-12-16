@@ -1,5 +1,9 @@
-import Sextic.Isolation
-import Sextic.Phase
+module
+
+public import Sextic.Isolation
+public import Sextic.Phase
+
+@[expose] public section
 
 /-! Reduction from C¹ estimates on one actual return map to a geometric
 count. All indices use the same field, section and return function. -/

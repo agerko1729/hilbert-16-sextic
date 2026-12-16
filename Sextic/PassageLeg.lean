@@ -1,6 +1,10 @@
-import Sextic.DegreeLeg
-import Sextic.PassageOuter
-import Sextic.PassageTransition
+module
+
+public import Sextic.DegreeLeg
+public import Sextic.PassageOuter
+public import Sextic.PassageTransition
+
+@[expose] public section
 
 /-! Positive-time rational arcs for the strips, and the outer transition jet. -/
 
@@ -25,7 +29,7 @@ theorem strip_leg {V : Degree.Data} (hV : V.regular) {r : ℝ} (hr : 0 < r)
   have hb := pow_pos hr k
   have hl : -(r ^ k)⁻¹ < (r ^ k)⁻¹ := neg_lt_self (inv_pos.mpr hb)
   rw [region_pos hb] at hc hp haway
-  have he : s * r ^ (k+2) * (r ^ k)⁻¹ = s * r ^ 2 := by rw [pow_add]; field_simp; ring
+  have he : s * r ^ (k+2) * (r ^ k)⁻¹ = s * r ^ 2 := by rw [pow_add]; field_simp
   have he' : z₀ + s * r ^ (k+2) * (-(r ^ k)⁻¹) = z₀ - s * r ^ 2 := by
     rw [mul_neg, he, sub_eq_add_neg]
   rw [← he', ← he]

@@ -1,5 +1,9 @@
-import Sextic.Turning
-import Sextic.DegreeData
+module
+
+public import Sextic.Turning
+public import Sextic.DegreeData
+
+@[expose] public section
 
 /-! The smooth extension at infinity of the signed correction in the
 first variation. Each nonzero parameter uses only a polynomial in t. -/
@@ -27,7 +31,7 @@ lemma EndBranch.true_root (r : EndBranch u a) {h s : ℝ}
   constructor
   · rw [EndBranch.t,H,he]
     unfold radius
-    field_simp; ring
+    field_simp
   let y := r.root (h,s)
   have hv : (fun z => V u (h,z)) = fun z => u.gReal (z/h) / radius u h := by
     ext z; rw [H z, mul_div_cancel_left₀ _ hr.ne']
@@ -96,7 +100,7 @@ lemma piece_eq {c d : ℝ} (b : EndBranch u c) (e : EndBranch u d) {h s : ℝ}
   rw [hh']
   congr 2
   unfold radius
-  field_simp; ring
+  field_simp
 
 lemma correction_swap (R T α β : ℝ) :
     Scales.correction m P R T α β = Scales.correction m P R T β α := by

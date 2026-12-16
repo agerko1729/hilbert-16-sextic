@@ -1,4 +1,8 @@
-import Sextic.PassageInner
+module
+
+public import Sextic.PassageInner
+
+@[expose] public section
 
 /-!
 # The transformed central equation on the joint trajectory space
@@ -121,7 +125,8 @@ theorem regular {δ a : ℝ} (hd : δ ≤ 1) (hr : δ < A.R)
     have h₀ : -δ ≤ p.z := hp.1.2.1.1
     have h₁ : 0 ≤ δ := hp.1.1.1.trans hp.1.1.2
     have h₂ : 0 < p.z + 2 * A.R := by linarith
-    positivity
+    exact (mul_pos (mul_pos zero_lt_two hk)
+      (add_pos_of_pos_of_nonneg (sq_pos_of_pos h₂) (sq_nonneg _))).ne'
   have hD : Regular Q (fun p _ => 1+p.z/(2*A.R)) a :=
     Regular.time (continuous_const.add (continuous_snd.fst.div_const _)).continuousOn
   exact ⟨zz, (((ss.mul χ).mul (ww.pow 2)).mul (t.pow 2)).div (zz.mul i)
@@ -162,7 +167,7 @@ lemma impulseDen_eq (A : Degree.Data) (K : ℕ) (s r v x : ℝ) :
     impulseDen A K (params s r v) x =
       (v ^ 2 + W A K (params s r v) x ^ 2 + r ^ 64) * weight v := by
   change 1 - weight v + weight v * (_ + r ^ 64) = _
-  rw [show 1 - weight v = v ^ 2 * weight v by unfold weight; field_simp]
+  rw [show 1 - weight v = v ^ 2 * weight v by unfold weight; field_simp; ring]
   ring
 
 theorem limit_eq (A : Degree.Data) {K : ℕ} (hK : 1 < K) (hc : (K : ℝ) = A.K) (ho : Odd K)
@@ -190,7 +195,6 @@ theorem limit_eq (A : Degree.Data) {K : ℕ} (hK : 1 < K) (hc : (K : ℝ) = A.K)
     rw [← pow_mul, ← pow_add, show K * 2 = K-1+(K+1) by omega]
   rw [hp]
   field_simp [(weight_pos v).ne']
-  ring
 
 end Inner
 

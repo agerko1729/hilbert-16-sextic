@@ -1,8 +1,13 @@
+module
+
+public import Sextic.Orbit.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.Order.ProjIcc
+
+@[expose] public section
+
 /- Adapted from A. Gerko, hilbert-16-uniform, Hilbert16/LocalFlow/Curves.lean. -/
-import Sextic.Orbit.Basic
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.Order.ProjIcc
 
 /-! # Integration and rescaling on a Banach space of continuous curves -/
 
@@ -40,7 +45,7 @@ theorem primitive_hasDerivAt (q : Curve) (s : ℝ) :
     (continuous_extend q).aestronglyMeasurable.stronglyMeasurableAtFilter
     (continuous_extend q).continuousAt
 
-private def integralMap : Curve →ₗ[ℝ] Curve where
+def integralMap : Curve →ₗ[ℝ] Curve where
   toFun q := ⟨fun s => primitive q s,
     (continuous_iff_continuousAt.mpr fun s => (primitive_hasDerivAt q s).continuousAt).comp
       continuous_subtype_val⟩

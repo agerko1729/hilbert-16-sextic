@@ -1,7 +1,11 @@
-import Sextic.DegreeTrace
-import Sextic.DegreeClearing
-import Sextic.Scales
-import Mathlib.Analysis.Calculus.Deriv.Polynomial
+module
+
+public import Sextic.DegreeTrace
+public import Sextic.DegreeClearing
+public import Sextic.Scales
+public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+
+@[expose] public section
 
 /-!
 # Numerator and denominator of (1)
@@ -164,10 +168,10 @@ theorem g_eq_div {z : ℂ} (he : val u.E z ≠ 0) : u.g z = val u.N z / val u.E 
   have hs : (∑ i, ((u.p2 i : ℂ)+u.A i*z)/(z^2+u.p2 i))*val u.E z =
       val (∑ i, u.poleNum i*u.rest i) z := by
     rw [sum_mul]
-    simp only [val, eval₂_finset_sum]
+    simp only [val, eval₂_finsetSum]
     exact sum_congr rfl (fun i _ => ht i)
   have ht' : val (∏ i, u.farFactor i) z = ∏ i, (1-z/u.L i) := by
-    simp only [val, eval₂_finset_prod, farFactor, eval₂_sub, eval₂_one, eval₂_mul,
+    simp only [val, eval₂_finsetProd, farFactor, eval₂_sub, eval₂_one, eval₂_mul,
       eval₂_C, eval₂_X]
     apply prod_congr rfl
     intro i hi

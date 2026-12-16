@@ -1,9 +1,14 @@
+module
+
+public import Sextic.Orbit.Disjoint
+public import Mathlib.Algebra.Order.ToIntervalMod
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
+
 /- Adapted from A. Gerko, hilbert-16-uniform, Hilbert16/Arc.lean. -/
-import Sextic.Orbit.Disjoint
-import Mathlib.Algebra.Order.ToIntervalMod
-import Mathlib.Analysis.Calculus.Deriv.Inverse
-import Mathlib.Topology.Order.Compact
-import Mathlib.Tactic.Linarith
 
 /-!
 # One traversal and periodic extension

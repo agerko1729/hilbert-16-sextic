@@ -1,4 +1,8 @@
-import Sextic.TailLeg
+module
+
+public import Sextic.TailLeg
+
+@[expose] public section
 
 /-! The portions between the fixed and moving sections remain outside
 both strips, with the same direction of travel as the inner passage. -/

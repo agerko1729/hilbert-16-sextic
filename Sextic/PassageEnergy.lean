@@ -1,5 +1,9 @@
-import Sextic.ChartOrder
-import Sextic.TailLeg
+module
+
+public import Sextic.ChartOrder
+public import Sextic.TailLeg
+
+@[expose] public section
 
 /-!
 # Moving gates in the energy chart

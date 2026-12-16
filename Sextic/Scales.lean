@@ -1,5 +1,9 @@
-import Mathlib.Data.Complex.BigOperators
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import Mathlib.Basic.Complex.BigOperators
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+@[expose] public section
 
 /-! The rational function of equation (1) in the shared-trace construction. -/
 

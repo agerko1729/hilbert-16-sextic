@@ -15,7 +15,7 @@ here = Path(__file__).resolve().parent
 sys.stdout.reconfigure(encoding="utf-8")
 lean, pkg, out = (Path(a).resolve() for a in sys.argv[1:4])
 version = subprocess.check_output([lean, "--version"], text=True).strip()
-if "version 4.19.0" not in version:
+if "version 4.35.0," not in version:
     raise RuntimeError(version)
 jobs = int(sys.argv[4]) if len(sys.argv)>4 else 4
 out.mkdir(parents=True, exist_ok=False)
@@ -34,14 +34,16 @@ other = ["Challenge.lean", "Compare.lean", "comparator.json", "Replay.lean", "Au
          "lake-manifest.json", "lean-toolchain", "lakefile.toml", "recheck.py"]
 snapshot = {f:digest(f) for f in inputs + other}
 mod = {path[:-5].replace("/","."):path for path in inputs}
-graph = {name:re.findall(r"^import (Sextic(?:\.\w+)*|Statement)\s*$",(here/path).read_text("utf-8"),re.M)
+graph = {name:re.findall(r"^(?:public )?import (?:all )?(Sextic(?:\.\w+)*|Statement)\s*$",
+                         (here/path).read_text("utf-8"),re.M)
          for name,path in mod.items()}
 missing = set(mod)-{"Solution"}-set(dep for ds in graph.values() for dep in ds)
 if missing:
     raise RuntimeError(f"Modules missing from root imports: {missing}")
 
-def run(*args):
-    cmd = [lean,"--trust=0","-DautoImplicit=false","-DwarningAsError=true",*args]
+def run(*args, strict=True):
+    options = ["-DwarningAsError=true"] if strict else []
+    cmd = [lean, "--trust=0", "-DautoImplicit=false", *options, *args]
     proc = subprocess.run(cmd,env=env,cwd=here,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
                           encoding="utf-8",errors="replace")
     if proc.returncode:
@@ -87,7 +89,7 @@ if f"in {len(mod)} project modules." not in replay:
     raise ValueError(replay)
 print(replay,flush=True)
 # Generate the challenge only after compiling and replaying the proof.
-run("-o", str(lib/"Challenge.olean"), "Challenge.lean")
+run("-o", str(lib/"Challenge.olean"), "Challenge.lean", strict=False)
 comparison = run("--run", "Compare.lean")
 config = json.loads((here/"comparator.json").read_text("utf-8"))
 compared = re.findall(r"'(\S+)' depends on axioms:", comparison)

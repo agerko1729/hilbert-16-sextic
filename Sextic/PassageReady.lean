@@ -1,6 +1,10 @@
-import Sextic.PassageCentral
-import Sextic.PassageEnergy
-import Sextic.TailBands
+module
+
+public import Sextic.PassageCentral
+public import Sextic.PassageEnergy
+public import Sextic.TailBands
+
+@[expose] public section
 
 /-!
 # Joining a strip to both of its tails

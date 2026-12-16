@@ -1,4 +1,8 @@
-import Sextic.DegreeFiniteTime
+module
+
+public import Sextic.DegreeFiniteTime
+
+@[expose] public section
 
 /-!
 # Transfer from the rational equation to the polynomial estimate

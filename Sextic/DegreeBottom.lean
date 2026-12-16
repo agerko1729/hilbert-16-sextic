@@ -1,4 +1,8 @@
-import Sextic.Journey
+module
+
+public import Sextic.Journey
+
+@[expose] public section
 
 /-! Changing the energy coordinate to ordinate on the bottom section. -/
 

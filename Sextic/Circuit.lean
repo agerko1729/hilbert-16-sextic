@@ -1,5 +1,9 @@
-import Sextic.CircuitCalculation
-import Sextic.PassageReady
+module
+
+public import Sextic.CircuitCalculation
+public import Sextic.PassageReady
+
+@[expose] public section
 
 /-! The whole circuit of the specified rational field. -/
 noncomputable section
