@@ -50,7 +50,7 @@ lake env lean --run Compare.lean
 
 The [audit](Audit.lean) prints the definitions, theorem types and transitive axioms. The main results use only `propext`, `Classical.choice` and `Quot.sound`. The [kernel replay](Replay.lean) reconstructs the safe proof declarations in Lean’s kernel at trust level zero. It trusts the external libraries and skips unsafe and partial compiler entries. It rejects project axioms, direct uses of `sorryAx` and conflicting repeated declarations.
 
-The four `sorry` warnings when building `Challenge` mark the statements to be checked. The proof does not import `Challenge`. [Compare.lean](Compare.lean) checks that all four theorem types and the nine shared definitions agree in the two environments. It also checks the proofs’ transitive axioms.
+The four `sorry` warnings when building `Challenge` mark the statements to be checked. The proof does not import `Challenge`. [Compare.lean](Compare.lean) compares the four theorem types, the nine shared definitions and the local auxiliary declarations they reference, including generated proofs. It checks the proofs’ transitive axioms. [Orbit/Basic.lean](Sextic/Orbit/Basic.lean) has the same Mathlib imports as the challenge to keep the implicit arguments of the ODE definition identical.
 
 To replay the four theorems **including their dependencies** in an empty Lean kernel environment, export them together and run the standalone checker.
 
@@ -59,7 +59,7 @@ lake env leanexport Solution -- Sextic.Palomar.sextic Sextic.Palomar.isolated_tr
 lake env leanchecker --from-export .lake/build/targets.ndjson
 ```
 
-Lean 4.35.0 accepted the export from the Windows build. It was 413,427,893 bytes with SHA-256 `5890cc6bf118de02af6960e849605066f4cb062b4e70f240bf495412b583e586`. The export is generated locally and is outside version control.
+Lean 4.35.0 accepted the export from the Windows build. It was 413,461,207 bytes with SHA-256 `cd5eefedbf8285c20972bbf0d6f9d50171a9fe720e873fbcc15cb522ea9b323c`. The export is generated locally and is outside version control.
 
 For the full Palomar mechanical check, run the [manual preflight](.github/workflows/palomar-preflight.yml) on the public commit and inspect its report. The [Comparator configuration](comparator.json) names the four theorems above and requests a check by the independent Nanoda kernel. The [metadata](formalization.yaml) records their correspondence with Theorem 1.1. The preflight does not register the result.
 

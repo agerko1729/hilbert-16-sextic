@@ -132,6 +132,7 @@ Sextic.count_ratio : Filter.Tendsto (fun n => ↑(Sextic.countAt n) / ↑n ^ 6) 
 'Sextic.Palomar.count_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 Local comparison of Challenge and Solution
+Checked auxiliary declaration Hilbert16.Solves._proof_1.
 Checked 4 theorem types and 9 definitions.
 'Sextic.Palomar.sextic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sextic.Palomar.isolated_trajectories' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -203,7 +204,7 @@ e5ba243aa1b14b14013e042ab3c9c2b5426b15068bba5aeae507af642a3216d3  Sextic/Nesting
 0c0e563778de0235121585db1942806d24302210b8352a342feb911c8f52c809  Sextic/Nesting/Ray.lean
 b3c802301b18b65f690e634e51f37b0b3ebd1785a5d0a445a0422f8a25981e8d  Sextic/Nesting/Side.lean
 408b62f9d9f24de5b90b6eb3a161dcbcce0bf62ca8165d5105230f29ca04ee86  Sextic/Orbit/Arc.lean
-e0aecf93a4a8aacba5d3c8a07776c9122accdde7a87305e661ac8bed1ce03644  Sextic/Orbit/Basic.lean
+bf8c9c9c475eb2f8866f34d2290e007fe01a231de46f9247031f66eb0271c606  Sextic/Orbit/Basic.lean
 2d5d9c5903b1149cd82916d713406ce1b21bb1f5c656ee4bec7c8c8b75ee44d2  Sextic/Orbit/Disjoint.lean
 2d743db5fe88057ae71cdd6aae099eb113ce9ab75cc48e03ce9cfa41a20674d3  Sextic/Orientation.lean
 75712ed3a4f5282f95281f04d8bec8ad8f921b0610d185ab4e86b5bd0800d2b7  Sextic/PairBranch.lean
@@ -260,7 +261,7 @@ b7765a0333195a2c33887e3f9cc844f3c0bb6c8dbd46d5a88b94104dd1b6d675  Sextic/Whole.l
 c5f5214ccaa2f2f89404df9e1ca21a3d43db7d85af7bace2ae90521727d5d02d  FullStatement.lean
 5d250ed7e9a7a00f7f6d68414a7901c102d033b0d09f9ab42b68422c5908c7d8  Solution.lean
 d298fac81dc39105cce719f12b7de93e20fae3df433e661976cad9cfcb8acb1a  Challenge.lean
-e8bc6362a5b3a98d925c674214d432fa9989787e1609a843d6a3ea78f37a5ae9  Compare.lean
+ad6ce13daebce3390baf7cd7086e09d2abec0f983fa05f1692e1796ae00416f8  Compare.lean
 0d731a0e40340202ceef33375bb8cfcc496282568fa945ac1d1f915acd6a9f72  comparator.json
 9efda04330ba2ed93df35ede935086adb502463c412cca115a27f415641f2fce  Replay.lean
 29c3d25a1f98cb36e3fa7b5727382aaf51edf28bf8ca3d4f1f944337b9966515  Audit.lean

@@ -5,9 +5,11 @@ public import Lean
 public section
 
 /-! Run after building Challenge and Solution. Compare the theorem types
-and the local definitions they use in two separate environments. Lean's
-expression equality allows renaming bound variables. This script uses the
-installed Mathlib dependencies and Lean's own axiom collector. -/
+in separate environments. Follow their references through the types and
+values of local definitions and auxiliary theorems, including generated
+proofs of typeclass instances. Skip the four target proof bodies in the
+comparison and check the Solution axioms separately. Lean's expression
+equality allows renaming bound variables. Shared external modules are trusted. -/
 
 open Lean
 
@@ -26,16 +28,36 @@ def main : IO Unit := do
     if (`Sextic).isPrefixOf name || name == `Solution || name == `Statement ||
         name == `FullStatement then
       throw <| IO.userError s!"Challenge imports the proof module {name}."
-  for n in targets ++ defs do
+  let mut todo := targets ++ defs
+  let mut seen : NameSet := {}
+  while let n :: rest := todo do
+    todo := rest
+    if seen.contains n then continue
+    seen := seen.insert n
     let some c := chal.find? n | throw <| IO.userError s!"Missing {n} in Challenge."
     let some s := sol.find? n | throw <| IO.userError s!"Missing {n} in Solution."
+    let some ci := chal.getModuleIdxFor? n | throw <| IO.userError s!"No origin for {n}."
+    let some si := sol.getModuleIdxFor? n | throw <| IO.userError s!"No origin for {n}."
+    if chal.header.moduleNames[ci]! != `Challenge then
+      if targets.contains n || defs.contains n ||
+          chal.header.moduleNames[ci]! != sol.header.moduleNames[si]! then
+        throw <| IO.userError s!"Unexpected origin for {n}."
+      continue
     if c.type != s.type || c.levelParams != s.levelParams then
       throw <| IO.userError s!"Type mismatch for {n}."
     if targets.contains n then
       unless s.isTheorem && c.isTheorem do
         throw <| IO.userError s!"Expected a theorem {n}."
-    else if c.value?.isNone || c.value? != s.value? then
-      throw <| IO.userError s!"Definition mismatch for {n}."
+      todo := c.type.getUsedConstants.toList ++ todo
+    else
+      unless (s.isDefinition && c.isDefinition) ||
+          (s.isTheorem && c.isTheorem && !defs.contains n) do
+        throw <| IO.userError s!"Unexpected declaration kind for {n}."
+      if c.value? (allowOpaque := true) != s.value? (allowOpaque := true) then
+        throw <| IO.userError s!"Value mismatch for {n}."
+      if !defs.contains n then
+        IO.println s!"Checked auxiliary declaration {n}."
+      todo := c.getUsedConstantsAsSet.toList ++ todo
   IO.println s!"Checked {targets.length} theorem types and {defs.length} definitions."
   let allowed := [`propext, `Classical.choice, `Quot.sound]
   for name in targets do

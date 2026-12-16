@@ -6,6 +6,14 @@ public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Data.Set.Card
 public import Mathlib.Data.ENat.Lattice
+public import Mathlib.Basic.Real.ENatENNReal
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import Mathlib.Analysis.Asymptotics.Defs
+public import Mathlib.Analysis.Calculus.ContDiff.Defs
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
 
 @[expose] public section
 
@@ -13,6 +21,9 @@ public import Mathlib.Data.ENat.Lattice
 
 /-!
 # Real polynomial fields, periodic orbits and the Hilbert number
+
+The imports match Challenge.lean so that Lean elaborates the same implicit
+arguments and auxiliary proof terms in the two definitions of `Solves`.
 
 The finite products have the usual product topology. A cycle is an entire image
 set. The bound uses extended natural cardinality, so an infinite set violates
