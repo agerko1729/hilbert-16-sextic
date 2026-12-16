@@ -1,0 +1,287 @@
+Verification of the extended Lean supplement
+16 December 2026
+
+The previously verified main library was rebuilt from source. The
+extended build added the proofs of Lemma 2.2 and the results of
+Section 8, the arithmetic checks for Table 1 and the expanded axiom
+audit and kernel replay. The final replay covers all safe declarations
+of the project and their dependencies.
+
+PART I
+
+Fresh build of the original proof library
+2026-12-16 UTC
+
+The original 117-module library was rebuilt in an empty workspace
+before adding the new modules. This record covers the preparation of
+that workspace and the build of the original library.
+
+Input verification
+
+The project was extracted from the previous submission. All 133 files
+under SexticProof/ matched its SHA256SUMS before and after this build.
+The 127 original proof and build inputs, plus Thresholds.lean, also
+matched the corresponding files in the working copy of this revision.
+The aggregate excludes Thresholds.lean and is computed as described
+in upstream-check.txt.
+
+92069ade039e30dd862602e4e50bff2f1357b0b9e3fe51e1f666582070a58882  hilbert-sextic-submission-round2.zip
+79536d853bbffc9b99246f9a6e55e6c3867e8e2961ec463e03f1982de294eec8  Aggregate of the 127 proof and build inputs
+
+Toolchain
+
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+git version 2.56.0.windows.4
+
+This build used the installed distribution. The two executable
+digests matched those checked against the published Windows release
+in upstream-check.txt. The full release comparison was not repeated.
+
+f59b0c515f65dbf96526279d77fb43152f76bdd77f5fb94f387b75139fafe68c  bin/lean.exe
+864d733fc2903cacaac67a5f705fa8dce917629c98c3a185d314e2f9860e7367  bin/lake.exe
+
+Dependencies
+
+All nine pinned Git repositories were fetched directly from their
+manifest URLs into new, shallow checkouts. Each HEAD and Git tree
+matched the pair recorded in upstream-check.txt. All nine repositories
+passed git fsck. No tracked files changed during the build.
+
+The inherited LEAN_PATH and LEAN_SRC_PATH were cleared. Lake's module
+path resolved only to the new workspace and the installed Lean
+distribution. LEAN_NUM_THREADS was set to 6 and MATHLIB_CACHE_DIR
+to an empty directory outside the project.
+
+Commands and results
+
+lake exe cache get
+lake build
+
+The upstream cache client rebuilt from pinned sources and downloaded
+and unpacked all 6,641 requested archives. Their aggregate SHA-256,
+computed as in upstream-check.txt, matched the previous verification.
+
+735bb05ae76f75aaba8d01f173126133ec5b1f4d9e06b4a9f904d73e489d7a4e  Aggregate of the 6,641 cache archives
+
+Lake built all 117 project modules from source with autoImplicit=false
+and warningAsError=true. The outputs matched the set of source modules
+under Sextic/ together with Sextic.lean. Both commands exited with
+status zero. No errors or warnings were reported.
+
+PART II
+
+Build of the extended library
+
+In the workspace described above, an intermediate Lake build compiled
+Statement, FullStatement, Consequences and Thresholds. All outputs
+of the additional Extras modules were cleared before the final build.
+That build compiled all 50 new modules and reused the four separate
+statement modules and the 117 modules from Part I. The module output
+paths matched the 171 source modules exactly. The axiom audit and
+kernel replay followed. All three commands exited with status zero.
+
+The 181 proof, build and verification inputs in this release matched
+those in the checking workspace after the last command. The first 127
+are listed in verification.txt and closure.txt. The next input is
+Thresholds.lean. The other 53 inputs are listed at the end of this
+record. To form either aggregate below, sort the project-relative
+paths case-sensitively, use forward slashes and join one lowercase
+hexadecimal SHA-256, two spaces, the path and one LF per file. Hash
+the resulting UTF-8 bytes, including the final LF.
+
+cb12a5ce6729f80f8fbb0b3e1a144dd8d334afa8f81dc3ae99738852db643994  Thresholds.lean
+7ec486cda91107d2abaab97a5460871b611abed43e88484a7cca2678af5758d0  Aggregate of the 53 added inputs
+f2d061023fda2b1a36f7f285ae1b4e11c8976181fe76c1ec628f731c3305d8c6  Aggregate of all 181 inputs
+
+Final commands and output
+
+lake -f lakefile-extras.toml build
+
+✔ [3060/3114] Built Extras.TraceNewton
+✔ [3061/3114] Built Extras.Benchmarks
+✔ [3062/3114] Built Extras.Growth
+✔ [3063/3114] Built Extras.ResidueRectangle
+✔ [3065/3114] Built Extras.Interpolation
+✔ [3067/3114] Built Extras.BalanceDegree
+✔ [3069/3114] Built Extras.LowerRectangle
+✔ [3070/3114] Built Extras.ProjectiveValue
+✔ [3071/3114] Built Extras.Coprime
+✔ [3072/3114] Built Extras.ResidueDegree
+✔ [3073/3114] Built Extras.ResiduePersist
+✔ [3075/3119] Built Extras.Trace
+✔ [3076/3119] Built Extras.AvoidBasics
+✔ [3077/3119] Built Extras.ResidueReduced
+✔ [3078/3119] Built Extras.ProjectiveChart
+✔ [3079/3119] Built Extras.BalanceCount
+✔ [3080/3119] Built Extras.Persist
+✔ [3081/3119] Built Extras.Triangular
+ℹ [3082/3119] Replayed Statement
+info: .\.\.\.\Statement.lean:45:0: 'isolated_trajectories' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Statement.lean:46:0: 'beats_half_fourth_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3083/3119] Replayed FullStatement
+info: .\.\.\.\FullStatement.lean:74:0: 'nested_trajectories' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3084/3119] Replayed Consequences
+info: .\.\.\.\Consequences.lean:23:0: 'Sextic.return_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Consequences.lean:24:0: 'Sextic.even_quartic_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3085/3119] Replayed Thresholds
+info: .\.\.\.\Thresholds.lean:103:0: 'Sextic.pedregal_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [3087/3119] Built Extras.LowerFaces
+✔ [3088/3119] Built Extras.CoprimeTransverse
+✔ [3089/3119] Built Extras.AvoidOrdinary
+✔ [3090/3119] Built Extras.AffineBound
+✔ [3091/3119] Built Extras.ResidueAffine
+✔ [3092/3119] Built Extras.AvoidTurnCore
+✔ [3093/3119] Built Extras.AvoidTurnTail
+✔ [3094/3119] Built Extras.AvoidTrap
+✔ [3095/3119] Built Extras.AvoidArc
+✔ [3096/3119] Built Extras.RationalDegree
+✔ [3097/3119] Built Extras.ProjectiveChange
+✔ [3098/3119] Built Extras.BalanceSigns
+✔ [3099/3119] Built Extras.Upper
+✔ [3100/3119] Built Extras.ResiduePath
+✔ [3101/3119] Built Extras.AvoidTurnEnergy
+✔ [3102/3119] Built Extras.AvoidHalves
+✔ [3103/3119] Built Extras.ProjectiveCommon
+✔ [3104/3119] Built Extras.Balance
+✔ [3105/3119] Built Extras.Residue
+✔ [3106/3119] Built Extras.Enclosure
+✔ [3107/3119] Built Extras.AvoidTurn
+✔ [3108/3119] Built Extras.Projective
+✔ [3109/3119] Built Extras.ResidueFibre
+✔ [3110/3119] Built Extras.AvoidSides
+✔ [3111/3119] Built Extras.LowerSpectrum
+✔ [3112/3119] Built Extras.Avoid
+✔ [3113/3119] Built Extras.LowerAlternate
+✔ [3114/3119] Built Extras.ResidueSelected
+✔ [3115/3119] Built Extras.Lower
+✔ [3116/3119] Built Extras.Equilibria
+✔ [3117/3119] Built Extras.Trajectory
+✔ [3118/3119] Built Extras
+Build completed successfully.
+
+lake -f lakefile-extras.toml env lean --trust=0 -DautoImplicit=false -DwarningAsError=true AuditAll.lean
+
+'Sextic.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nested_trajectories' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Benchmarks.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.pedregal_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.return_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.even_quartic_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.TraceExtra.completeTrace_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.lemma_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.completeTrace_selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Balance.lift_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Balance.negativeProduct_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Balance.arbitrary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Balance.paired_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.proposition_8_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Balance.coefficient_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.RationalDegree.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.RationalDegree.g_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.RationalDegree.f_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Residue.energy_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Residue.moving_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Residue.Projective.offCommon_iff_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Residue.Projective.offCommon_iff_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Residue.Projective.two_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Residue.selected_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Residue.profile_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Residue.onePair_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Residue.selected_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Residue.window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Residue.comparison_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Lower.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Lower.points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Upper.generic_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Avoid.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Enclosure.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Enclosure.choose_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.proposition_8_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'equilibria_and_trajectories' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.equilibrium_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lake -f lakefile-extras.toml env lean --trust=0 -DautoImplicit=false -DwarningAsError=true -s32768 --run ReplayAll.lean
+
+The 534 unsafe project entries comprise 457 compiler-stage definitions and 77 compiler stubs.
+No safe project declaration references these entries. No partial project entries.
+Found 3228 distinct safe entries in 171 project modules.
+Reconstructing 53370 declarations from an empty environment.
+200 modules checked through Mathlib.Logic.Equiv.Basic
+400 modules checked through Mathlib.Data.Finset.Union
+600 modules checked through Mathlib.Algebra.Order.BigOperators.Group.Finset
+800 modules checked through Mathlib.Topology.UniformSpace.Compact
+1000 modules checked through Mathlib.Data.Multiset.NatAntidiagonal
+1200 modules checked through Mathlib.Data.Matrix.Diagonal
+1400 modules checked through Mathlib.MeasureTheory.Constructions.BorelSpace.Real
+1600 modules checked through Mathlib.Analysis.BoxIntegral.Basic
+1800 modules checked through Extras.Persist
+Verified 38 requested theorem names. Kernel trust level zero.
+Reconstructed 53370 declarations, including 41128 theorems.
+Originating in the project: 3228. External: 50142.
+Axioms: [Quot.sound, Classical.choice, propext]. No external modules imported into the checking environment.
+
+Scope
+
+This run used the same machine as the earlier checks. The external
+library binaries came from a fresh upstream cache. An input environment
+reads these modules. The separate, initially empty checking environment
+reconstructs all required proof terms using Lean's own kernel. It trusts
+well-formed inputs, the kernel and the execution environment. This run
+did not rebuild all library sources or use an independent kernel.
+
+SHA-256 of the 53 added inputs
+
+11590db95504a01ec84facd4c02790a521819c360d7cd1724fba853bbead5608  AuditAll.lean
+aab2cb2648455246ec819db522b73785404220587b92220513ded7c84926e4ef  Extras.lean
+2c21f31eb44567040be563a2b1bd682830cf53367eb25b2f30c512ae03df3a25  Extras/AffineBound.lean
+dda55fceaf24a5ec077e4043765ef7296fcf700c5eb28254c5a289799aef14d5  Extras/Avoid.lean
+781a4f3434296f41fd1f63aededae72d69170a6d66e7cc53ea0453001fffd35f  Extras/AvoidArc.lean
+c3dbb664f2c8812166f3b79f7ef2dc6b2544e411a145dbf39565dccabea0fb87  Extras/AvoidBasics.lean
+10a393f7ee5b3fe20d4dadf4e50a535a621b79cd0faa9b8d278a2c81bea191fb  Extras/AvoidHalves.lean
+140e8d58d249ccff36df2315624846c3d023dac83a8c059df7e5d152ec5acd19  Extras/AvoidOrdinary.lean
+d041e262b13188fce7a2f273c2fe7b6a56f135bbbb19dd30ad92c4a4c5c87966  Extras/AvoidSides.lean
+b66c92c200588870a15a69cedb33958ea32751250a47292822036db07fefd117  Extras/AvoidTrap.lean
+32fb2f4fb805d7062a3d25d66a3cdc831c5fd59dc4e11c27b881f8a4bc536f5e  Extras/AvoidTurn.lean
+a988439484f928baaef8d2e6ac9926e9a32644934532b484fdc2c1061673ea89  Extras/AvoidTurnCore.lean
+af976f965790bd703a857ab0e9152ae881d259476901e85c8fe3343970fa690b  Extras/AvoidTurnEnergy.lean
+a529d77136074a26d6c2434d6d59565b4721d22fe39fa1c45c71d861ca77c94a  Extras/AvoidTurnTail.lean
+031a8838e987e836baaf5449482f24be3ae100b9c00afb388ea6364e7676bf84  Extras/Balance.lean
+04f2b3b197ef3b5124cef90f997fbf52927f9fd5b88f776511c684940402bb72  Extras/BalanceCount.lean
+0e2a3df4ec1d82d6be0d349944a2828ea1b366e890d9eeb63ffb4fc8c203f579  Extras/BalanceDegree.lean
+56860abc9c6f9b3257cd0df3eb6bbe6801f161103fdd569d6ff8482bb4433411  Extras/BalanceSigns.lean
+33caca96a51b6ce0e732827f7d6e8f243ef9280b5ce04fb2a13ad43d93e20cca  Extras/Benchmarks.lean
+8e448d38252584b5fad15fffe290ae07a451b4cbd178fd4ca6bc07887a6ba3ff  Extras/Coprime.lean
+04b879d4e31fdde37e8e7bb35d900e6cd74703dde0f9df9d748d34de4baca1a7  Extras/CoprimeTransverse.lean
+00008c43d5721106e5eada5b5be6b9128b8782944741fd4a1f9f749d7980c56a  Extras/Enclosure.lean
+14bba439e968dd15735b476d48447857114bf1ddf9ce8764b5ca03b68da6755a  Extras/Equilibria.lean
+469f2091e30e3ff4d00ed1282b34b2ff79108602945143f14282612f1b9f34b3  Extras/Growth.lean
+7cb1b82dc51cd1f51a70839d545ba2d8d148073067ab7b3e905373f7729ab887  Extras/Interpolation.lean
+18326e66a06f2c5a0571a22c74136941b2c5cb795286e440903a63846a61ce22  Extras/Lower.lean
+565bb6b61795deed6d0ce8f7c6b00714776770682d86830ec720d8d4ca48c689  Extras/LowerAlternate.lean
+7f343e9b3c37c0cb909b48f783c67493e5fa3a3561ef18fca899d7ade3397231  Extras/LowerFaces.lean
+4b369b669b856f2e38b0640b077962d14869d3ac20decfd82e150065647ea541  Extras/LowerRectangle.lean
+d9698c262a358a0014ddcf411bd9051ccec35c7197bed31d376b02d1ac8d5c5a  Extras/LowerSpectrum.lean
+4f0bd2bebdf8358ea21a9c084353b1104fd0349a3a42a36a49c8d8ceccdb6b32  Extras/Persist.lean
+47c5836bc5cbab185aeb7c90cf775ea1a25f5a190c3ffb8872da4215c757c2cd  Extras/Projective.lean
+a38b596eb0b2799342547f18b6156c20c2f87f1cd761927c05d6a73f1305fc59  Extras/ProjectiveChange.lean
+a04991ef6dfb97f927cedb57b1e91de455a65318c909d8ac13d2b4f3fb5d12ef  Extras/ProjectiveChart.lean
+ceee010db8386f84278ac5a26a08d0ee196da017638599461a8b94664902d6d9  Extras/ProjectiveCommon.lean
+a958f5afec6eaab2b878a01171388c241691513eaa2f06acf5e5ff2ef4506396  Extras/ProjectiveValue.lean
+3d8f4ee10bba9f5918fa791c9a20c7cb4d7d8aca8e0af02d8c6f16110858dc65  Extras/RationalDegree.lean
+d4632160e21218d5477b621f4e143212f25a9d54636150450b1e301d216112e5  Extras/Residue.lean
+2a4be130f01a440c929d271576dff5eb4183a5da11b65b09fb00f01e64f666a2  Extras/ResidueAffine.lean
+5e76c1db1b829af9f1c7b61326ea5d43a538850cd507831506fe2e145753763e  Extras/ResidueDegree.lean
+13effb9da1d2c0ed7362a0a318c471249e2b4b7796149b5fff738209ad6aeddf  Extras/ResidueFibre.lean
+1def36aebe79de585e954223dc417ecd372480f0698e16cf5162eacb1d175d50  Extras/ResiduePath.lean
+f44151f64c8334e6f4ce32b242e4dd60677ac9a2ec74c97d35e9fcc73af75902  Extras/ResiduePersist.lean
+3a57a4bd661adae1bbc828ed9f7fed5f7a2528edf3cf4f63d846d300ced11f91  Extras/ResidueRectangle.lean
+b35c3458dfbb85bb0b7f94e7b9d4e12b00c1481ffd20c31d5422973d8e51824a  Extras/ResidueReduced.lean
+d4c128e6bee868dbe298398872c9f5f39b62444ce6b6b2567f4c6ea593a9e7f2  Extras/ResidueSelected.lean
+53327e540076d958a2b4f3b539eb7823ca53c2bca02d71b01a60facfa88a38f4  Extras/Trace.lean
+1fd7f8587c39909bac8e5f27e4e85c7aa47ea656f26a0f050556425172a2b664  Extras/TraceNewton.lean
+67c17ecae7cf75af0eec89560379029f54552ebaf323593463b2685af6268874  Extras/Trajectory.lean
+586fc44d63aa85998dda7ff0f65b20c92af76f7288e2d29cad6b3fbdd1201dac  Extras/Triangular.lean
+92c7946f0385ccd76c4a346aec8aa04e9c970844f81a79db5a2ed92b70057771  Extras/Upper.lean
+87d6fd8759ff69aa096b60e31bdedaf1ec2eb5aee0dca6737a6c805f94c610b4  ReplayAll.lean
+d65ea9d82339e51d83a523e29f9df5ec0263d14a402e07fdb3501d13ae3c16fb  lakefile-extras.toml

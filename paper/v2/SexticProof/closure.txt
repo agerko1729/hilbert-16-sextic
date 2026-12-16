@@ -1,0 +1,27 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+'nested_trajectories' depends on axioms: [propext, Classical.choice, Quot.sound]
+The 419 unsafe project entries comprise 357 compiler-stage definitions and 62 compiler stubs.
+No safe project declaration references these entries. No partial project entries.
+Reconstructing 49038 declarations from an empty environment.
+200 modules checked through Mathlib.Algebra.Group.Equiv.Basic
+400 modules checked through Mathlib.Data.Finset.Sum
+600 modules checked through Mathlib.Data.Rat.Lemmas
+800 modules checked through Mathlib.Topology.DenseEmbedding
+1000 modules checked through Mathlib.Topology.Hom.ContinuousEvalConst
+1200 modules checked through Mathlib.Algebra.EuclideanDomain.Basic
+1400 modules checked through Mathlib.Analysis.Convex.Slope
+1600 modules checked through Sextic.FarGeometry
+Rechecked [Sextic.theorem_1_1, nested_trajectories] with Lean's kernel at trust level zero.
+Reconstructed 49038 declarations, including 37676 theorems.
+Originating in the project and FullStatement.lean: 1862. External: 47176.
+Axioms: [Quot.sound, Classical.choice, propext]. No external modules imported into the checking environment.
+SHA-256 source digests
+53d437ff9349185c618791825b3987bc7a37013da9d6f0209bfa59c5fc8c0183  FullStatement.lean
+47b1a0fec21400bd0f46c70f907f0e9ece781ecaf0b936f7d608a418350136e4  Sextic.lean
+d1eebabf0f7010aeced704c65ae351f6223128a08122b36c735740715ca43747  ReplayClosure.lean
+
+Additional checks in Consequences.lean
+'Sextic.return_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.even_quartic_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+SHA-256 source digest
+af31cf49e10da259c90405ebbda07e3c0c20a72b6fa78c2355dc5829ad8415d1  Consequences.lean

@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.pdf binary
+# Preserve the exact bytes hashed in the supplement's verification records.
+paper/v2/SexticProof/** -text

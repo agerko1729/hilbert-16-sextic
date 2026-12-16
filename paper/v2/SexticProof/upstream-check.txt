@@ -1,0 +1,163 @@
+Verification of Theorem 1.1 using fresh upstream checkouts
+2026-12-16 UTC
+
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+git version 2.56.0.windows.4
+
+Inputs
+
+All 131 files extracted from SexticProof/ matched the input archive's
+SHA256SUMS before and after verification. The digest below identifies
+the archive used as input, before this report and Thresholds.lean were
+added.
+
+71afe1afe6e9ae1a8c2c17fdfde966909d6d1aeaeefc72e63c84cc6f52b2929f  hilbert-sextic-submission-revised.zip
+
+An aggregate SHA-256 identifies the 127 proof and build inputs across
+repackagings. They comprise all .lean files in the input archive,
+lean-toolchain, lakefile.toml, lake-manifest.json and recheck.py.
+Thresholds.lean is checked separately below and excluded here.
+Sort paths relative to SexticProof/ lexicographically, with forward
+slashes. For each input, concatenate its lowercase SHA-256 hex digest,
+two spaces, the path and one LF. Hash the concatenated UTF-8 bytes,
+including the final LF.
+
+79536d853bbffc9b99246f9a6e55e6c3867e8e2961ec463e03f1982de294eec8  Aggregate of the 127 proof and build inputs
+
+Toolchain
+
+The installed executables, DLLs, static archives, header files and
+.olean modules distributed with Lean 4.19.0 were compared by SHA-256
+with a fresh copy of the official Windows release. All 1,540 such
+files in the release matched. This checks consistency with the release
+as served. The executables were not rebuilt.
+
+https://github.com/leanprover/lean4/releases/tag/v4.19.0
+
+2c197a74b6d9c4d46363e34e06591165ed848237ba66de849f8b8d5539eb3895  lean-4.19.0-windows.zip
+f59b0c515f65dbf96526279d77fb43152f76bdd77f5fb94f387b75139fafe68c  bin/lean.exe
+864d733fc2903cacaac67a5f705fa8dce917629c98c3a185d314e2f9860e7367  bin/lake.exe
+
+Upstream dependencies
+
+The project was extracted into an empty directory. Each repository was
+fetched directly from its manifest URL at depth one. The release tags
+were retained for Mathlib and ProofWidgets. Git used core.autocrlf=false
+and core.longpaths=true in these checkouts only. Each detached HEAD
+matched the manifest, git fsck succeeded, and the tracked working trees
+were clean before and after verification.
+
+Package, Git commit, Git tree and upstream URL
+
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b fdf252e589fb338709bf537ba48ce79a78cbe5e9 https://github.com/leanprover-community/mathlib4.git
+plausible 77e08eddc486491d7b9e470926b3dbe50319451a 33f27619392fbdf74a85cf115b883147fff50a56 https://github.com/leanprover-community/plausible
+LeanSearchClient 25078369972d295301f5a1e53c3e5850cf6d9d4c 00b733cc771248fa3b96811dbcd408afd279159c https://github.com/leanprover-community/LeanSearchClient
+importGraph e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b e6308cd2309d7badbe4a12d89f310e277be74ab8 https://github.com/leanprover-community/import-graph
+proofwidgets c4919189477c3221e6a204008998b0d724f49904 c87451594cc8e5830bac9d77df50a274df9eef4c https://github.com/leanprover-community/ProofWidgets4
+aesop 5d50b08dedd7d69b3d9b3176e0d58a23af228884 657ad4d5654de7de26c46f15fcb80b98fc5f0c6f https://github.com/leanprover-community/aesop
+Qq fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02 e0965c3bbcfdeca1230da786000fda4eae740a6a https://github.com/leanprover-community/quote4
+batteries f5d04a9c4973d401c8c92500711518f7c656f034 c60f46d36502c93ed47d6a265551a5ee78374e0e https://github.com/leanprover-community/batteries
+Cli 02dbd02bc00ec4916e99b04b2245b30200e200d0 fd98422fd9d93c634c8e0945af7f7efef8fba871 https://github.com/leanprover/lean4-cli
+
+The inherited LEAN_PATH and LEAN_SRC_PATH were cleared. Lake's module
+path resolved only to this new workspace and the installed Lean
+distribution. MATHLIB_CACHE_DIR pointed to a new, empty directory.
+LEAN_NUM_THREADS was set to 6. The cache client built from the pinned
+Mathlib sources downloaded and unpacked all 6,641 requested archives
+from the upstream Mathlib cache. The following aggregate uses the
+same digest procedure with relative .ltar filenames.
+
+735bb05ae76f75aaba8d01f173126133ec5b1f4d9e06b4a9f904d73e489d7a4e  Aggregate of the 6,641 downloaded cache archives
+
+Commands
+
+lake exe cache get
+lake build
+lake env lean --trust=0 -DautoImplicit=false -DwarningAsError=true Audit.lean
+lake env lean --trust=0 -DautoImplicit=false -DwarningAsError=true Statement.lean
+lake env lean --trust=0 -DautoImplicit=false -DwarningAsError=true -o .lake/build/lib/lean/FullStatement.olean FullStatement.lean
+lake env lean --trust=0 -DautoImplicit=false -DwarningAsError=true Consequences.lean
+lake env lean --trust=0 -DautoImplicit=false -DwarningAsError=true --run Replay.lean
+lake env lean --trust=0 -DautoImplicit=false -DwarningAsError=true -s32768 --run ReplayClosure.lean
+
+Results
+
+Following the build, independent commands ran concurrently.
+All commands exited successfully. Lake built all 117 project modules.
+Lean reported no warnings or errors. After line endings were normalized,
+the audit, statement, consequence and replay outputs matched those
+in verification.txt and closure.txt.
+
+Axiom reports
+
+'Sextic.circuit_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.nesting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.horizontal_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.trap_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.Gap.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.whole_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.exact_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.exact_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.exact_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.hilbert_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.return_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.one_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.field_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.sextic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.countAt_bigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.countAt_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.countAt_not_littleO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.count_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.exceeds_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'isolated_trajectories' depends on axioms: [propext, Classical.choice, Quot.sound]
+'beats_half_fourth_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'nested_trajectories' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.return_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sextic.even_quartic_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Project replay
+
+Rechecked 2344 declarations, including 1646 theorems, in 117 project modules.
+Trusted 4202 external modules at trust level zero.
+Skipped 419 unsafe or partial entries. Found 11 repeated identical theorems.
+
+Replay from an empty environment
+
+The 419 unsafe project entries comprise 357 compiler-stage definitions and 62 compiler stubs.
+No safe project declaration references these entries. No partial project entries.
+Reconstructing 49038 declarations from an empty environment.
+200 modules checked through Mathlib.Algebra.Group.Equiv.Basic
+400 modules checked through Mathlib.Data.Finset.Sum
+600 modules checked through Mathlib.Data.Rat.Lemmas
+800 modules checked through Mathlib.Topology.DenseEmbedding
+1000 modules checked through Mathlib.Topology.Hom.ContinuousEvalConst
+1200 modules checked through Mathlib.Algebra.EuclideanDomain.Basic
+1400 modules checked through Mathlib.Analysis.Convex.Slope
+1600 modules checked through Sextic.FarGeometry
+Rechecked [Sextic.theorem_1_1, nested_trajectories] with Lean's kernel at trust level zero.
+Reconstructed 49038 declarations, including 37676 theorems.
+Originating in the project and FullStatement.lean: 1862. External: 47176.
+Axioms: [Quot.sound, Classical.choice, propext]. No external modules imported into the checking environment.
+
+Additional comparison theorem
+
+Thresholds.lean was added separately. It is outside the input archive
+and both replays. The following command passed against the fresh Lake
+build of its dependencies.
+
+lake env lean --trust=0 -DautoImplicit=false -DwarningAsError=true Thresholds.lean
+
+cb12a5ce6729f80f8fbb0b3e1a144dd8d334afa8f81dc3ae99738852db643994  Thresholds.lean
+'Sextic.pedregal_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Scope
+
+This test used a fresh project directory, upstream dependency checkouts
+and a fresh upstream cache on the same host as the earlier verification.
+It reused the installed Lean toolchain and used precompiled dependency
+modules. It did not rebuild all of Mathlib from source. The second
+replay checked the external proof terms used by the two main statements
+with Lean's own kernel. Both replays assume a trusted toolchain,
+execution environment and well-formed inputs.

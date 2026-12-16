@@ -1,0 +1,1963 @@
+% Self-contained source. Compile twice with pdfLaTeX, or use Tectonic.
+\documentclass[11pt,twoside]{article}
+\usepackage[letterpaper,textwidth=6.10in,textheight=8.82in,
+            centering,headheight=15pt,headsep=19pt,footskip=26pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\DeclareMathSizes{10}{10}{8}{6}
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+  \pdfsuppressptexinfo=15
+  \pdftrailerid{}
+\fi
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{floorleft}{230A}
+  \pdfglyphtounicode{floorright}{230B}
+  \pdfgentounicode=1
+\fi
+\usepackage{hyperref}
+\definecolor{link}{RGB}{15,77,100}
+\hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={A sextic lower bound for the Hilbert number via nested limit cycles},
+  pdfauthor={},pdfsubject={Hilbert's sixteenth problem},
+  pdfkeywords={limit cycles, polynomial vector fields, Poincare map, Hilbert number}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\wdeg}{wdeg}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\I}{\mathcal I}
+\newcommand{\D}{\mathcal D}
+\newcommand{\identifier}[1]{{\fontencoding{T1}\ttfamily #1}}
+\newcommand{\shorttitle}{A sextic lower bound for the Hilbert number}
+\makeatletter
+\def\ps@manuscript{%
+  \def\@oddhead{\hfil\small\MakeUppercase{\shorttitle}\hfil\llap{\thepage}}%
+  \def\@evenhead{\small\rlap{\thepage}\hfil\MakeUppercase{\shorttitle}\hfil}%
+  \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.7ex plus -.8ex minus -.3ex}{1.45ex plus .3ex}%
+  {\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2ex plus -.6ex minus -.3ex}{.85ex plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+\long\def\@makecaption#1#2{\vskip\abovecaptionskip
+  {\small\noindent\textbf{#1.}\enspace#2\par}\vskip\belowcaptionskip}
+\makeatother
+\pagestyle{manuscript}
+\raggedbottom
+\setlength{\parindent}{1.45em}
+\setlength{\emergencystretch}{1.1em}
+\widowpenalty=8000
+\clubpenalty=8000
+\displaywidowpenalty=5000
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries A sextic lower bound for the Hilbert number\\[2pt]
+    via nested limit cycles\par}
+\end{center}
+
+\begin{abstract}
+For every integer $n\ge58$ there is a real planar polynomial
+vector field of degree $n$ with at least $(b^2-1)b^4$ nested
+hyperbolic limit cycles, where $b=2\lfloor n/58\rfloor$.
+Consequently the Hilbert number satisfies
+$\liminf_{n\to\infty}H(n)/n^6\ge29^{-6}$. The counted cycles give
+fixed points of one real analytic first-return map on a common
+ray. To obtain the sixth power we use a short excursion of the
+flow to raise a coordinate to a power much larger than the
+degree of the field. Two turning points approximately cancel a polynomial
+contribution to the displacement. The remaining oscillation
+produces $b^4$ simple fixed points on each of $b^2-1$ disjoint
+intervals. Lean~4 proofs verify the
+main theorem, the degree of the complete trace and the bounds
+on the prescribed count and on the number of equilibria.
+\end{abstract}
+{\small\noindent\textit{2020 Mathematics Subject Classification.}
+Primary 34C07. Secondary 34C05, 37C27.\par
+\noindent\textit{Keywords.} Hilbert's sixteenth problem, polynomial vector
+fields, limit cycles, Poincar\'e map.\par}
+
+\section{Introduction}\label{sec:intro}
+
+The second part of Hilbert's sixteenth problem asks how many limit
+cycles a planar polynomial vector field of given degree can have and
+how they can be arranged~\cite{Hilbert}. Write $H(n)$ for the supremum
+of their number over real fields of degree at most $n$, allowing the
+value $+\infty$. The degree is the larger of the total degrees of the
+two components. A limit cycle is an isolated nonconstant periodic
+orbit, counted by its image in the plane. Cycles are \emph{nested}
+if their bounded complementary components are ordered by inclusion.
+
+\begin{theorem}\label{thm:main}
+For every integer $n\ge58$, put $b=2\lfloor n/58\rfloor$. There exists
+a real planar polynomial vector field of degree exactly $n$ with at least
+\[
+                        N(n)=(b^2-1)b^4
+\]
+nested hyperbolic limit cycles. Each of these cycles intersects a
+common open vertical ray transversely in a single point. The first-return map
+is defined and real analytic at every point of the closed
+segment between the extreme intersections.
+In particular,
+\begin{equation}\label{eq:asymp}
+    N(n)=\frac{n^6}{29^6}+O(n^5),\qquad
+    \liminf_{n\to\infty}\frac{H(n)}{n^6}\ge\frac{1}{29^6}.
+\end{equation}
+\end{theorem}
+
+Smale~\cite[Problem~13]{Smale} asked whether $H(n)$ has a polynomial
+upper bound. Gasull~\cite[p.~1348]{Gasull} records Lloyd's
+conjecture~\cite[p.~198]{Lloyd} of an $O(n^3)$ upper bound
+and remarks that $O(n^4)$ might be plausible. The quartic lower
+bounds reported in recent preprints would already rule out the
+cubic conjecture.
+Theorem~\ref{thm:main} rules out the quartic suggestion as well.
+Any polynomial upper bound must have degree at least six, even
+when restricted to one nest.
+
+Finiteness for an individual field follows from the work of
+\'Ecalle and Ilyashenko~\cite{IlySurvey}. An unrefereed preprint
+by OpenAI~\cite{OpenAI} claims uniform finiteness at each
+degree, $H(n)<\infty$ for all $n$. Our lower bound requires
+neither type of finiteness.
+
+\newpage
+\begin{remark}[A proposed upper bound]\label{rem:upper}
+Theorem~\ref{thm:main} and the universal upper bound in
+Pedregal~\cite[Theorem~1.2]{Pedregal} cannot both hold.
+We refer to version~4 of an unrefereed preprint. Version~2
+was withdrawn, and versions~3 and~4 each changed the title.
+For even and odd $n>1$, respectively, the proposed bounds are
+\[
+ B_{\rm e}(n)=\tfrac12(5n^4-23n^3+43n^2-37n+14),\qquad
+ B_{\rm o}(n)=B_{\rm e}(n)-(n-1)^2 .
+\]
+For instance, at $n=40\,600$ we have
+\[
+       \frac{N(n)}{n^4}=\frac{1\,400^2-1}{29^4}>\frac52
+                                  >\frac{B_{\rm e}(n)}{n^4}.
+\]
+Among even degrees, $N(n)$ first exceeds the proposed bound at
+$38\,570$ and exceeds it at every even degree from $38\,686$.
+For odd degrees these thresholds are $38\,571$ and $38\,687$.
+
+In fact, for $n\ge58$ the strict inequality holds precisely on
+\[
+ [38\,570,38\,574]\ \cup\ [38\,628,38\,661]\ \cup\ [38\,686,\infty).
+\]
+To see this, write $n=58k+j$ with $0\le j\le57$.
+For either polynomial $B$ one has $0<xB'(x)<5B(x)$
+for $x\ge58$, as is seen by expanding about $58$. Thus
+$16k^4(4k^2-1)/B(58k+j)$ increases with $k\ge1$ for fixed
+$j$. Indeed its logarithmic derivative is greater than $1/k$.
+Since $B_{\rm o}\le B_{\rm e}$, it suffices to check
+$N(58k)\le B_{\rm o}(58k)$ at $k=664$ and
+$N(58k)>B_{\rm e}(58k+57)$ at $k=667$.
+For $k=665,666$ the respective cutoffs are $a=38\,574,38\,661$.
+Direct substitution gives $B_{\rm e}(a)<N(58k)\le B_{\rm o}(a+1)$.
+\end{remark}
+
+\subsection{Earlier lower bounds and the size of the improvement}
+Christopher and Lloyd~\cite{CL} replicated cycles near several centers
+to obtain a lower bound of order $n^2\log n$ for $H(n)$.
+Itenberg and Shustin~\cite{IS} obtained this order by polynomial
+patchworking. Li, Chan and Chung~\cite{LCC} corrected the count
+in Christopher and Lloyd's construction, and Han and Li~\cite{HL} obtained
+$\liminf_{n\to\infty}H(n)/(n^2\log_2 n)\ge1/2$.
+\'Alvarez, Coll, De Maesschalck and Prohens~\cite{ACDP} reached
+the same leading order using canard cycles. For small degrees,
+Prohens and Torregrosa~\cite{PT} constructed three nests by
+simultaneous bifurcation at three centers. In a recent preprint
+Chen, He and Jia~\cite[Theorem~1.1]{CHJ} give three configurations
+of twenty-five cycles in degree three. See also Li's
+survey~\cite{LiSurvey}. Lu~\cite{Renewal} improved the coefficient
+of $n^2\log_2 n$. Recent preprints of Qin and Sun~\cite{QS} and
+Lu~\cite{Mechanical,Grid} give order $n^2(\log n)^2$, and
+Liu, Qin and Sun~\cite{LQS} give order $n^{2.221004}$.
+
+For a single nest, Otrokov~\cite{Otrokov} obtained a quadratic
+lower bound near one singular point. Ilyashenko~\cite{Ily}
+showed, in particular, that cycles can be placed arbitrarily close to
+$n(n+1)/2-1$ prescribed ovals in one period annulus of a real
+ultra-Morse Hamiltonian of degree $n+1$~\cite[Corollary~7.1]{IlySurvey}.
+For odd $n$, De Maesschalck and Torregrosa~\cite[Theorem~1]{DMT}
+produced at least $(n-1)^2/2$ limit cycles by slowing the motion
+along circles, without asserting hyperbolicity. Cen, Chen and Zhang~\cite[Corollary~1.2]{CCZ}
+obtain $4\lfloor(n-1)/2\rfloor^2$ hyperbolic limit cycles for
+$n\ge3$ around the only finite equilibrium.
+
+Recent preprints report quartic growth in one nest.
+Lundberg~\cite[Theorem~1]{Lundberg} constructs $k^4$ nested
+hyperbolic cycles in degree at most $12k$ for every $k\ge2$,
+around the only equilibrium in the plane. His proof gives
+degree at most $12k-3$. Lu, Ni and Wu obtain a
+cubic bound~\cite{Cubic} and then a quartic one~\cite{LNW}.
+Lu's single-edge construction~\cite[Theorem~1.1]{Lu} gives a
+quartic leading coefficient $C_*\simeq0.00671090$.
+Our fields can be chosen with $\Theta(n^2)$ equilibria, at least $3b^2-3$ of them inside every counted cycle
+(Section~\ref{sec:eqpts}).
+
+The improvement is asymptotic. For example, $N(58)=48$, whereas
+Lundberg's construction with $k=5$ gives $625$ cycles in
+degree at most $57$. Table~\ref{tab:compare} compares $N(n)$ with
+monomials, using the indicated leading coefficients for the
+quartic bounds. The thresholds do not compare the full finite-degree estimates.
+We round $C_*$ up to $0.006711$.
+
+\par
+\begin{table}[htb]
+\centering
+\caption{Thresholds for $N(n)>B(n)$.}
+\label{tab:compare}\smallskip
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Benchmark $B(n)$ & First $n$ & All $n$ from\\
+\midrule
+$n^2$             & $174$ & $232$\\
+$(n/12)^4$        & $174$ & $290$\\
+$0.006711\,n^4$   & $2\,030$ & $2\,146$\\
+$n^4$             & $24\,418$ & $24\,534$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Indeed $N(n)$ is constant from $58k$ through $58k+57$. For
+$p=2,4$ and $j=0,57$ the ratio
+\[
+  \frac{N(58k+j)}{(58k+j)^p}
+    =\frac{64k^{6-p}\big(1-1/(4k^2)\big)}{(58+j/k)^p}
+\]
+increases in $k$. Testing $j=0$ gives the first column of degrees.
+Testing $j=57$ gives the first block on which the strict inequality
+holds throughout, hence the second column.
+
+\subsection{Where the exponent comes from}
+Fix an even integer $b\ge2$ and set
+\begin{equation}\label{eq:mk}
+                         m=b^2,\qquad K=m^2+1 .
+\end{equation}
+We produce $K-1$ simple fixed points on each of $m-1$ disjoint
+intervals of one transverse section. The main difficulty is to
+produce $b^4$ sign changes of the displacement on each interval
+while keeping the degree of the field of order $b$.
+
+Let $g$ be a real rational function. On the intervals of interest
+the equation $g(t)=s$ will have exactly two nonreal roots $w,\bar w$.
+For $f(t)=g'(t)t^{K+1}$ consider the difference
+\begin{equation}\label{eq:idea}
+ \M(s)=\sum_{\substack{g(a)=s\\a\in\R}} f(a)-P(s)
+      =-2\Rea f(w),\qquad
+ P(s)=\sum_{\substack{g(t)=s\\t\in\C}} f(t).
+\end{equation}
+The sums count multiplicity. As $s$ traverses one interval, $w$
+approximately traces an upper semicircle. The high power in $f$
+then gives $K-1$ simple zeros of $\M$. Yet $P$ is a polynomial of
+degree at most $m+1$. The order $m$ of the pole of $g$ at infinity
+limits the growth of the trace there to $O(|s|^{1+K/m})$.
+
+To realize the first sum in~\eqref{eq:idea}, we arrange that an oval
+of energy $s$ crosses a line at every real preimage $a$. Near a
+crossing the horizontal coordinate travels from $a$ to $a^K$ and
+back in a limiting flow. A perturbation acting at the midpoint
+changes the exit coordinate to first order by a multiple of
+\[
+                \frac{(a^K)^2}{K a^{K-1}}=\frac{a^{K+1}}{K}.
+\]
+The numerator comes from the factor $t^2$ in the perturbation $J$
+of~\eqref{eq:coeff}, evaluated at $t=a^K$.
+The denominator is the derivative of the inward map $a\mapsto a^K$.
+Converting the change to energy supplies $g'(a)$. Two turning points
+of the same oval supply the subtraction of $P$. After clearing
+denominators, the field has weighted degree $O(m)$ with weights
+$1,m$. A polynomial shear and approximation reduce the total degree
+to at most $29b-1$.
+
+\subsection{Relation to the quartic constructions}\label{sec:relation}
+
+Several ingredients have antecedents. Lu, Ni and Wu
+\cite[\S2]{Cubic}, \cite[\S3]{LNW} use separated scales on
+which a high power of a conjugate pair dominates a sum over
+enclosed roots. Lundberg~\cite[Lemmas~3--5]{Lundberg} isolates a
+complex root by a weighted argument principle. We adapt his
+polynomial shear in Section~\ref{sec:degree}. In Lu~\cite{Lu}
+a different moving pole dominates on each interval, and a
+straight chord approximates a polynomial correction common to them.
+
+Here the flow samples the \emph{real} roots. Subtracting the
+complete trace in~\eqref{eq:idea} cancels their contributions
+exactly in the auxiliary function. In the field, two distant turns
+approximate this subtraction, and a reversible passage produces
+the power $a^K$ without putting a monomial of degree $K$ into
+either component. These steps allow $K$ to grow quadratically in
+$m$ while the trace degree grows only linearly. We prove the
+ingredients we use and do not assume the results of the recent
+lower-bound preprints.
+
+Lu~\cite{Residue} gives a quartic upper bound when the first
+variation of a return map is exactly represented by one moving
+residue. Our scaled displacement only approximates the
+auxiliary function~\eqref{eq:idea}. Section~\ref{sec:residue}
+compares the hypotheses and the two degree counts.
+
+\subsection{Parameters and order of limits}
+Section~\ref{sec:branches} constructs $g$ and $\M$.
+Section~\ref{sec:ovals} places the real preimages on a family of ovals
+and approximates $P$ at their turning points. In
+Sections~\ref{sec:field}--\ref{sec:return} we construct a rational
+field with width $d>0$ and perturbation parameter $\eps$. At zero
+width we obtain a limiting return map by composing local maps.
+Its displacement vanishes at $\eps=0$, and its first variation
+approximates a positive multiple of $\M$. We fix $\eps>0$ before
+choosing $d>0$. This order matters because the return at $\eps=0$
+need not be the identity for positive width.
+Section~\ref{sec:degree} gives the polynomial field and the degree
+bound.
+
+Table~\ref{tab:notation} collects the main notation. The parameters
+are chosen in the order $\lambda$, $R$, $\eps$, $d$, $\kappa$.
+All choices after $b$ can depend on it.
+\par
+\begin{table}[htb]
+\centering\caption{Coordinates and parameters of the construction.}
+\label{tab:notation}\smallskip
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbols & Role\\
+\midrule
+$b,\ m=b^2,\ K=m^2+1$ & Shear exponent, number of pole pairs, passage exponent\\
+$\lambda,\ \ell_j,\ A_j,\ L_j$ & Separation parameter and ordered root scales\\
+$g,\ W,\ P$ & Energy on $z=0$, sign polynomial, complete trace\\
+$(t,z),\ F,\ s,\ \Sigma$ & Auxiliary plane, reference Hamiltonian, energy, lower ray\\
+$R,\ S_R,\ P_R$ & Turn scale, correction polynomial, realized correction\\
+$\eps,\ d,\ \rho,\ \mu,\ h$ & Perturbation, three widths, strip half-width\\
+$u,\ \xi,\ \chi,\ T$ & Excursion variable, label, label map, inverse map\\
+$\Pi_{R,d},\ \Phi_{R,d,\eps}$ & Return in energy and normalized displacement\\
+$\kappa,\ (x,y)$ & Shear parameter and physical plane\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{A trace with one missing conjugate pair}\label{sec:branches}
+
+Throughout the proof $m,K$ are as in~\eqref{eq:mk}.
+
+\begin{proposition}\label{prop:branches}
+There exist a real rational function $g$ of degree $3m$, an even
+real polynomial $W$ of degree at most $6m$, and disjoint compact
+intervals $I_1,\dots,I_{m-1}\subset(0,m)$ with these properties.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item $g$ has $2m$ simple nonreal poles and a pole of order $m$ at
+infinity with positive leading coefficient.
+\item For $s\in\I=\bigcup_i I_i$, the equation $g(t)=s$ has $3m-2$
+simple real roots $a$, all with $0<|a|<1$, and one simple nonreal
+conjugate pair. On the closed segment joining $a$ to $a^K$,
+$W$ has the strict sign of $-g'(a)$.
+\item The trace $P$ in~\eqref{eq:idea} is a real polynomial of degree
+at most $m+1$. On each $I_i$, $\M$ has at least $K-1$ simple zeros
+in the interior.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Take $3m$ positive scales in increasing order,
+\begin{equation}\label{eq:scales}
+          \ell_1,A_1,\ell_2,A_2,\dots,\ell_m,A_m,L_1,\dots,L_m .
+\end{equation}
+Let the $j$th scale be $\lambda^{2(K+2)^{3m-j}}$, $0<\lambda<1$.
+For consecutive scales $q,q'$ in positions $j,j+1$ we have
+$q/(q')^K=\lambda^{4(K+2)^{3m-j-1}}\to0$ as $\lambda\downarrow0$.
+Thus even the power of the larger scale dominates the smaller one. Put
+\begin{equation}\label{eq:g}
+   p_j^2=\ell_j A_j,\qquad
+   g(t)=\sum_{j=1}^m\frac{p_j^2+A_jt}{t^2+p_j^2}
+                    +\prod_{j=1}^m(1-t/L_j)-1 .
+\end{equation}
+The simple poles $\pm\ii p_j$ are distinct, with no cancellation.
+The product has even degree $m$ and positive leading coefficient.
+The pole orders sum to $3m$.
+
+\medskip\noindent\emph{Complex preimages.}
+For $1\le i<m$ define
+\begin{align*}
+ r_i&=\sqrt{A_i\ell_{i+1}},\qquad e_i=\sqrt{A_i/\ell_{i+1}},\\
+ s_i(\theta)&=m-i+2e_i\cos\theta,\qquad
+ \theta\in\Theta=\left[\frac{\pi}{2K},\,\pi-\frac{\pi}{2K}\right].
+\end{align*}
+Let $I_i=s_i(\Theta)$. These intervals are disjoint and lie in
+$(0,m)$ for small $\lambda$. Between the scales $A_i$ and
+$\ell_{i+1}$ we have
+\begin{equation}\label{eq:gscaled}
+     G_i(\zeta)=\frac{g(r_i \zeta)-(m-i)}{e_i}
+                     \longrightarrow \zeta^{-1}+\zeta
+\end{equation}
+locally uniformly in $\C\setminus\{0\}$. Indeed, the $i$th summand
+of~\eqref{eq:g} divided by $e_i$, and the $(i+1)$st after subtracting
+$1$ and dividing by $e_i$, are respectively
+\[
+   \frac{\zeta+\ell_i/r_i}{\zeta^2+\ell_i/\ell_{i+1}},\qquad
+   \frac{\zeta-(r_i/A_{i+1})\zeta^2}{1+(A_i/A_{i+1})\zeta^2}.
+\]
+Before division, earlier summands are $O(A_j/r_i)$, later ones
+are $1+O(r_i/\ell_j)$, and the product is $1+O(r_i/L_1)$.
+The errors vanish after division, since $r_i e_i=A_i$ and
+$r_i/e_i=\ell_{i+1}$. By Cauchy's formula~\eqref{eq:gscaled}
+holds with all complex derivatives.
+
+The two solutions of $\zeta^{-1}+\zeta=2\cos\theta$ are
+$\exp(\pm\ii\theta)$. They are simple and uniformly separated on
+$\Theta$. Rouch\'e's theorem on disjoint small circles around them,
+uniformly in $\theta$ by compactness, gives simple conjugate roots
+$\zeta_i(\theta),\overline{\zeta_i(\theta)}$ of $G_i(\zeta)=2\cos\theta$,
+with $\zeta_i\to\exp(\ii\theta)$ uniformly. Since
+$\zeta_i'=-2\sin\theta/G_i'(\zeta_i)$, the convergence is in $C^1(\Theta)$.
+Writing $w_i=r_i \zeta_i$, we obtain in the same norm
+\begin{equation}\label{eq:profile}
+ \frac{-2\Rea f(w_i)}{e_i r_i^K}
+  =-2\Rea\!\left[\zeta_i^{K+1}G_i'(\zeta_i)\right]
+  \longrightarrow 4\sin(K\theta)\sin\theta .
+\end{equation}
+
+\medskip\noindent\emph{Real preimages.}
+For $s\in I_i$ there is a simple real root $a$ on each scale $q$
+in Table~\ref{tab:scales}. The limits are uniform in $s$.
+\par
+\begin{table}[htb]
+\centering\caption{Real preimages on the $i$th energy interval as $\lambda\downarrow0$.}
+\label{tab:scales}\smallskip
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Scale $q$ & Indices & Limit of $a/q$ & $\sgn g'(a)$\\
+\midrule
+$\ell_j$ & $j\ne i+1$ & $j-i-1$ & $+1$\\
+$A_j$    & $j\ne i$   & $1/(j-i)$ & $-1$\\
+$L_1$    &             & $-(m-i)$ & $-1$\\
+$L_j$    & $j\ge2$    & $1$ & $(-1)^j$\\
+\bottomrule
+\end{tabular}
+\end{table}
+In fact, on compact real $\zeta$-intervals avoiding zero, $g(\ell_j \zeta)$
+and $g(A_j \zeta)$ converge in $C^1$ to $m-j+1+\zeta$ and $m-j+1/\zeta$,
+respectively. This follows by separating the $j$th summand from
+the earlier ones, which vanish, and the later ones, which tend
+to~$1$. The limit of $g(L_1\zeta)$ is $-\zeta$. For $j\ge2$,
+\[
+     \frac{g(L_j \zeta)-s}{\prod_{h<j}(-L_j/L_h)}
+                       \longrightarrow \zeta^{j-1}(1-\zeta)
+\]
+in $C^1$ near $\zeta=1$. Each entry in the table thus comes from a
+simple zero of a limiting equation. The omitted indices correspond
+to the two scales on either side of $r_i$.
+
+All the listed roots satisfy $q/(2m)<|a|<2mq<1$ for small $\lambda$.
+Hence they are distinct. Together with $w_i,\bar w_i$ they exhaust the
+degree $3m$. By~\eqref{eq:idea} and~\eqref{eq:profile}, the simple zeros
+$\theta=j\pi/K$, $1\le j<K$, of the limiting profile persist as simple
+zeros of $\M\circ s_i$. Indeed one can take disjoint closed neighborhoods
+on which the derivative has strict constant sign and the endpoint values
+have opposite signs. These conditions are open in $C^1$. Since
+$s_i'\ne0$, the resulting zeros in energy are simple as well.
+
+\medskip\noindent\emph{Signs along the excursions.}
+For each $q$ in~\eqref{eq:scales} set
+$\mathcal S_q=[(q/(2m))^K,2mq]$. As $K$ is odd, the segment from $a$ to $a^K$
+lies in $\{|t|\in \mathcal S_q\}$. The intervals $\mathcal S_q$ are disjoint for small
+$\lambda$, since $q/(q')^K\to0$ for consecutive scales. The sign
+required of $W$ on each of them is independent of $i$. It is negative
+on the $m$ scales $\ell_j$ and the $m/2$ even-indexed scales $L_j$.
+Enlarge each $\mathcal S_q$ slightly to an open interval $(q_-,q_+)$, keeping
+them positive and disjoint. Take the product of
+$(t^2-q_-^2)(t^2-q_+^2)$ over the scales requiring negative sign.
+This gives the desired $W$ of degree $6m$. A single small $\lambda$
+suffices for all the preceding conclusions.
+
+\medskip\noindent\emph{Degree of the trace.}
+For any $s_0\in\C$, enclose the distinct preimages of $s_0$ in
+small disjoint disks avoiding the poles of $g$. All finite poles
+of $f$ are poles of $g$, so $f$ is holomorphic in these disks.
+Write $\Gamma$ for
+the union of their positively oriented boundaries. For $s$ near
+$s_0$ the residue theorem gives
+\[
+              P(s)=\frac{1}{2\pi\ii}\int_\Gamma
+                    \frac{f(t)g'(t)}{g(t)-s}\,\dd t .
+\]
+Thus $P$ is entire, including at critical values, and is real on
+$\R$ by conjugation. As $|s|\to\infty$, all roots of $g(t)=s$
+approach the pole set of $g$. Near a simple finite pole
+$f(t)=O(|s|^2)$. Near infinity $|t|=O(|s|^{1/m})$ and
+$f(t)=O(|t|^{m+K})$. Since $m\ge2$, Cauchy's estimates give
+\begin{equation*}
+             \deg P\le\max\{2,1+\lfloor K/m\rfloor\}=m+1.\qedhere
+\end{equation*}
+\end{proof}
+
+The following refinement is used only in Section~\ref{sec:balance}.
+
+\begin{lemma}\label{lem:exact-trace}
+Fix $g$ as in~\eqref{eq:g} and write $k=mq+r$ with integers
+$q\ge2$ and $0\le r<m$. Let $P_k(s)$ be the sum of
+$g'(t)t^{k+1}$ over the complex preimages of $s$, counted with
+multiplicity. Then $\deg P_k=q+1$ and its leading coefficient is
+positive. In particular, $\deg P=m+1$.
+\end{lemma}
+
+\begin{proof}
+The same growth estimate gives $\deg P_k\le q+1$. To see equality, compute
+the sum of residues at the preimages of $s$ as minus the sum
+at the poles of $g$, including infinity. In the latter sum
+expand $(g-s)^{-1}=\sum_{j\ge0}s^j/g^{j+1}$. For the
+coefficient of $s^{q+1}$ the resulting integrand is
+$t^{k+1}(g')^2/g^{q+2}$, regular at the finite poles since
+$q+2\ge4$.
+
+Put $c_m=\prod_j L_j^{-1}$, $v=1/t$ and
+$\mathcal G(v)=\prod_j(1-L_jv)$. At infinity,
+$g(t)=c_m t^m(\mathcal G(v)+O(v^m))$. The negative residue
+is the coefficient of $t^{-1}$ in the integrand. Substitution
+gives
+\[
+ [s^{q+1}]P_k=c_m^{-q}[v^r]\,
+   \mathcal G(v)^{-q}
+   \left(m+\sum_j\frac{L_j v}{1-L_jv}\right)^2>0 .
+\]
+Indeed the omitted terms have order at least $m>r$ in the
+series after factoring out $t^{r-1}$, and the inverse product
+has strictly positive Taylor coefficients.
+\end{proof}
+
+\section{A period annulus and two turning points}\label{sec:ovals}
+
+Fix the data of Proposition~\ref{prop:branches}. We work in auxiliary
+coordinates $(t,z)$, where $t$ is a spatial coordinate and dots denote
+time derivatives. For $R>0$ consider the Hamiltonian and its field
+\begin{align}
+ F(t,z)&=g(t)+z+\frac{z^2}{4R}
+        =g(t)-R+\frac{(z+2R)^2}{4R},\label{eq:F}\\
+ (\dot t,\dot z)&=(D(z),-g'(t)),\qquad D(z)=1+\frac{z}{2R}.
+ \label{eq:ref}
+\end{align}
+The two horizontal lines $z=0$ and $z=-2R$ play different roles.
+On the first, $F=g(t)$. On the second, $\dot t=0$ and $F=g(t)-R$.
+
+Choose $M>m+2+\max_{|t|\le2}|g(t)|$. The margin
+ensures that the rectangle $|t|\le2,\ |z|\le1$ lies between the
+extreme energy levels for large $R$. Since $g(t)\to+\infty$ at both
+ends of the real line and is strictly monotone sufficiently far out,
+for all large $R$ and all $|s|\le M$ the equation $g(t)=R+s$ has
+just two real roots $\alpha_-(s)<-2<2<\alpha_+(s)$. They are simple,
+with $\sgn g'(\alpha_\pm)=\pm1$. Indeed one can take $R-M$ larger
+than the maximum of $g$ on a compact interval containing $[-2,2]$
+and all real critical points. The level $F=s$ is a single smooth oval
+with arcs
+\[
+       z=-2R\pm2\sqrt{R(R+s-g(t))},\qquad
+       \alpha_-(s)\le t\le\alpha_+(s).
+\]
+It is traversed to the right on the upper arc and to the left on
+the lower. These regular levels form a compact annulus
+$\A=\{|F|\le M\}$. The open ray
+\begin{equation}\label{eq:section}
+                        \Sigma=\{(0,z):z<-2R\}
+\end{equation}
+meets each oval once on the lower arc. We use $s=F(0,z)$ as section
+coordinate, since $\partial_z F=D<0$ there.
+
+For $s\in\I$ the upper arc meets $z=0$ transversely at all $3m-2$
+real preimages of $s$. The entire horizontal segment from $(a,0)$
+to $(a^K,0)$ lies in the interior of $\A$, by the choice of $M$
+and the bound $|a|<1$. Thus the annulus has room for excursions
+away from the reference oval, even when the energy interval $I_i$
+is very short. Figure~\ref{fig:geometry} shows the two geometries.
+
+\begin{figure}[htbp]
+ \centering
+ \setlength{\unitlength}{.00226\linewidth}
+ \begin{picture}(428,143)
+ \small
+ \put(151,135){\makebox(0,0){(a) Reference oval}}
+ \put(359,135){\makebox(0,0){(b) Local excursion}}
+ \put(43,111){\makebox(0,0)[r]{$z=0$}}
+ \put(43,68){\makebox(0,0)[r]{$z=-2R$}}
+ {\color{black!55}\linethickness{.45pt}
+  \put(49,111){\line(1,0){210}}
+  \put(51,68){\line(1,0){85}}
+  \put(140,68){\line(1,0){113}}
+  \put(317,68){\line(1,0){98}}
+  \multiput(405,18)(0,5){20}{\line(0,1){3}}}
+ \linethickness{.85pt}
+ \qbezier(51,68)(51,105)(82,105)
+ \qbezier(222,105)(253,105)(253,68)
+ \qbezier(51,68)(51,31)(82,31)
+ \qbezier(222,31)(253,31)(253,68)
+ \multiput(82,105)(28,0){5}{\begin{picture}(28,12)
+    \qbezier(0,0)(3.5,0)(7,6)\qbezier(7,6)(10.5,12)(14,12)
+    \qbezier(14,12)(17.5,12)(21,6)\qbezier(21,6)(24.5,0)(28,0)
+ \end{picture}}
+ \multiput(82,19)(28,0){5}{\begin{picture}(28,12)
+    \qbezier(0,12)(3.5,12)(7,6)\qbezier(7,6)(10.5,0)(14,0)
+    \qbezier(14,0)(17.5,0)(21,6)\qbezier(21,6)(24.5,12)(28,12)
+ \end{picture}}
+ \multiput(89,111)(14,0){10}{\makebox(0,0){$\bullet$}}
+ \put(51,68){\makebox(0,0){$\blacktriangle$}}
+ \put(253,68){\makebox(0,0){$\blacktriangledown$}}
+ \put(61,76){\makebox(0,0)[l]{$\alpha_-(s)$}}
+ \put(243,76){\makebox(0,0)[r]{$\alpha_+(s)$}}
+ \put(138,68){\makebox(0,0){$\circ$}}
+ \put(138,66){\line(0,-1){63}}
+ \put(138,31){\makebox(0,0){$\bullet$}}
+ \put(145,8){\makebox(0,0)[l]{$\Sigma$}}
+ \put(311,68){\makebox(0,0)[r]{$0$}}
+ {\color{black!55}\linethickness{.45pt}
+   \put(317,17){\line(0,1){98}}
+   \put(415,68){\line(1,0){7}}
+   \qbezier(314,110)(315.5,112.5)(317,115)
+   \qbezier(317,115)(318.5,112.5)(320,110)
+   \qbezier(417,65)(419.5,66.5)(422,68)
+   \qbezier(422,68)(419.5,69.5)(417,71)}
+ \put(311,111){\makebox(0,0)[r]{$z/\rho$}}
+ \put(423,79){\makebox(0,0){$t$}}
+ \qbezier(402,117)(399,88)(360,78)
+ \qbezier(360,78)(327,70)(327,68)
+ \qbezier(327,68)(327,66)(360,58)
+ \qbezier(360,58)(399,48)(402,19)
+ \put(327,68){\makebox(0,0){$\bullet$}}
+ \put(327,53){\makebox(0,0){$a^K$}}
+ \put(411,58){\makebox(0,0)[l]{$a$}}
+ \end{picture}
+ \caption{Two views of the construction, drawn schematically.
+ (a) On a selected level for $m=4$ the upper arc crosses $z=0$ ten
+ times. Triangles indicate the direction of motion at the turns. (b) The unperturbed limiting
+ passage at a positive root $a$, in coordinates $(t,z/\rho)$
+ from Section~\ref{sec:field}. The dashed line is $t=a$.
+ At $z=0$ the trajectory reaches $t=a^K$.}
+ \label{fig:geometry}
+\end{figure}
+
+\begin{lemma}\label{lem:turns}
+For all large $R$ there is a real polynomial $S_R$ of degree at most
+$2m+3$ such that
+\begin{equation}\label{eq:traceapprox}
+ P_R(s):=\frac{S_R(\alpha_+(s))-S_R(\alpha_-(s))}{2}
+          \longrightarrow P(s)\quad\text{in } C^1([-M,M])
+\end{equation}
+as $R\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Write $g(t)\sim c_m t^m$ at infinity, $c_m>0$, and put
+\begin{align*}
+ T_R&=(R/c_m)^{1/m},\\
+ Q_R(t)&=\frac{mR}{2T_R^2}(t-\alpha_+(0))(t-\alpha_-(0)),\qquad
+ S_R(t)=\frac{t}{T_R}P(Q_R(t)).
+\end{align*}
+The polynomial $S_R$ uses the turns at energy zero, so the
+same coefficients work for every $s$. The quadratic $Q_R$
+recovers the energy at both turns. In fact,
+uniformly for $|s|\le M$, the leading terms of $g$ and $g'$ give
+\[
+    \alpha_\pm(s)/T_R\longrightarrow\pm1,\qquad
+    g'(\alpha_\pm(s))T_R/(mR)\longrightarrow\pm1 .
+\]
+Since $\alpha_\pm'=1/g'(\alpha_\pm)$, the first convergence holds
+in $C^1$. Moreover,
+\[
+ (Q_R\circ\alpha_\pm)'(s)
+ =\frac{mR}{T_R g'(\alpha_\pm(s))}
+    \frac{2\alpha_\pm(s)-\alpha_+(0)-\alpha_-(0)}{2T_R}
+ \longrightarrow 1 .
+\]
+Both compositions vanish at $s=0$, so they converge to $s$ in
+$C^1$. Multiplication by $\alpha_\pm/T_R$ supplies opposite signs
+at the two turns, giving~\eqref{eq:traceapprox}. The degree bound
+follows from $\deg P\le m+1$.
+\end{proof}
+
+\section{A reversible passage that generates the power}\label{sec:field}
+
+We first describe the excursion in Figure~\ref{fig:geometry}(b).
+For a width $\rho>0$ put
+\begin{equation}\label{eq:u}
+              u=\frac{z^2}{z^2+\rho^2},\qquad c=\frac{2K}{K-1}.
+\end{equation}
+As $z$ goes through zero in either direction, $u$ goes from near
+$1$ to $0$ and back. Consider the equation
+\begin{equation}\label{eq:B0}
+ \frac{\dd t}{\dd u}=C_0(t,u),\qquad
+ C_\rho(t,u)=
+ \frac{t(1-t^2)}{cu+(c-2)(1-u)t^2+\rho(1-u)} .
+\end{equation}
+Here $C_0$ denotes the expression at $\rho=0$. For $t\ne0$ and
+$0\le u\le1$ define
+\begin{equation}\label{eq:chart}
+                 \chi(t,u)=t\,[u+(1-u)t^2]^{-1/c}.
+\end{equation}
+Writing $\Delta=u+(1-u)t^2$, we have
+\[
+   \chi_t=\Delta^{-1/c-1}\big[u+(1-2/c)(1-u)t^2\big]>0,\qquad
+   \chi_u+\chi_t C_0=0 .
+\]
+Thus $\xi=\chi(t,u)$ is constant along~\eqref{eq:B0}.
+At fixed $u$, $\chi$ tends to zero as $t\to0$ and fixes $\pm1$.
+Write $t=T(\xi,u)$ for its inverse on $0<|\xi|<1$.
+Since $1-2/c=1/K$ and $K$ is odd,
+\begin{equation}\label{eq:power}
+ T(\xi,1)=\xi,\qquad T(\xi,0)=\xi^K,\qquad
+ \chi_t(\xi^K,0)=\frac{1}{K\xi^{K-1}} .
+\end{equation}
+For $0<|\xi|<1$, the path lies on the segment between $\xi$ and
+$\xi^K$, by the sign of $C_0$ there. The second half of the
+excursion retraces the first in the $(t,u)$ coordinates.
+
+To realize this passage as a limit of smooth rational fields,
+for $0<d<1$ set
+\[
+                     \rho=d^2,\qquad \mu=d^4 .
+\]
+The vertical velocity changes on scale $d$ to keep its sign
+during the excursion. The excursion takes place on scale $\rho$,
+and a horizontal perturbation acts on scale $\mu$ near its midpoint.
+In Sections~\ref{sec:pass}--\ref{sec:return} the strip half-width
+will be $h=d^{1/4}$. We need $\mu\ll\rho\ll d\ll h$, so that the
+three effects occur successively. We also need
+\[
+       d^2/h^2,\quad \rho^2/h^3,\quad \mu/h^2,\quad d/h^2
+                      \longrightarrow0 .
+\]
+These estimates give convergence outside the strips in
+\eqref{eq:tail} and at the turns. The chosen powers satisfy
+them all. With $R$ fixed and sufficiently large, define
+\begin{align}
+ Z&=\frac{-z^2 g'(t)+d^2 W(t)}{z^2+d^2},\notag\\
+ \Omega&=\frac{2z\rho^2t(1-t^2)}
+  {(z^2+\rho^2)\big(cz^2+(c-2)\rho^2t^2+\rho^3\big)},\notag\\
+ J&=\frac{\mu W(t)^2 t^2}{z^2+\mu^2 W(t)^2+\mu^4},\qquad
+ B=\frac{d\,S_R(t)}{2K\big((z+2R)^2+d^2\big)}.
+ \label{eq:coeff}
+\end{align}
+The field is
+\begin{equation}\label{eq:rat}
+            \dot t=D+Z\Omega+\eps J-\eps B,\qquad \dot z=Z .
+\end{equation}
+All denominators are positive on the real plane, since $c>2$.
+The $\mu^4$ term in $J$ ensures positivity even where $z=W(t)=0$.
+Off the two lines $z=0,-2R$, the field tends to~\eqref{eq:ref}
+smoothly on compact sets as $d\downarrow0$, for bounded $\eps$.
+
+The factor $Z$ in front of $\Omega$ ensures that when $z$ is used as
+independent variable the excursion term is precisely
+$\Omega=u_z C_\rho(t,u)$. The additional $\rho(1-u)$ in $C_\rho$
+regularizes the formula at $(t,u)=(0,0)$. The numerator of $J$
+contains the square of the horizontal coordinate, which is near
+$a^{2K}$ at the midpoint of the unperturbed passage. The factors
+involving $W$ compensate for the crossing speed $|W|$. The last term $-\eps B$
+acts at the two turns to produce the correction of
+Lemma~\ref{lem:turns}. We next compute the resulting transition maps.
+
+\section{Limits of the local transition maps}\label{sec:pass}
+
+Set $h=d^{1/4}$. Fix the data of Sections~\ref{sec:branches}--\ref{sec:field}
+and a radius $R$ as in Section~\ref{sec:ovals}. For a crossing
+$(a_*,z_0)$ of a reference oval, where $z_0=0$ or $-2R$, put
+$\eta=-\sgn g'(a_*)$. Identify the two sections
+$z=z_0-\eta h$ and $z=z_0+\eta h$ with copies of the real line
+by projection onto $t$. Write $p_{z_0,d}(a,\eps)$ for the
+abscissa at the first positive-time hit of the second section
+by the solution of~\eqref{eq:rat} from $(a,z_0-\eta h)$.
+
+\begin{proposition}\label{prop:pass}
+For every crossing $(a_*,z_0)$ at energy in $\I$ there are a
+closed interval $I_*$ with $a_*$ in its interior and constants
+$\eps_*,d_*>0$ with the following properties. Put
+$B_*=I_*\times[-\eps_*,\eps_*]$. For every $0<d<d_*$ the
+passage $p_{z_0,d}$ exists on a neighborhood of $B_*$ and
+$\eta\dot z>0$ on each passage arc. There is a $C^2$ function
+$p_{z_0}$ on a neighborhood of $B_*$ such that
+\[
+             \|p_{z_0,d}-p_{z_0}\|_{C^1(B_*)}\longrightarrow0
+                 \qquad(d\downarrow0).
+\]
+The norm includes both the entrance and the parameter derivatives.
+For all $a\in I_*$, $p_{z_0}(a,0)=a$, and the energy at the
+limiting exit $(p_{z_0}(a,\eps),z_0)$ satisfies
+\begin{equation}\label{eq:twochanges}
+ \left.\partial_\eps F(p_{z_0}(a,\eps),z_0)\right|_{\eps=0}
+   =\begin{cases}
+       \pi f(a)/K,& z_0=0,\\[2pt]
+       -\pi\,\sgn g'(a)\,S_R(a)/(2K),& z_0=-2R .
+     \end{cases}
+\end{equation}
+For $z_0=-2R$ the same assertions hold at both turns for
+every energy in $[-M,M]$.
+\end{proposition}
+
+\subsection{Dependence of the exit point on the equation}
+
+In each strip we rescale the height and solve a scalar equation
+$\dd q/\dd v=G_d(v,q,\eps)$ from $v=-\eta V_d$ to $v=\eta V_d$,
+where $V_d>0$ and $V_d\to\infty$. Extend $G_d$ by zero for
+$|v|>V_d$. The next lemma allows for jumps at the two endpoints.
+For a compact rectangle $\mathcal B=\mathcal X_0\times[-E_0,E_0]$, where
+$\mathcal X_0$ is a nondegenerate compact interval and $E_0>0$, use the norm
+\[
+       \|G\|_{1,2}=\int_{\R}\max_{0\le j\le2}
+           \sup_{(q,\eps)\in\mathcal B}\|D_{(q,\eps)}^j
+                     G(v,q,\eps)\|\,\dd v .
+\]
+Use Euclidean operator norms and interpret $j=0$ as the function itself.
+
+\newpage
+\begin{lemma}\label{lem:exit}
+Fix $\eta\in\{-1,1\}$. Suppose the extended $G_d$ are piecewise
+continuous in $v$ with values in $C^2(\mathcal B)$, with finitely
+many pieces and finite one-sided limits. Assume
+$\|G_d-G_0\|_{1,2}\to0$, $G_0(v,q,0)=0$, and
+\[
+       \widehat G_0(\tau,q,\eps)=
+       \eta\sec^2\tau\,G_0(\eta\tan\tau,q,\eps)
+\]
+extends to a $C^2$ function on $[-\pi/2,\pi/2]\times\mathcal B$.
+For every compact interval $\mathcal X_1\subset\operatorname{int}\mathcal X_0$
+there are $0<E_1<E_0$ and $d_1>0$ such that, for $0<d<d_1$,
+the exit maps exist on a neighborhood of $\mathcal X_1\times[-E_1,E_1]$
+and converge on this closed rectangle in $C^1$ as $d\downarrow0$.
+The limit is the $C^2$ exit map of $\widehat G_0$ from $-\pi/2$ to $\pi/2$.
+\end{lemma}
+
+\begin{proof}
+Define $\widehat G_d$ by the same substitution, with value zero
+at $\pm\pi/2$. Solutions are constant before and after the rescaled
+strip. Integration of the absolute Jacobian of the substitution
+preserves all the integrated norms, including that of the difference.
+Write $\Delta_d=\|G_d-G_0\|_{1,2}$. Fix $C\ge1$ bounding
+$\|G_0\|_{1,2}$ and $\|G_d\|_{1,2}$ for all sufficiently small $d>0$.
+Since $G_0(v,q,0)=0$, we have
+\[
+ \int_{-\pi/2}^{\pi/2}\sup_{q\in \mathcal X_0}
+             |\widehat G_d(\tau,q,\eps)|\,\dd\tau
+       \le \Delta_d+C|\eps|.
+\]
+Choose $E_1$ and then $d_1$ so that the right side is less than
+half the distance from $\mathcal X_1$ to the boundary of $\mathcal X_0$, for
+$|\eps|\le E_1$ and $0<d<d_1$. The estimate also holds at $d=0$
+with $\Delta_0=0$. A solution cannot reach the boundary. Local
+existence, uniqueness and continuation on each continuity interval,
+with the same terminal and initial value at a jump, give a solution
+over the whole time interval. The strict margin allows both initial
+coordinates to vary in an open neighborhood of the smaller rectangle.
+
+Adjoin $\eps$ as a state with derivative zero. Denote the resulting
+vector field by $\mathcal V_j=(\widehat G_j,0)$ and the solutions with
+common initial state by $X_j$, $j=0,d$. Throughout, the supremum
+norm on solutions includes time and the smaller initial rectangle.
+Subtract the integral equations, adding and subtracting $\mathcal V_d(\tau,X_0)$.
+Gronwall's inequality gives
+\[
+                   \|X_d-X_0\|_\infty\le e^C\Delta_d.
+\]
+Differentiation with respect to initial data on each piece and the
+chain rule at the fixed break times give $Y_j'=\mathsf M_jY_j$,
+$Y_j(-\pi/2)=\mathrm{Id}$, where $Y_j$ is the initial-state
+Jacobian and $\mathsf M_j(\tau)=D_X\mathcal V_j(\tau,X_j(\tau))$. Hence
+$\|Y_j\|_\infty\le e^C$. By the integrated second derivative bound,
+uniformly in the initial state,
+\[
+        \int\|\mathsf M_d-\mathsf M_0\|\,\dd\tau
+                  \le \Delta_d+C\|X_d-X_0\|_\infty .
+\]
+The equation for $Y_d-Y_0$ has linear part $\mathsf M_d(Y_d-Y_0)$,
+forcing $(\mathsf M_d-\mathsf M_0)Y_0$ and zero initial data. Another application
+of Gronwall gives
+\[
+        \|Y_d-Y_0\|_\infty\le e^{2C}(1+Ce^C)\Delta_d .
+\]
+Evaluating at $\pi/2$ gives the two derivative limits. The $C^2$
+dependence of the limiting flow on initial data gives the asserted
+regularity of its exit map.
+\end{proof}
+
+We now prove Proposition~\ref{prop:pass} by applying the lemma
+separately at each of the two heights.
+
+\subsection{Crossings of the real branches}
+
+Take a closed interval $\mathcal X_0$ of labels $\xi$ about the real preimage $a_*$,
+small enough that $0<|\xi|<1$, $-g'(\xi)$ has sign $\eta$, and
+$W$ has sign $\eta$ on the segments from $\xi$ to $\xi^K$. This is
+possible by the strict inequalities of Proposition~\ref{prop:branches}.
+Use $t=T(\xi,u)$ in the whole strip $|z|\le h$. On the resulting
+compact range $|t|$ and $|W(t)|$ are bounded below by positive
+constants, and all derivatives of $T$ and $\chi$ are bounded.
+
+The sign of $-g'(t)$ may change along the excursion. Nevertheless
+$\eta Z$ is bounded below by a positive constant throughout the
+chart for small $d$. If $|z|\le d^{3/2}$ then $Z=W(t)+O(d)$.
+If $|z|\ge d^{3/2}$ then $1-u\le d$, so $t=\xi+O(d)$ and both
+$-g'(t)$ and $W(t)$ have sign $\eta$ and are bounded away from
+zero. Their convex combination $Z$ has the same properties.
+Derivatives of $1/Z$ in $\xi$ at fixed $z$ are uniformly bounded
+as well.
+
+Using $z$ as independent variable in~\eqref{eq:rat} and
+$\chi_u+\chi_t C_0=0$, we obtain
+\begin{equation}\label{eq:inner}
+ \frac{\dd\xi}{\dd z}
+   =\chi_t\frac{D-\eps B}{Z}
+       +\chi_t u_z(C_\rho-C_0)
+       +\eps\,\chi_t\frac{J}{Z}.
+\end{equation}
+Here $t=T(\xi,u)$ wherever it occurs on the right. The first
+two terms have integrated $C^2$ norms in $(\xi,\eps)$ of order
+$O(h)$ and $O(\rho)$, respectively. Indeed $B=O(d)$ in this strip,
+$C_\rho-C_0=O(\rho)$ on the chart, both with state derivatives,
+and $\int_{-h}^h|u_z|\,\dd z\le2$.
+
+Set $v=z/\mu$ and extend the rescaled equation by zero for
+$|v|>h/\mu$. The third term, including the factor $\mu$ from
+rescaling, is
+\[
+  \eps\,\frac{\chi_t W(t)^2t^2}{Z\,[v^2+W(t)^2+\mu^2]} .
+\]
+For fixed $v$ we have $u\to0$, $t\to\xi^K$ and
+$Z\to W(\xi^K)$, with two state derivatives. The $C^2$ norm
+of the rescaled term is at most $C/(1+v^2)$, by the lower bounds
+for $|W|$ and $|Z|$. Dominated convergence and~\eqref{eq:power}
+therefore give $L^1(\dd v;C^2)$ convergence of~\eqref{eq:inner}
+after rescaling to
+\begin{equation}\label{eq:impulse}
+                  \frac{\dd\xi}{\dd v}=
+ \frac{\eps}{K}\frac{W(\xi^K)\xi^{K+1}}{v^2+W(\xi^K)^2}.
+\end{equation}
+In the $\tau$ variable the denominator is
+$\sin^2\tau+W(\xi^K)^2\cos^2\tau$, which is bounded away from
+zero. Choose $\mathcal X_1$ strictly inside $\mathcal X_0$ and $I_*$ strictly
+inside $\mathcal X_1$, both containing $a_*$ in their interiors. Apply
+Lemma~\ref{lem:exit} with $V_d=h/\mu$. At either strip boundary
+$u=u_h=h^2/(h^2+\rho^2)\to1$. The entrance change
+$a\mapsto\chi(a,u_h)$ thus maps $I_*$ into $\mathcal X_1$ for small $d$.
+This change and the exit change $\xi\mapsto T(\xi,u_h)$ tend
+to the identity with two derivatives there and on the compact
+range of exit labels, respectively. By the chain rule the maps
+in entrance abscissa and parameter converge on $B_*$ in $C^1$,
+taking $\eps_*<E_1$ and $d_*$ sufficiently small. Their limit
+$p_0(a,\eps)$ is the exit value of~\eqref{eq:impulse} with
+entrance label $a$.
+
+At $\eps=0$ the solution is constant. Differentiating at that
+parameter value gives
+\[
+   \partial_\eps p_0(a,0)=\frac{a^{K+1}}{K}
+        \int_{-\eta\infty}^{\eta\infty}
+          \frac{W(a^K)}{v^2+W(a^K)^2}\,\dd v
+        =\frac{\pi}{K}\,a^{K+1}.
+\]
+The direction of integration cancels the sign of $W$.
+Multiplying by $g'(a)$ gives the energy derivative in the
+first line of~\eqref{eq:twochanges}.
+
+\subsection{Crossings at the turns}
+
+For $|s|\le M$, take $\mathcal X_0$ about $a_*=\alpha_\pm(s)$ with
+$\eta(-g')$ bounded below by a positive constant there. We have $Z\to-g'(t)$ smoothly for
+$z$ near $-2R$, and $|Z|$ is bounded below. In the equation
+for $\dd t/\dd z$ the terms $D/Z+\Omega+\eps J/Z$ are bounded with
+two state and parameter derivatives. Their integrated norms on
+$|z+2R|\le h$ are $O(h)$. Set $v=(z+2R)/d$. After rescaling,
+the remaining term is
+\[
+                    -\frac{\eps S_R(t)}{2K Z(1+v^2)}.
+\]
+As before, its $C^2$ norm is bounded by $C/(1+v^2)$. With zero
+extension past $|v|=h/d$, the limiting equation in the norm of
+Lemma~\ref{lem:exit} is
+\begin{equation}\label{eq:turnflow}
+                   \frac{\dd t}{\dd v}=
+               \frac{\eps S_R(t)}{2K g'(t)(1+v^2)} .
+\end{equation}
+Its right-hand side in the $\tau$ variable is smooth. Apply
+Lemma~\ref{lem:exit} with $V_d=h/d$ and $\mathcal X_1=I_*$ strictly
+inside $\mathcal X_0$ about $a_*$. Here $q=t$ at both boundaries. For
+$a\in I_*$ the limiting exit equals $a$ at zero perturbation.
+Differentiating there gives
+\[
+       g'(a)\partial_\eps p_{-2R}(a,0)
+                  =\frac{\eta\pi}{2K} S_R(a).
+\]
+Since $\eta=-\sgn g'(a)$, this gives the second line
+of~\eqref{eq:twochanges}. In both strips the direction of travel
+agrees with the sign of $Z$. Each graph for $d>0$ is an arc of
+the field in positive time, recovered by integrating $\dd z/Z$.
+This proves Proposition~\ref{prop:pass}.
+
+\section{The first return and the choice of parameters}\label{sec:return}
+
+Use $s=F|_\Sigma$ as in~\eqref{eq:section}. For large fixed $R$,
+define a map $\Pi_{R,0}(s,\eps)$ as follows. Follow the reference
+flow from $\Sigma$. At each successive hit $(a,z_0)$ of the two
+lines, replace $a$ by $p_{z_0}(a,\eps)$ and continue along the
+reference flow from the new point. Record the energy at the next
+hit of $\Sigma$. The subscript $0$ refers to this composition,
+without assigning a vector field to $d=0$.
+
+\begin{proposition}\label{prop:return}
+For all sufficiently large fixed $R$ there is an $\eps_0>0$ such
+that $\Pi_{R,0}$ is well defined and $C^2$ on a neighborhood of
+$\I\times[-\eps_0,\eps_0]$. For all sufficiently small $d>0$ the
+first return $\Pi_{R,d}$ of~\eqref{eq:rat} on this compact set
+exists and converges to $\Pi_{R,0}$ in $C^1$. Moreover,
+\begin{align}
+ \Pi_{R,0}(s,0)&=s,\notag\\
+ \partial_\eps\Pi_{R,0}(s,0)
+  &=\frac{\pi}{K}\big[\M(s)+P(s)-P_R(s)\big].\label{eq:variation}
+\end{align}
+All the returning arcs for $d>0$ lie in the interior of $\A$.
+\end{proposition}
+
+\begin{proof}
+For a fixed $s\in\I$, the reference circuit has $3m-2$ crossings
+at $z=0$, two at $z=-2R$, and a single return to $\Sigma$.
+Every crossing is transverse. In a small box about each horizontal
+crossing take sections at fixed heights $z=z_0\pm h_0$ on opposite
+sides of the line. We may take disjoint boxes in which $-g'(t)$ is
+bounded away from zero. The compact arcs between boxes, divided
+at $\Sigma$, stay away from the two lines. At $\eps=0$ the limiting
+passages are identities. Thus the successive reference arcs and
+the inserted maps compose on a neighborhood of $(s,0)$, in the
+same order, by smooth dependence of transverse hitting maps. The
+composition is $C^2$.
+
+For positive width, in the portions $h\le |z-z_0|\le h_0$ of each
+box the equations for $\dd t/\dd z$ converge to the reference
+equation, uniformly with one $(t,\eps)$ derivative. For $z_0=0$,
+the difference from $D/(-g')$ is bounded in this norm by
+\begin{equation}\label{eq:tail}
+       C\left(\frac{d^2}{|z|^2}+\frac{\rho^2}{|z|^3}
+                 +\frac{\mu}{|z|^2}+d\right).
+\end{equation}
+Indeed $Z+g'=d^2(W+g')/(z^2+d^2)$, so $|Z|$ stays bounded
+below, and the other bounds follow term by term from
+\eqref{eq:coeff}. For $z_0=-2R$ the term involving $B$ is
+$O(d/h^2)$ and the other terms converge smoothly. These bounds
+tend to zero since $h=d^{1/4}$. Hence the maps between fixed
+sections and strip boundaries converge in $C^1$ to the
+corresponding reference maps ending or starting at $z=z_0$.
+
+Between the two strip boundaries apply
+Proposition~\ref{prop:pass}. At $z_0=0$ the graph may leave the
+box in the horizontal direction. Only its endpoints need to be
+in the box, and they are there for small $|\eps|$ and $d$.
+Throughout the excursion $|t|<1$ and $|z|\le h$, so it lies in
+the interior of $\A$. The passages at the turns remain near the
+turns, by the integrated bound in Lemma~\ref{lem:exit}. On the
+intervening compact arcs ordinary smooth dependence gives $C^1$
+convergence of hitting maps and keeps the arcs in the interior
+of $\A$. Shrinking the neighborhood of $(s,0)$ if needed, one
+can compose all the maps for small $d>0$.
+
+This composition is a \emph{first} return. The central strip lies
+above the ray, and the turn passages have $|t|>1$. Away from
+departure and arrival the remaining reference arcs avoid the
+closed ray by a positive distance. Near both ends $\dot t<0$
+persists in a flow box. Thus no earlier hit occurs. A finite
+cover of $\I$ yields common bounds on $|\eps|$ and $d$ and the
+asserted convergence.
+
+In energy coordinates each reference transition is the identity.
+At $\eps=0$ the same holds for all the inserted maps, so the
+parameter derivative of their composition is the sum of their
+parameter derivatives there. The real crossings contribute
+$(\pi/K)\sum_{g(a)=s,\,a\in\R} f(a)$ by~\eqref{eq:twochanges}.
+The turns contribute $-(\pi/K)P_R(s)$ since
+$\sgn g'(\alpha_\pm)=\pm1$. This proves~\eqref{eq:variation}.
+\end{proof}
+
+\subsection{Simultaneous persistence of the fixed points}\label{sec:points}
+
+Choose $K-1$ simple zeros of $\M$ inside each $I_i$. As in
+Proposition~\ref{prop:branches}, enclose them in disjoint compact
+subintervals where $\M'$ is nonzero and $\M$ has opposite signs
+at the two ends. For $\eps\ne0$ let
+\[
+      \Phi_{R,d,\eps}(s)=\frac{K}{\pi\eps}
+                              \big(\Pi_{R,d}(s,\eps)-s\big).
+\]
+We claim that $\Phi_{R,d,\eps}$ can be made arbitrarily close to
+$\M$ in $C^1(\I)$ with one set of parameters.
+
+First choose $R$ large so that $P_R$ is close to $P$ by
+Lemma~\ref{lem:turns}. For this $R$,
+\[
+  \Phi_{R,0,\eps}(s)
+     =\frac K\pi\int_0^1\partial_\eps\Pi_{R,0}(s,v\eps)\,\dd v
+          \longrightarrow \M(s)+P(s)-P_R(s)
+\]
+in $C^1(\I)$ as $\eps\to0$, by Proposition~\ref{prop:return}.
+Fix a sufficiently small $\eps>0$. Finally
+$\Phi_{R,d,\eps}\to\Phi_{R,0,\eps}$ in $C^1(\I)$ as $d\downarrow0$,
+by the same proposition. This proves the claim. In particular the
+errors in the last two approximations may be taken small compared
+with every one of the scales $e_i r_i^K$ in~\eqref{eq:profile}.
+No estimate uniform in $b$ is needed.
+
+With these choices there is a simple fixed point of $\Pi_{R,d}$
+in every selected interval. We can also require
+$\partial_s\Pi_{R,d}>1/2$ there, because
+$\partial_s\Pi_{R,0}(s,0)=1$. At a simple fixed point the derivative
+differs from $1$, so the corresponding periodic orbit is hyperbolic.
+It is isolated among periodic orbits. Indeed any orbit confined to
+a sufficiently small tubular neighborhood makes successive crossings
+of a local section, and an increasing map of an interval has no
+periodic points other than fixed points. Here the fixed point is
+locally unique. Since the circuit is a first return, the periodic
+image has just one point on $\Sigma$. Distinct fixed points therefore
+give distinct cycles.
+
+\subsection{Nesting and the return between cycles}\label{sec:nesting}
+
+Nesting follows from the single transverse intersection. Indeed each
+periodic image is a Jordan curve. Moving up $\Sigma$ from below
+the curve, one enters its bounded complementary component at the
+unique intersection and stays there up to the end of the open ray.
+Two distinct periodic images are disjoint by uniqueness of solutions.
+Hence if the intersection of $C_2$ lies above that of $C_1$, the
+whole of $C_2$ lies inside $C_1$. So does its bounded complementary
+component, since the closure of the exterior of $C_1$ is connected,
+unbounded and disjoint from $C_2$.
+
+The fixed points suffice for the lower bound on $H(n)$. To
+establish the assertion about the whole segment in
+Theorem~\ref{thm:main}, we must also show that they belong to
+one connected domain of the first-return map. The gaps between
+the intervals $I_i$ may contain critical values
+of $g$. There we cannot use the transverse crossings of $z=0$
+from Proposition~\ref{prop:return}. Instead we follow two arcs from
+the lower ray, one forward and one backward in time, and match them
+on the upper ray $\Sigma^+=\{(0,z):z>-2R\}$.
+
+\begin{proposition}\label{prop:gaps}
+For all sufficiently large $R$, let $[x_-,x_+]$ be the smallest
+closed interval containing the ordinates on $\Sigma$ of energies
+in $\I$. For all sufficiently small positive $\eps,d$ the field
+\eqref{eq:rat} has a real analytic first-return map at every ordinate in
+$[x_-,x_+]$. The open arc before each return avoids the closed ray
+$\overline\Sigma$.
+\end{proposition}
+
+\begin{proof}
+Choose constants
+\[
+ h_g>2\big(m+\max_{|t|\le1}|g(t)|\big),\qquad
+ k_g>2\max_{|t|\le1}|g'(t)|
+\]
+and take $R>h_g+k_g$ sufficiently large. For any energy
+$s\in[\min\I,\max\I]$, the upper reference arc at $t=\pm1$ has
+$|z|\le2|s-g(t)|<h_g$ by~\eqref{eq:F}. Also $g(t)>\max\I$ for
+$|t|\ge1$, since $g$ tends to $+\infty$ and every real root at
+energy $\max\I$ lies in $(-1,1)$.
+
+\emph{Outer arcs.}
+From $\Sigma$ to the upper arc at $t=-1$ the only passage through
+either horizontal line is at the left turn. From the upper arc at
+$t=1$ to $\Sigma$ it is at the right turn. The turn calculation in
+Section~\ref{sec:pass} uses only $g'\ne0$ at the turn. Thus, as in
+the proof of Proposition~\ref{prop:return}, both transitions exist
+locally and tend to the identity in energy as $(\eps,d)\to(0,0)$.
+On the right let $\mathcal E_{\eps,d}$ take the energy on $t=1$ to
+the arrival energy on $\Sigma$. For each $s$ choose $\beta>0$
+small enough that the transition exists on $[s-\beta,s+\beta]$.
+For all small $\eps,d>0$,
+\[
+       \mathcal E_{\eps,d}(s-\beta)<s-\beta/2,\qquad
+       \mathcal E_{\eps,d}(s+\beta)>s+\beta/2 .
+\]
+Every terminal energy between $s-\beta/2$ and $s+\beta/2$
+is attained, by continuity. Starting there and reversing time
+therefore leads to $t=1$ with $|z|<h_g$ after shrinking $\beta$.
+Both outer arcs stay strictly on their respective sides of $t=0$
+except on $\Sigma$, by closeness off the turn strips, the bound
+on excursions in those strips and transversality at $\Sigma$.
+A finite cover now gives a fixed open interval containing
+$[x_-,x_+]$ on which both routes from $\Sigma$ exist for all small
+$\eps,d>0$. Going forward on the left and backward on the right
+they reach $t=-1$ and $t=1$, respectively, with $|z|<h_g$.
+
+\emph{Passage to the upper ray.}
+For $\delta=\pm1$ consider the trapezoid
+\[
+ -1\le\delta t\le0,\qquad |z|\le h_g+k_g(1+\delta t).
+\]
+Follow $\delta$ times the field, starting on $t=-\delta$.
+In both trapezoids $D>1/2$, $J\ge0$ and $B=O(d)$ uniformly, so
+\begin{equation}\label{eq:drift}
+                  \dot t-\Omega\dot z=D+\eps J-\eps B>0 ,
+\end{equation}
+where dots still denote the original field. On the sloping sides
+$|\dot z|<k_g\dot t$ by convergence to~\eqref{eq:ref} away from both
+horizontal lines. Thus the oriented field points inward there. Since
+$\Omega=0$ at $t=0,\pm1$, it points inward at $t=-\delta$ and outward
+at $t=0$.
+
+To prove exit in finite time, we need to allow for reversals of
+$\dot t$ in the interior. Fix $\eps,d$ and put
+\[
+ \psi=t(1-t^2),\qquad p_\rho=(c-2)t^2+\rho,\qquad
+ \Lambda=(1-u)p_\rho+cu,\qquad \sigma_\rho=\psi'+c-p_\rho .
+\]
+Then $\Lambda\ge\min(\rho,c)>0$ and $\Lambda \Omega=\psi u_z$. We seek a positive integrating
+factor $Q(t)$ for the form $\Lambda(\dd t-\Omega\,\dd z)$, which is positive
+along the flow by~\eqref{eq:drift}. Exactness would require
+$(Q\psi)'=Q(p_\rho-c)$, or $Q'/Q=-\sigma_\rho/\psi$ away from the zeros of
+$\psi$. To regularize this equation, for $\vartheta>0$ set
+$\varphi=\vartheta/(\psi^2+\vartheta)$ and take $Q(t)>0$ with
+$Q'/Q=-\sigma_\rho\psi/(\psi^2+\vartheta)$. Define
+\[
+ \mathcal T(t,z)=\int_0^t Q(v)\big[p_\rho(v)+\varphi(v)(\sigma_\rho(v)^2+1)\big]\,\dd v
+                                  -Q(t)\psi(t)u(z) .
+\]
+Differentiation gives
+\begin{equation}\label{eq:clock}
+ \frac{\dot{\mathcal T}}{Q}=\Lambda(\dot t-\Omega\dot z)+\varphi(\sigma_\rho^2+1-\sigma_\rho u)\dot t .
+\end{equation}
+The first term has a positive minimum by~\eqref{eq:drift}.
+Since $0\le u<1$, we have $\sigma_\rho^2+1-\sigma_\rho u>0$. Near the zeros of
+$\psi$, $\dot t>0$. On the rest of the two trapezoids $\varphi$ tends
+uniformly to zero as $\vartheta\downarrow0$. Fixing $\vartheta$ small enough
+therefore bounds $\dot{\mathcal T}$ below by a positive constant. Along the
+oriented field the same bound holds for the rate of change of
+$\delta\mathcal T$. A solution remaining in the compact trapezoid could
+be continued indefinitely, whereas $\delta\mathcal T$ is bounded there.
+Consequently the arc exits at $t=0$, on $\Sigma^+$.
+
+\emph{Matching the arcs.}
+Let $f_-(x),f_+(x)$ be the upper ordinates reached from lower
+ordinate $x$ on the left and right, respectively. Both maps are
+continuous by transversality and injective by uniqueness, since
+the open arcs avoid $t=0$. On that line $\dot t=D$ exactly, as
+$\Omega,J,S_R$ vanish there. Thus every crossing of $\Sigma^+$ is
+from left to right in forward time.
+
+The two endpoint returns $x_-\mapsto x_-'$ and $x_+\mapsto x_+'$
+exist by Proposition~\ref{prop:return}. Each arc starts to the left
+and arrives from the right of $t=0$. In between it avoids
+$\overline\Sigma$ by the proof of that proposition. Thus it crosses
+$\Sigma^+$, and does so exactly once because all upper crossings
+have the same direction. Also $x_-'\to x_-$ and $x_+'\to x_+$ as $(\eps,d)\to(0,0)$,
+so $f_+$ is defined between $x_-'$ and $x_+'$. By uniqueness,
+\[
+                 f_-(x_-)=f_+(x_-'),\qquad f_-(x_+)=f_+(x_+').
+\]
+For $x_-\le x\le x_+$, strict monotonicity puts $f_-(x)$ between
+these two values. The intermediate value theorem gives $y$ with
+$f_+(y)=f_-(x)$. Joining the arcs gives a first return from $x$
+to $y$ with no intervening hit of $\overline\Sigma$. The field
+is real analytic at positive width. Transverse arrival gives a
+real analytic hitting time by the implicit function theorem, and
+the arc's avoidance of the closed ray away from departure and
+arrival makes the nearby hits first returns.
+\end{proof}
+
+These requirements on $R,\eps,d$ are compatible with the successive
+choices in Section~\ref{sec:points}. For fixed positive parameters,
+each return persists for nearby initial ordinates and small $C^1$
+perturbations of the field on a compact neighborhood of its arc.
+Indeed the middle of the arc stays away from $\overline\Sigma$,
+and transverse flow boxes control departure and arrival. A finite
+cover of $[x_-,x_+]$ gives persistence on the whole interval.
+For analytic perturbations the resulting map is again real
+analytic there. The simple fixed points persist in the interior with positive
+multipliers different from one. Their single transverse intersections
+again imply nesting.
+
+\section{Polynomial degree and completion of the proof}\label{sec:degree}
+
+\subsection{Clearing denominators}
+Fix $R,\eps,d$ as in Section~\ref{sec:return}. Write
+\[
+             E(t)=\prod_{j=1}^m(t^2+p_j^2),\qquad g'=U_g/E^2 .
+\]
+Since $gE$ has degree $3m$, $\deg U_g\le5m-1$. Multiply both
+components of~\eqref{eq:rat} by
+\begin{align*}
+ \D={}& E^2(z^2+d^2)(z^2+\rho^2)
+              \big(cz^2+(c-2)\rho^2 t^2+\rho^3\big)\\
+     &{}\cdot (z^2+\mu^2W^2+\mu^4)\big((z+2R)^2+d^2\big).
+\end{align*}
+This factor is strictly positive. The resulting polynomial field
+$(U_1,U_2)$ has the same oriented orbits and return maps.
+
+Give $t$ weight $1$ and $z$ weight $m$. Write $\wdeg$ for
+the largest weight $a+mk$ among monomials $t^a z^k$ with nonzero
+coefficient. Table~\ref{tab:weight} gives bounds before cancellation,
+using denominator $E^2(z^2+d^2)$ for $Z$.
+\par
+\begin{table}[htb]
+\centering\caption{Weighted degree bounds for the five terms of the rational field.}
+\label{tab:weight}\smallskip
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Weighted degree & $D$ & $Z$ & $\Omega$ & $J$ & $B$\\
+\midrule
+Numerator   & $m$ & $10m$ & $m+3$ & $12m+2$ & $2m+3$\\
+Denominator & $0$ & $6m$  & $4m$  & $12m$   & $2m$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Indeed the numerator of $Z$ is $-z^2U_g+d^2WE^2$, and
+$\deg W\le6m$, $\deg S_R\le2m+3$. For each term of
+$U_1=\D(D+Z\Omega+\eps J-\eps B)$ add the weights of its
+numerators and of the unused denominator factors. This gives,
+in order, $25m$, $25m+3$, $24m+2$ and $24m+3$. For $U_2=\D Z$
+the bound is $10m+4m+12m+2m$. Thus
+\begin{equation}\label{eq:degrees}
+            \wdeg U_1\le25m+3,\qquad \wdeg U_2\le28m .
+\end{equation}
+
+\subsection{Approximation after a shear}
+In Lundberg's substitution on sheared circles~\cite[Lemma~6]{Lundberg},
+one replaces powers of the first coordinate by a mixed monomial
+and uses at most one factor of the transverse coordinate. We
+allow arbitrary powers of that coordinate, apply the replacement
+to both components, and then multiply by the Jacobian of the shear. Use the global diffeomorphism
+\begin{equation}\label{eq:shear}
+             x=t,\qquad y=t^b+\kappa z,\qquad \kappa>0 .
+\end{equation}
+For a polynomial $U_j$ form $\widehat U_j$ by linear extension
+of the rule
+\begin{equation}\label{eq:lift}
+   t^{bq+r}z^k \ \longmapsto\
+      x^r y^q\left(\frac{y-x^b}{\kappa}\right)^k,\qquad 0\le r<b.
+\end{equation}
+In $(x,y)$ take the field
+\begin{equation}\label{eq:physical}
+        \dot x=\widehat U_1,\qquad
+        \dot y=b x^{b-1}\widehat U_1+\kappa\widehat U_2 .
+\end{equation}
+On pulling the field back by~\eqref{eq:shear}, the term
+$b x^{b-1}\widehat U_1$ cancels. The two components in $(t,z)$
+are precisely $\widehat U_j(t,t^b+\kappa z)$. Each substituted
+monomial pulls back to $t^r(t^b+\kappa z)^q z^k$, which tends
+to $t^{bq+r}z^k$ in $C^1$ on every compact set as $\kappa\to0$.
+This gives $C^1$ convergence of the pulled-back field to $(U_1,U_2)$
+on the compact neighborhoods used in Section~\ref{sec:nesting}.
+
+For $w=bq+r+b^2k$, the total degree on the right of~\eqref{eq:lift}
+is at most
+\[
+                 r+q+bk\le b-1+\lfloor w/b\rfloor .
+\]
+By~\eqref{eq:degrees} and $25m+3\le26m$ since $m=b^2\ge4$,
+\[
+        \deg\widehat U_1\le27b-1,\qquad
+        \deg\widehat U_2\le29b-1 .
+\]
+The degree of~\eqref{eq:physical} is therefore at most
+$\max\{28b-2,29b-1\}=29b-1$. The larger bound comes from
+$28m$ for the vertical component and the remainder of size at most
+$b-1$ in the substitution. Of this $28m$, the denominator of $J$
+alone costs $12m$ through $W^2$. The rounding to $26m$ affects
+only the smaller bound.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Given $n\ge58$, take $b=2\lfloor n/58\rfloor$. Then $b\ge2$
+is even and $29b-1<n$. Add $\kappa^2 x^n$ to the second
+component of~\eqref{eq:physical}. The field now has degree
+exactly $n$. The only change after pullback is the term
+$\kappa t^n$ in the vertical component, which tends to zero
+in $C^1$ on compact sets for fixed $n$.
+
+By Section~\ref{sec:nesting}, for one sufficiently small $\kappa>0$
+the pulled-back field has at least $(m-1)(K-1)$ nested hyperbolic
+cycles and the stated return property. The diffeomorphism
+\eqref{eq:shear} preserves nesting and takes $\Sigma$ to
+$\{(0,y):y<-2\kappa R\}$. The return maps are conjugate by
+the section coordinate change, so their multipliers at fixed
+points agree.
+
+By~\eqref{eq:mk}, the count is $(m-1)(K-1)=b^6-b^4=N(n)$.
+Writing $v_n=n/29$, we have $0\le v_n-b<2$ and
+\[
+  0\le v_n^6-N(n)=(v_n-b)\sum_{j=0}^5 v_n^{5-j} b^j+b^4
+                        \le12v_n^5+v_n^4\le13v_n^5 .
+\]
+This proves both conclusions of~\eqref{eq:asymp} since
+$H(n)\ge N(n)$.
+\end{proof}
+
+The same proof without the added monomial gives at least
+$(b^2-1)b^4$ nested hyperbolic cycles in degree at most $29b-1$
+for every even $b\ge2$. The construction is existential in its
+parameters. In particular it gives no estimate on the size of
+the coefficients needed as $b$ grows.
+
+\section{Degree constraints and further questions}\label{sec:limits}
+
+\subsection{Balancing the degrees}\label{sec:balance}
+
+The power $K$ gives order $mK$ zeros with trace degree of order
+$K/m$. Thus $K$ can grow quadratically in $m$ at linear cost
+in trace degree. For each nonzero polynomial $U$,
+substitution~\eqref{eq:lift} gives
+\[
+    \deg\widehat U\le b-1+\lfloor(\deg_t U)/b\rfloor+b\deg_z U .
+\]
+This explains the weights $1,b^2$. If $\deg_t U=O(m)$ and
+$\deg_z U$ is bounded, then $\deg\widehat U=O(b+m/b)$.
+Taking $b$ of order $\sqrt m$ balances the two terms.
+
+\begin{proposition}\label{prop:balance}
+Let $b\ge1$ and even $m\ge2$ be independent integers. Take odd
+$K\ge2m$, the function $g$ of~\eqref{eq:g}, and
+$S_R(t)=tP_K(Q_R(t))/T_R$ as in Lemma~\ref{lem:turns}.
+Use the degree-$6m$ polynomial $W$ of Section~\ref{sec:branches},
+the same clearing factor $\D$ and substitution~\eqref{eq:lift},
+with positive parameters. If the resulting field has degree at most
+$n$, then
+\[
+           (m-1)(K-1)<\frac{n^6}{16\cdot66^3}.
+\]
+For an arbitrary real polynomial $W$ the bound $n^6/66^3$ holds.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:exact-trace},
+$D_P=\deg P_K=1+\lfloor K/m\rfloor$. We use two restrictions
+on the horizontal component.
+First, the coefficient of $x^{11b}$ in $\widehat U_1(x,0)$ is
+\[
+    (-1/\kappa)^{11}[z^{11}]U_1(0,z)
+                  =(-1/\kappa)^{11}\frac{cE(0)^2}{2R}\ne0 .
+\]
+Indeed only monomials $t^r z^k$ with $0\le r<b$ survive at
+$y=0$, and $r+bk=11b$ requires $r=0,\ k=11$.
+At $t=0$ the horizontal component is $\D D$. Thus $11b\le n$.
+
+Second, $\widehat U_1(t,t^b)=U_1(t,0)$ has degree at most $bn$.
+On $z=0$ the factors $E^2$ and $(c-2)\rho^2t^2+\rho^3$ in
+$\D$ contribute degree $4m+2$. The factor $\mu^2 W^2+\mu^4$
+contributes another $12m$ for the chosen $W$. Here $\Omega=0$,
+$J=O(t^2)$ as $|t|\to\infty$, and $B$ is a nonzero constant
+multiple of $S_R$, of degree $2D_P+1$. Thus $-\eps B$ gives
+the leading growth. Combining both restrictions gives
+\[
+              16m+2D_P+3\le bn\le n^2/11 .
+\]
+The arithmetic--geometric mean inequality applied to $4m,4m,D_P$
+gives $16m^2D_P<(n^2/66)^3$. For arbitrary $W$ omit the
+contribution $12m$ and apply the inequality to $m,m,D_P$.
+In both cases $(m-1)(K-1)\le m^2D_P$.
+\end{proof}
+
+The sharper bound is $29^6/(16\cdot66^3)\simeq129$ times the
+leading term in~\eqref{eq:asymp}. Both bounds concern only the
+prescribed count. How much can one improve the coefficient by
+balancing the degrees? Could a lower-degree approximation to the
+trace on the selected intervals, or a different flow realizing the
+power, improve the exponent?
+
+\subsection{Comparison with one moving residue}\label{sec:residue}
+
+Lu~\cite[Theorem~1.2]{Residue} gives two-sided quartic bounds
+for the maximal zero count in a class of first variations
+represented by one moving residue, for sufficiently large degree
+$D$. The upper bound holds for every $D\ge1$, even for removable
+marked points~\cite[Proposition~2.1]{Residue}.
+
+In \cite[Definition~1.1]{Residue} a fixed analytic family of fields
+of degree at most $D$ starts from a connected period annulus with
+a polynomial first integral $H_0$ of degree at most $D+1$.
+
+Fix a compact interval of positive length in the interior of
+the energy range. On a connected open
+neighborhood of that interval the first variation must be
+nontrivial and have, in our notation, the exact form
+\[
+   u_0(s)\bigg[\Rea\bigg(\gamma
+   \operatorname*{Res}_{z(s)}
+    \left.\frac{P_0\,\dd x+Q_0\,\dd y}{S_0}\right|_{H_0=s}
+                      \bigg)-c_0\bigg].
+\]
+Here $u_0$ is positive and real analytic, $\gamma\in\C\setminus\{0\}$
+and $c_0\in\R$ are constants, and $z(s)\in\C^2$ is an analytic
+choice of a transverse intersection of $S_0=0$ with $H_0=s$.
+The marked point can be nonreal. The fixed complex polynomials
+$P_0,Q_0,S_0$ have physical total degrees at most $D$,
+with $\deg S_0\ge1$. Lu calls the representation genuine when
+the residue is nowhere zero on the neighborhood.
+Under these hypotheses the first variation has at most $4D^3(D+1)$
+zeros on the compact interval, counted with multiplicity.
+
+Equation~\eqref{eq:idea} gives no such identity for the first
+variation of the polynomial field. At zero width there is only
+a composition of limiting maps. Its first variation still has
+a correction error $P-P_R$ in~\eqref{eq:variation}. At positive
+width the return at zero perturbation need not be the identity.
+We approximate $\M$ on disjoint intervals by a scaled displacement.
+Thus the exact representation required by Definition~1.1 is
+absent from the argument.
+
+For the auxiliary calculation we use Lu's argument for a
+rational inverse branch~\cite[\S4, discussion after Lemma~4.1]{Residue}.
+The rational function $f=g't^{K+1}$ has
+$2m$ double poles and a pole of order $K+m$ at infinity, hence
+degree $K+5m$. Clear denominators in
+\begin{equation}\label{eq:pair-equations}
+                     g(w)=g(v),\qquad f(w)+f(v)=0 .
+\end{equation}
+The resulting equations have bidegrees $(3m,3m)$ and
+$(K+5m,K+5m)$. On $\mathbb P^1\times\mathbb P^1$, discarding
+points on common curve components, there are at most
+\begin{equation}\label{eq:pair-bound}
+                         6m(K+5m)
+\end{equation}
+distinct intersections. This includes nontransverse intersections
+and points at infinity. At a simple zero in~\eqref{eq:idea}
+we have $v=\bar w$. The first equation defines a smooth local
+curve parametrized by the common energy, since $g'$ is nonzero
+on both branches. Along this curve the second equation has
+nonzero derivative. Thus the intersection is transverse and
+counted by~\eqref{eq:pair-bound}, which is of order $b^6$.
+
+We give a dimension proof of~\eqref{eq:pair-bound}. Any finite set
+of the indicated intersections fits in a product of affine
+charts. Linear changes of homogeneous coordinates preserve the
+two degree bounds. Divide out the common factors in this chart
+and call the coprime polynomials $\Phi_1,\Phi_2$. Write
+$\mathbf d=(d_1,d_2)$ and $\mathbf e=(e_1,e_2)$ for their respective
+bidegrees. For $\mathbf k=(k_1,k_2)$ with nonnegative integer entries
+let $V_{\mathbf k}$ consist of polynomials of coordinate degrees at
+most $k_1,k_2$, so $\dim V_{\mathbf k}=(k_1+1)(k_2+1)$.
+By coprimality the map
+\[
+ V_{\mathbf k+\mathbf e}\oplus V_{\mathbf k+\mathbf d}
+ \longrightarrow V_{\mathbf k+\mathbf d+\mathbf e},\qquad
+ (T_1,T_2)\longmapsto \Phi_1 T_1+\Phi_2 T_2
+\]
+has kernel $\{(-\Phi_2 T,\Phi_1 T):T\in V_{\mathbf k}\}$.
+Its image therefore has codimension $d_1 e_2+d_2 e_1\le6m(K+5m)$.
+The image vanishes on the chosen set. For large $k_1,k_2$,
+evaluation on that set is onto by interpolation, giving the bound.
+These bidegrees govern the auxiliary equations. The physical
+degree is bounded separately in Section~\ref{sec:degree}.
+
+\subsection{Equilibria}\label{sec:eqpts}
+
+\begin{proposition}\label{prop:eqpts}
+With the parameters of Theorem~\ref{thm:main}, the degree-$n$
+field of Section~\ref{sec:degree} can be chosen so that at least
+$3b^2-3$ distinct equilibria lie inside every counted cycle and
+there are at most $n(27b-1)$ equilibria in the entire plane.
+\end{proposition}
+
+\begin{proof}
+Fix $s\in\I$ and order its real preimages as
+$-1<a_1<\cdots<a_{3m-2}<1$. The signs of $g'(a_j)$ alternate
+because these are consecutive simple roots of $g-s$.
+For large $R$ the box $|t|\le1$, $|z+2R|\le1$ lies in $F<-M$.
+Consider the rectangles cut out of it by $a_j\le t\le a_{j+1}$.
+On the vertical sides the velocity $Z$ has the strict sign
+of $-g'$ by the sign of $W$. On the top and bottom,
+as $d\downarrow0$ at fixed $\eps,R$, the horizontal velocity
+converges uniformly to $1/(2R)$ and $-1/(2R)$, respectively.
+Clearing denominators preserves the opposite signs on each
+pair of sides. Once $d$ is fixed, the pullback of the degree-$n$
+field preserves them for small $\kappa$. Applying the
+Poincar\'e--Miranda theorem to the vertical and horizontal
+velocities in that order gives a zero inside each rectangle.
+
+The counted orbits stay in the interior of $\A$ by
+Proposition~\ref{prop:return} and persistence under pullback.
+Each meets $\Sigma$ below $-2R-1$, so $(0,-2R-1/2)$ lies inside
+each orbit. The whole box does too, by connectedness and
+disjointness from $\A$. The shear preserves this inclusion.
+
+For the upper bound, put $D_1=27b-1$, $L=nD_1$ and
+$\tau=1/\kappa$. In~\eqref{eq:physical} with the added
+$\kappa^2x^n$ term, set $\dot x=0$ and divide $\dot y$ by
+$\kappa^2$. The equilibrium equations become
+\[
+       A_\tau=\widehat U_1=0,\qquad B_\tau=x^n+\tau\widehat U_2=0 .
+\]
+The coefficients are polynomials in $\tau$ by~\eqref{eq:lift}.
+The degrees in $(x,y)$ are at most $D_1$ and $n$.
+Specializing to $\tau=0$ gives $B_0=x^n$ and, since $S_R(0)=0$,
+$A_0(0,0)=U_1(0,0)=\D(0,0)>0$.
+
+In the space of polynomials of degree at most $L$, take one
+column per monomial $x^iy^j$ with $i+j\le L$,
+\[
+ \begin{cases}
+   B_\tau x^{i-n}y^j, & i\ge n,\\
+   A_\tau x^iy^j,     & i<n,\quad i+j\le L-D_1,\\
+   x^iy^j,            & i<n,\quad i+j>L-D_1 .
+ \end{cases}
+\]
+Ordered by total degree, their coefficient matrix is triangular
+at $\tau=0$ with diagonal entries $1$ or $A_0(0,0)$.
+Its determinant is a nonzero polynomial in $\tau$, so these
+columns form a basis for all sufficiently small $\kappa>0$.
+Only the last group can be nonzero at equilibria. It has at
+most $nD_1=L$ members, indexed by $i$ and $L-i-j$.
+Yet evaluation at any $L+1$ distinct points has rank $L+1$.
+Indeed, a product of $L$ affine linear factors can separate
+each point from all the others. This proves the upper bound.
+\end{proof}
+
+Since $29b\le n<58b$, both bounds have order $n^2$.
+Whether sixth-power growth in one nest is possible with a
+single equilibrium remains open.
+
+\section*{Supplementary material}
+\phantomsection\addcontentsline{toc}{section}{Supplementary material}
+The Lean~4.19.0 supplement proves Theorem~\ref{thm:main},
+Lemma~\ref{lem:exact-trace}, Propositions~\ref{prop:balance}
+and~\ref{prop:eqpts}, and the intersection bound~\eqref{eq:pair-bound}.
+Appendix~\ref{app:lean} describes the statements and verification.
+The project guide lists the code adapted from earlier projects,
+including~\cite{Nests}. The supplement's software is available
+under the Zero-Clause BSD license (0BSD).
+
+\par\smallskip\noindent\textit{Use of artificial intelligence.}
+AI tools including OpenAI Codex assisted with the mathematical
+argument, formalization, verification and exposition.
+Responsibility for the mathematics and its presentation rests
+with the authors.
+
+\clearpage
+\appendix
+\section{Formal statements and verification}\label{app:lean}
+The following listing gives the type of \identifier{nested\_trajectories}
+with the line numbers of \identifier{FullStatement.lean}. It uses
+only Mathlib definitions. Here \identifier{P} denotes the physical
+return map, and \identifier{r} lists the ordinates on the ray.
+\par\medskip
+\begingroup
+\newcommand{\leanline}[3]{\noindent\makebox[1.4em][r]{\textcolor{black!60}{#1}}%
+  \hspace{1em}\hspace*{#2\fontdimen2\font}#3\par}
+\fontencoding{T1}\ttfamily\fontsize{10pt}{11.55pt}\selectfont
+\setlength{\parindent}{0pt}
+\leanline{14}{0}{theorem nested\_trajectories (n : $\mathbb N$) (hn : 58 $\le$ n) :}
+\leanline{15}{4}{let b := 2 * (n / 58)}
+\leanline{16}{4}{let Index := Fin ((b\textasciicircum{}2 - 1) * b\textasciicircum{}4)}
+\leanline{17}{4}{let Plane := Fin 2 $\to$ $\mathbb R$}
+\leanline{18}{4}{let pt := fun y : $\mathbb R$ => (![0,y] : Plane)}
+\leanline{19}{4}{let inside := fun C : Set Plane =>}
+\leanline{20}{6}{\{x | x $\notin$ C $\wedge$ Bornology.IsBounded (connectedComponentIn C${}^{\rm c}$ x)\}}
+\leanline{21}{4}{$\exists$ V : Fin 2 $\to$ MvPolynomial (Fin 2) $\mathbb R$,}
+\leanline{22}{6}{($\forall$ j, (V j).totalDegree $\le$ n) $\wedge$ (V 1).totalDegree = n $\wedge$}
+\leanline{23}{6}{$\exists$ (cut : $\mathbb R$) (P : $\mathbb R$ $\to$ $\mathbb R$) ($\gamma$ : Index $\to$ $\mathbb R$ $\to$ Plane) (r : Index $\to$ $\mathbb R$),}
+\leanline{24}{8}{let C := fun i => range ($\gamma$ i)}
+\leanline{25}{8}{let v := fun (x : Plane) j => MvPolynomial.eval x (V j)}
+\leanline{26}{8}{let periodic := fun z : $\mathbb R$ $\to$ Plane =>}
+\leanline{27}{10}{($\forall$ t, HasDerivAt z (v (z t)) t) $\wedge$}
+\leanline{28}{10}{($\exists$ t, z t $\ne$ z 0) $\wedge$ ($\exists$ T : $\mathbb R$, 0 < T $\wedge$ $\forall$ t, z (t + T) = z t)}
+\leanline{29}{8}{let first := fun (x y T : $\mathbb R$) (z : $\mathbb R$ $\to$ Plane) =>}
+\leanline{30}{10}{x < cut $\wedge$ y < cut $\wedge$ v (pt x) 0 $\ne$ 0 $\wedge$ 0 < T $\wedge$}
+\leanline{31}{10}{z 0 = pt x $\wedge$ z T = pt y $\wedge$}
+\leanline{32}{10}{($\forall$ t $\in$ Icc 0 T, HasDerivAt z (v (z t)) t) $\wedge$}
+\leanline{33}{10}{($\forall$ t $\in$ Ioo 0 T, $\forall$ u < cut, z t $\ne$ pt u)}
+\leanline{34}{8}{Function.Injective C $\wedge$ Function.Injective r $\wedge$}
+\leanline{35}{8}{($\forall$ i, periodic ($\gamma$ i) $\wedge$}
+\leanline{36}{10}{($\exists$ U : Set Plane, IsOpen U $\wedge$ C i $\subseteq$ U $\wedge$}
+\leanline{37}{12}{$\forall$ z, periodic z $\to$ range z $\subseteq$ U $\to$ range z = C i) $\wedge$}
+\leanline{38}{10}{C i $\cap$ (pt {\char39}{\char39} Iio cut) = \{pt (r i)\} $\wedge$}
+\leanline{39}{10}{($\exists$ T z, first (r i) (r i) T z $\wedge$ z {\char39}{\char39} Icc 0 T = C i) $\wedge$}
+\leanline{40}{10}{P (r i) = r i $\wedge$ 0 < deriv P (r i) $\wedge$ deriv P (r i) $\ne$ 1 $\wedge$}
+\leanline{41}{10}{($\forall{}^{\rm f}$ y in $\mathcal N$ (r i), $\exists$ T z, first y (P y) T z)) $\wedge$}
+\leanline{42}{8}{($\exists$ x : Plane, $\forall$ i, x $\in$ inside (C i) $\wedge$}
+\leanline{43}{10}{connectedComponentIn (C i)${}^{\rm c}$ x = inside (C i)) $\wedge$}
+\leanline{44}{8}{($\forall$ i j, r i < r j $\to$ C j $\cup$ inside (C j) $\subseteq$ inside (C i)) $\wedge$}
+\leanline{45}{8}{($\forall$ i j y, r i $\le$ y $\to$ y $\le$ r j $\to$}
+\leanline{46}{10}{ContDiffAt $\mathbb R$ $\top$ P y $\wedge$ $\exists$ T z, first y (P y) T z)}
+\endgroup
+\medskip
+\noindent\textit{Lines 14--25.}
+Division on $\mathbb N$ gives the floor in $b$. The finite index
+set has $N(n)$ elements. Both components have degree at most
+$n$, the second exactly $n$. The set \identifier{inside} consists
+of points in bounded complementary components. The field, ray
+endpoint and return function are common to all indices.
+
+\noindent\textit{Lines 26--39.}
+A periodic trajectory solves the ODE globally and is nonconstant.
+A return has positive time and no earlier hit. Images and
+ordinates are distinct, each image is isolated among periodic
+images, and one circuit covers it with just one ray intersection.
+
+\noindent\textit{Lines 40--46.}
+Near each $r_i$, \identifier{P} agrees with the first return,
+so $P'(r_i)>0$ is the multiplier. It differs from one, giving
+hyperbolicity. A common point selects the unique bounded component.
+Each inner cycle and its interior lie in the outer interior.
+The last two lines give actual first returns and real analyticity
+at every intermediate ordinate, endpoints included. In this
+differentiability scale $\top$ is the analytic order. 
+
+\clearpage
+\noindent\textbf{The equilibrium statement.}
+The theorem \identifier{equilibria\_and\_trajectories}
+extends the statement on the preceding page by the three lines below.
+In \identifier{Extras/Trajectory.lean}, \identifier{v}
+is the velocity from line~25 of the listing and \identifier{C}
+is the same family of periodic images as in line~24.
+\par\medskip
+\begingroup
+\fontencoding{T1}\ttfamily\fontsize{10pt}{12pt}\selectfont
+\noindent
+\{x : Plane | v x = 0\}.encard $\le$ ($\uparrow$(n*(27*b-1)) : $\mathbb N_\infty$) $\wedge$\\
+$\exists$ q : Fin (3*b\textasciicircum{}2-3) $\to$ Plane, Function.Injective q $\wedge$\\
+\hspace*{2\fontdimen2\font}($\forall$ j, v (q j) = 0) $\wedge$ $\forall$ i j, q j $\in$ inside (C i)
+\par\endgroup
+\medskip
+The extended cardinality \identifier{encard} equals infinity on
+infinite sets. Thus the first conjunct implies finiteness in
+the whole real plane. The injection in the second gives one
+list of distinct equilibria shared by all the interiors. To
+preserve enclosure, the proof keeps the selected arcs disjoint
+from the box of Section~\ref{sec:eqpts}, first in the rational
+flow and then in the polynomial approximation.
+
+\par\medskip\noindent\textbf{Where to find the proofs.}
+Table~\ref{tab:lean} gives the principal declaration names in the
+namespace \identifier{Sextic}.
+\begin{table}[ht]
+\centering\caption{Statements in the Lean supplement.}
+\label{tab:lean}\smallskip
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Declaration\\
+\midrule
+Theorem~\ref{thm:main} & \identifier{theorem\_1\_1}\\
+Remark~\ref{rem:upper}, exact degrees & \identifier{pedregal\_thresholds}\\
+Table~\ref{tab:compare}, all four rows & \identifier{Benchmarks.table}\\
+Lemma~\ref{lem:exact-trace} & \identifier{lemma\_2\_2}\\
+Proposition~\ref{prop:balance}, both bounds & \identifier{proposition\_8\_1}\\
+Equations~\eqref{eq:pair-equations}--\eqref{eq:pair-bound} & \identifier{Residue.Projective.two\_equations}\\
+Simple zeros of~\eqref{eq:idea} & \identifier{Residue.selected\_transverse}\\
+All selected intervals & \identifier{Residue.selected\_windows}\\
+Proposition~\ref{prop:eqpts} & \identifier{proposition\_8\_2}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The trace proof uses Newton sums. In the coefficient formula of
+Lemma~\ref{lem:exact-trace} each $(1-L_jv)^{-1}$ can be
+replaced by $\sum_{a=0}^{m-1}(L_jv)^a$, since $r<m$.
+The formal calculation uses these finite polynomials.
+The two bounds in Proposition~\ref{prop:balance} are stated over
+the reals in \identifier{Balance.paired\_bound} for the choice of $W$
+in Section~\ref{sec:branches} and in \identifier{Balance.arbitrary\_bound}
+for general $W$.
+
+For the intersection bound, each projective coordinate is a
+complex number or the point at infinity. In a chart containing
+the point, no common factor of the two equations may vanish
+there. The proof shows that this test is independent of the chart.
+The bound counts distinct points. The theorem on the selected
+intervals constructs the conjugate pairs and the simple zeros
+together and identifies their intersections. The cited results
+of other authors, including Lu's theorem, are outside the
+scope of the verification.
+
+\par\medskip\noindent\textbf{Verification.}
+The supplement includes the sources, pinned library revisions,
+build instructions and kernel reports. Starting from an empty
+environment, Lean's kernel rechecked all $3\,228$ safe project
+declarations and their $50\,142$ library dependencies.
+This includes the results in Table~\ref{tab:lean} and both
+trajectory statements. The only axioms were \identifier{propext},
+\identifier{Classical.choice} and \identifier{Quot.sound}.
+The repeat build used new upstream checkouts and cached library
+binaries on the same machine. The guide distinguishes the earlier Lean~4.19.0 code used here
+from the later public project~\cite{Gerko}.
+
+\clearpage
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\small
+\setlength{\itemsep}{2pt}
+
+\bibitem{ACDP}
+M.~J. \'Alvarez, B.~Coll, P.~De Maesschalck and R.~Prohens,
+\href{https://doi.org/10.1016/j.jde.2019.09.057}{Asymptotic
+lower bounds on Hilbert numbers using canard cycles},
+\emph{J. Differential Equations} \textbf{268} (2020), 3370--3391.
+
+\bibitem{CCZ}
+X.~Cen, S.~Chen and C.~Zhang, A new construction for square estimate
+of the number of hyperbolic limit cycles in a single nest of planar
+polynomial vector fields, preprint (11 December 2026),
+\href{https://arxiv.org/abs/2612.19217v1}{arXiv:2612.19217v1}.
+
+\bibitem{CHJ}
+H.~Chen, H.~He and M.~Jia, Three configurations of twenty-five
+limit cycles in cubic systems, preprint (2026),
+\href{https://arxiv.org/abs/2612.15971v1}{arXiv:2612.15971v1}.
+
+\bibitem{CL}
+C.~J. Christopher and N.~G. Lloyd,
+\href{https://doi.org/10.1098/rspa.1995.0081}{Polynomial systems:
+a lower bound for the Hilbert numbers},
+\emph{Proc. Roy. Soc. London Ser.~A} \textbf{450} (1995), 219--224.
+
+\bibitem{DMT}
+P.~De Maesschalck and J.~Torregrosa,
+\href{https://doi.org/10.1016/j.jde.2025.113307}{Limit cycles and
+critical periods with non-hyperbolic slow-fast systems},
+\emph{J. Differential Equations} \textbf{433} (2025), 113307.
+
+\bibitem{Gasull}
+A.~Gasull, \href{https://doi.org/10.1007/s40863-024-00471-2}{From
+Abel's differential equations to Hilbert's 16th problem},
+\emph{S\~ao Paulo J. Math. Sci.} \textbf{18} (2024), 1342--1379.
+
+\bibitem{Gerko}
+A.~Gerko, \emph{A degree-uniform bound on planar limit cycles},
+Lean~4.35.0 project, \href{https://github.com/agerko1729/hilbert-16-uniform/tree/af7ca30d0696420ea7149856c6a52b07fa7e66d5}{commit \identifier{af7ca30}}
+(14 December 2026).
+
+\bibitem{Nests}
+A.~Gerko, \emph{The two-nest theorem for planar quadratic vector
+fields}, unpublished Lean~4 source project \identifier{TwoNests}
+(2026). Adapted files are identified in the supplement.
+
+\bibitem{HL}
+M.~Han and J.~Li, \href{https://doi.org/10.1016/j.jde.2011.11.024}{Lower
+bounds for the Hilbert number of polynomial systems},
+\emph{J. Differential Equations} \textbf{252} (2012), 3278--3304.
+
+\bibitem{Hilbert}
+D.~Hilbert,
+\href{https://doi.org/10.1090/S0002-9904-1902-00923-3}{Mathematical problems},
+transl. M.~W. Newson, \emph{Bull. Amer. Math. Soc.}
+\textbf{8} (1902), 437--479.
+
+\bibitem{Ily}
+Yu.~S. Ilyashenko,
+\href{https://doi.org/10.1070/SM1969v007n03ABEH001094}{The origin
+of limit cycles under perturbation of the equation $dw/dz=-R_z/R_w$,
+where $R(z,w)$ is a polynomial},
+\emph{Math. USSR-Sb.} \textbf{7} (1969), 353--364.
+
+\bibitem{IlySurvey}
+Yu.~Ilyashenko,
+\href{https://doi.org/10.1090/S0273-0979-02-00946-1}{Centennial history
+of Hilbert's 16th problem}, \emph{Bull. Amer. Math. Soc. (N.S.)}
+\textbf{39} (2002), 301--354.
+
+\bibitem{IS}
+I.~Itenberg and E.~Shustin,
+\href{https://doi.org/10.1215/S0012-7094-00-10211-6}{Singular points
+and limit cycles of planar polynomial vector fields},
+\emph{Duke Math. J.} \textbf{102} (2000), 1--37.
+
+\bibitem{LiSurvey}
+J.~Li,
+\href{https://doi.org/10.1142/S0218127403006352}{Hilbert's 16th
+problem and bifurcations of planar polynomial vector fields},
+\emph{Internat. J. Bifur. Chaos} \textbf{13} (2003), 47--106.
+
+\bibitem{LCC}
+J.~Li, H.~S.~Y. Chan and K.~W. Chung,
+\href{https://doi.org/10.1007/BF02969411}{Some lower bounds for $H(n)$
+in Hilbert's 16th problem}, \emph{Qual. Theory Dyn. Syst.}
+\textbf{3} (2002), 345--360.
+
+\bibitem{LQS}
+J.~Liu, C.~Qin and X.~Sun, A power lower bound for the Hilbert
+numbers of planar polynomial vector fields, preprint (2026),
+\href{https://arxiv.org/abs/2611.37789v1}{arXiv:2611.37789v1}.
+
+\bibitem{Lloyd}
+N.~G. Lloyd,
+\href{https://doi.org/10.1017/CBO9780511600777.007}{Limit cycles
+of polynomial systems---some recent developments}, in
+\emph{New Directions in Dynamical Systems}, London Math. Soc.
+Lecture Note Ser.~\textbf{127}, Cambridge Univ. Press, 1988, 192--234.
+
+\bibitem{Renewal}
+H.~Lu, An $n^2\log_2 n-O(n^2)$ lower bound for Hilbert numbers
+via two-source renewal, preprint, 3 October 2026 version,
+\href{https://doi.org/10.5281/zenodo.23113313}{doi:10.5281/zenodo.23113313}.
+
+\bibitem{Mechanical}
+H.~Lu, Mechanical renewal and $D^2(\ln D)^2$ lower bounds for Hilbert
+numbers, preprint with supplement, 13 November 2026 version,
+\href{https://doi.org/10.5281/zenodo.24195238}{doi:10.5281/zenodo.24195238}.
+
+\bibitem{Grid}
+H.~Lu, An improved asymptotic lower bound for hyperbolic limit cycles
+of planar polynomial vector fields via Darboux grids, preprint (2026),
+v1.0.2, \href{https://doi.org/10.5281/zenodo.24575121}{doi:10.5281/zenodo.24575121}.
+
+\bibitem{Lu}
+H.~Lu, A quartic lower bound for nested hyperbolic limit cycles
+from a single polynomial edge, preprint (2026), v1.1.0,
+\href{https://doi.org/10.5281/zenodo.24818843}{doi:10.5281/zenodo.24818843}.
+
+\bibitem{Residue}
+H.~Lu, Quartic growth for first variations given by one moving
+residue, preprint (2026), v1.0.2,
+\href{https://doi.org/10.5281/zenodo.24945125}{doi:10.5281/zenodo.24945125}.
+
+\bibitem{Cubic}
+H.~Lu, M.~Ni and L.~Wu, A cubic lower bound for Hilbert numbers
+via nested limit cycles, preprint (2026), v1.1.0,
+\href{https://doi.org/10.5281/zenodo.24739143}{doi:10.5281/zenodo.24739143}.
+
+\bibitem{LNW}
+H.~Lu, M.~Ni and L.~Wu, A quartic lower bound for Hilbert numbers
+via nested limit cycles, preprint (2026), v1.1.0,
+\href{https://doi.org/10.5281/zenodo.24739282}{doi:10.5281/zenodo.24739282}.
+
+\bibitem{Lundberg}
+E.~Lundberg, A quartic lower bound for the Hilbert number,
+preprint (2026),
+\href{https://arxiv.org/abs/2612.01169v1}{arXiv:2612.01169v1}.
+
+\bibitem{OpenAI}
+OpenAI, \href{https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/uniform-bounds-for-planar-polynomial-limit-cycles-September-24-2026}{Uniform bounds for planar polynomial limit cycles},
+preprint, 24 September 2026.
+
+\bibitem{Otrokov}
+N.~F. Otrokov,
+\href{https://www.mathnet.ru/eng/sm5240}{On the number of limit cycles
+of a differential equation in the neighborhood of a singular point},
+\emph{Mat. Sb. (N.S.)} \textbf{34(76)} (1954), 127--144 (in Russian).
+
+\bibitem{Pedregal}
+P.~Pedregal, Hilbert's 16th problem through Morse theory,
+preprint (2021, revised 3 November 2026),
+\href{https://arxiv.org/abs/2103.07193v4}{arXiv:2103.07193v4}.
+
+\bibitem{PT}
+R.~Prohens and J.~Torregrosa,
+\href{https://doi.org/10.1088/1361-6544/aae94d}{New lower bounds
+for the Hilbert numbers using reversible centers},
+\emph{Nonlinearity} \textbf{32} (2019), 331--355.
+
+\bibitem{QS}
+C.~Qin and X.~Sun, Hierarchical Melnikov realization: logarithmic
+factor improvement to Hilbert number lower bounds, preprint (2026),
+\href{https://arxiv.org/abs/2610.12218v1}{arXiv:2610.12218v1}.
+
+\bibitem{Smale}
+S.~Smale, \href{https://doi.org/10.1007/BF03025291}{Mathematical
+problems for the next century}, \emph{Math. Intelligencer}
+\textbf{20} (1998), no.~2, 7--15.
+\end{thebibliography}
+
+\end{document}

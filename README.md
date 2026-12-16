@@ -1,24 +1,49 @@
 # A sextic lower bound for the Hilbert number via nested limit cycles
 
+**Current manuscript (25 pages)** · [Read the PDF](paper/v2/hilbert-sextic.pdf) · [Download](paper/v2/hilbert-sextic.pdf?raw=true) · [LaTeX](paper/v2/hilbert-sextic.tex) · [Lean supplement](paper/v2/SexticProof/README.md)
+
 Let $H(n)$ be the supremum of the number of limit cycles of a real planar polynomial vector field of degree at most $n$, allowing infinity. The Lean 4 theorem [`Sextic.sextic`](Sextic/Result.lean) proves
 
 $$
 \liminf_{n\to\infty}\frac{H(n)}{n^6}\ge\frac{1}{29^6}.
 $$
 
-For each integer $n\ge 58$, put $b=2\lfloor n/58\rfloor$. [`Sextic.exact_nested`](Sextic.lean) gives **one field of exact degree $n$** with at least $N(n)=(b^2-1)b^4$ **nested hyperbolic limit cycles**. They enclose a common point. Each crosses the same open vertical ray exactly once, transversely. One smooth first-return map is defined throughout the closed segment between the extreme intersections. Its derivative is positive and differs from one at each counted fixed point.
+For each integer $n\ge 58$, put $b=2\lfloor n/58\rfloor$. [`Sextic.exact_nested`](Sextic.lean) gives **one field of exact degree $n$** with at least $N(n)=(b^2-1)b^4$ **nested hyperbolic limit cycles**. They enclose a common point. Each crosses the same open vertical ray exactly once, transversely. One real analytic first-return map is defined throughout the closed segment between the extreme intersections. Its derivative is positive and differs from one at each counted fixed point.
 
 The guaranteed count satisfies $N(n)=n^6/29^6+O(n^5)$. The theorem gives no upper bound on $H(n)$ or on the total number of cycles of the constructed field. The final coefficients are chosen by existence arguments.
 
-**Manuscript** · [Read the PDF, 15 pages](paper/hilbert-sextic.pdf) · [Download](paper/hilbert-sextic.pdf?raw=true) · [LaTeX source](paper/hilbert-sextic.tex)
+## Which Lean project to use
 
-[`Sextic.theorem_1_1`](Sextic.lean) collects the conclusions of Theorem 1.1 on page 1. The manuscript describes the Lean 4.19.0 supplement. This repository ports the expanded proof to Lean 4.35.0. The [earlier note](paper/sextic.pdf) accompanied the [original two-target project](https://github.com/agerko1729/hilbert-16-sextic/tree/32bc37a5002a0ccaef1b930fad5b1f53a6c3b6df).
+| Project | Results | Verification record |
+|---|---|---|
+| [Lean 4.19.0 supplement](paper/v2/SexticProof/README.md) | Theorem 1.1, Remark 1.2, Table 1, Lemma 2.2 and the results of Section 8 | [Kernel replay, including the library dependencies](paper/v2/SexticProof/extended-check.txt) |
+| [Lean 4.35.0 project at the repository root](Sextic.lean) | Theorem 1.1, with four statements prepared for Palomar | [Local build, replay and comparison](verification.txt) |
+
+Appendix A of the paper describes the first project. It proves the
+exact trace degree, both bounds on the prescribed count, the estimate
+for distinct projective intersections and the bounds on the number of
+equilibria. The [joint trajectory statement](paper/v2/SexticProof/Extras/Trajectory.lean)
+gives the equilibria and nested cycles of the same field. These
+additional results are outside the root Comparator configuration.
+
+The two projects have independent build directories and locked
+dependencies. For the supplement, change to `paper/v2/SexticProof`
+and follow its [build instructions](paper/v2/SexticProof/README.md#verify-the-entire-revision).
+The remaining build and proof notes below describe the root project.
+The [version guide](paper/README.md) links to the earlier manuscripts
+and explains how to check the files.
 
 ## Relation to earlier lower bounds
 
-[Liu, Qin and Sun](https://arxiv.org/abs/2611.37789) give a lower bound of order $n^{2.221004}$. For each integer $m \ge 2$, [Lundberg](https://arxiv.org/abs/2612.01169) constructs a field of degree at most $12m$ with at least $m^4$ nested hyperbolic limit cycles. The present construction gives a sixth power of the degree by summing over real inverse branches in the return map of a single field. Neither earlier bound is a premise of the proof.
+Recent preprints report lower bounds of order $n^{2.221004}$
+([Liu, Qin and Sun](https://arxiv.org/abs/2611.37789v1)) and
+fourth-power growth in a single nest
+([Lundberg](https://arxiv.org/abs/2612.01169v1),
+[Lu, Ni and Wu](https://zenodo.org/records/24739282) and
+[Lu](https://zenodo.org/records/24818843)). The improvement here is
+asymptotic. See Section 1 of the paper for the finite-degree comparisons.
 
-## Read the statements
+## The Lean 4.35.0 statements
 
 A [limit cycle](Sextic/Orbit/Basic.lean) is the image of a global nonconstant solution with a positive period. Some open neighbourhood of the image contains no other whole nonconstant periodic orbit. Each distinct image counts once. The proof is independent of uniform finiteness and of bounds in lower degrees.
 
@@ -28,14 +53,14 @@ A [limit cycle](Sextic/Orbit/Basic.lean) is the image of a global nonconstant so
 | --- | --- |
 | `sextic` | The limit inferior above, with no hypotheses. |
 | `isolated_trajectories` | For every $n\ge 58$, a field of exact degree $n$ and a family of $N(n)$ isolated periodic solutions with distinct images. |
-| `nested_trajectories` | The same count and exact degree, with nesting, a common ray, hyperbolicity and a smooth first-return map across the entire segment. |
+| `nested_trajectories` | The same count and exact degree, with nesting, a common ray, hyperbolicity and a real analytic first-return map across the entire segment. |
 | `count_error` | The guaranteed count differs from $n^6/29^6$ by $O(n^5)$. |
 
-[FullStatement.lean](FullStatement.lean) expresses the geometry directly in terms of trajectories and connected components. The [inside](Sextic/Nesting/Ray.lean) of each counted image is the single bounded complementary component containing the common point. In order of increasing ordinate, each subsequent cycle and its inside lie in the inside of the preceding cycle. The [first return](Sextic/Crossing.lean) has positive travel time and the open arc avoids the ray. The field, ray, cycles and return map are shared by all these conclusions.
+[FullStatement.lean](FullStatement.lean) expresses the geometry directly in terms of trajectories and connected components. The [inside](Sextic/Nesting/Ray.lean) of each counted image is the single bounded complementary component containing the common point. In order of increasing ordinate, each subsequent cycle and its inside lie in the inside of the preceding cycle. The [first return](Sextic/Crossing.lean) has positive travel time and the open arc avoids the ray. The field, ray, cycles and return map are shared by all these conclusions. In the pinned Mathlib, `ContDiffAt ℝ ⊤ P y` implies `AnalyticAt ℝ P y` by [`ContDiffAt.analyticAt`](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/ContDiff/Defs.lean#L977).
 
 [Statement.lean](Statement.lean) gives the simpler count in trajectory form and proves $H(17\,400)>17\,400^4/2$.
 
-## Build and verify
+## Verify the Lean 4.35.0 project
 
 With Git and [elan](https://github.com/leanprover/elan) installed, run these commands from the project root. The [toolchain](lean-toolchain) pins Lean 4.35.0 and the [manifest](lake-manifest.json) pins [Mathlib](https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679) and its dependencies.
 
@@ -61,7 +86,7 @@ lake env leanchecker --from-export .lake/build/targets.ndjson
 
 Lean 4.35.0 accepted the export from the Windows build. It was 413,461,207 bytes with SHA-256 `cd5eefedbf8285c20972bbf0d6f9d50171a9fe720e873fbcc15cb522ea9b323c`. The export is generated locally and is outside version control.
 
-For the full Palomar mechanical check, run the [manual preflight](.github/workflows/palomar-preflight.yml) on the public commit and inspect its report. The [Comparator configuration](comparator.json) names the four theorems above and requests a check by the independent Nanoda kernel. The [metadata](formalization.yaml) records their correspondence with Theorem 1.1. The preflight does not register the result.
+The [mechanical preflight at `7f2d426`](https://github.com/agerko1729/hilbert-16-sextic/actions/runs/49798356915) passed for the four root theorems. Their proof and build inputs are unchanged here. To repeat the checks, run the [manual preflight](.github/workflows/palomar-preflight.yml) on the public commit and inspect its report. The [Comparator configuration](comparator.json) names the four theorems above and requests a check by the independent Nanoda kernel. The [metadata](formalization.yaml) records their correspondence with Theorem 1.1. The preflight does not register the result.
 
 The [verification report](verification.txt) includes the check results and SHA-256 digests. To regenerate it offline with Python 3.10+ and a **new** output directory, use
 
@@ -92,8 +117,8 @@ Section 6.2 of the manuscript deals with the geometry of the nest and the trajec
 
 In [Clock](Sextic/Clock.lean) and [Trap](Sextic/Trap.lean), a function increasing at a uniformly positive rate bounds the time needed to cross each trapezoid. [GapHalves](Sextic/GapHalves.lean) and [GapBetween](Sextic/GapBetween.lean) join the two arcs of the return. [GapExtend](Sextic/GapExtend.lean) handles the endpoints. [Whole](Sextic/Whole.lean) proves `whole_approximation`, choosing the same parameters for the interval of first returns and for all the displacement estimates. [Full](Sextic/Full.lean) preserves these properties in the exact-degree field.
 
-## Sources and licence
+## Sources and license
 
-Alex Gerko maintains this project. OpenAI Codex assisted with the mathematical argument, the manuscripts, the Lean development and the port. The orbit definitions and parts of the flow and continuation proofs adapt Gerko’s earlier [Hilbert 16 work](https://github.com/agerko1729/hilbert-16-uniform). [Crossing.lean](Sextic/Crossing.lean) also credits his `TwoNests.Geometry.Isolation` development. Some credits refer to paths in earlier versions of these projects. The manuscripts have no byline and have not undergone independent mathematical peer review.
+Alex Gerko maintains this project. OpenAI Codex assisted with the mathematical argument, the manuscripts, the Lean development and the port. The orbit definitions and parts of the flow and continuation proofs adapt Gerko’s earlier [Hilbert 16 work](https://github.com/agerko1729/hilbert-16-uniform). [Crossing.lean](Sextic/Crossing.lean) also credits his `TwoNests.Geometry.Isolation` development. Some credits refer to paths in earlier versions of these projects. The manuscripts have no byline. The verification records describe machine checks. No journal acceptance or independent human peer review is claimed.
 
-The [0BSD licence](LICENSE) covers the software. The manuscripts and their figures are outside the scope of that licence.
+The [Zero-Clause BSD license (0BSD)](LICENSE) covers the software in both projects. The [supplement](paper/v2/SexticProof/README.md#credits-and-software-notice) identifies each adaptation and preserves the inherited notice. The manuscripts and figures are excluded. External dependencies retain their own licenses.
